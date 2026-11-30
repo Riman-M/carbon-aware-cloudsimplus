@@ -92,6 +92,48 @@ def filled_headroom(cis, total_slots, load):
     return 1.0 - weighted / (load * float(np.mean(cis)))
 
 
+def load_profile(vm_requests):
+    """Hourly concurrent load over the 720 h horizon if every VM starts at its
+    arrival hour, from a sampled workload file."""
+    w = pd.read_csv(vm_requests)
+    c = np.zeros(720)
+    for a, d in zip(w.arrival_h, w.duration_h):
+        c[a:a + d] += 1
+    return c
+
+
+def profile_headroom(cis, total_slots, profile):
+    """Capacity-filled headroom computed hour by hour from the load profile.
+
+    In each hour, the load of that hour fills the regions in order of
+    increasing mean intensity, each up to its slot limit; load above the total
+    slots is charged at the dirtiest region. The reduction is the carbon saved
+    against an even spread at the set mean, summed over hours and divided by
+    the even-spread total. It has no fitted parameters. This is the form
+    identified, after the second hold-out round, as removing the offset that
+    the mean-load form leaves when load varies over the month; it is fixed
+    here, before the third round, and not adjusted afterwards.
+    """
+    cis = sorted(cis)
+    per_region = total_slots / len(cis)
+    set_mean = float(np.mean(cis))
+    saved = total = 0.0
+    for load in profile:
+        if load <= 0:
+            continue
+        remaining, weighted = load, 0.0
+        for ci in cis:
+            f = min(per_region, remaining)
+            weighted += f * ci
+            remaining -= f
+            if remaining <= 0:
+                break
+        weighted += max(remaining, 0.0) * cis[-1]
+        saved += load * set_mean - weighted
+        total += load * set_mean
+    return 100.0 * saved / total
+
+
 def seed_loads(results_dir):
     """Mean concurrent load per workload seed, from the subset results. Every
     subset shares the same workload per seed, so any file gives the value."""
@@ -118,7 +160,26 @@ def workload_loads(dirs):
     return loads
 
 
-def calibration(results_dir, subset_dir, loads, mean):
+def seed_profiles(dirs):
+    """Hourly load profile per seed, the seed read from each folder name."""
+    out = {}
+    for d in dirs:
+        m = re.search(r"seed(\d+)", d.name)
+        if not m:
+            raise SystemExit(f"cannot read a seed number from {d}")
+        out[int(m.group(1))] = load_profile(d / "vm_requests.csv")
+    return out
+
+
+def calibration(results_dir, subset_dir, loads, mean, hc_fn=None):
+    """Fit prediction = a + b * H_c per capacity level on the 30 subsets.
+
+    hc_fn(cis, cap, seed) returns H_c in percent; by default it is the
+    mean-load form with each seed's mean load, as in the first two rounds.
+    """
+    if hc_fn is None:
+        def hc_fn(cis, cap, seed):
+            return 100 * filled_headroom(cis, cap, loads[seed])
     desc = pd.read_csv(subset_dir / "subsets.csv")
     regs = dict(zip(desc.set, desc.regions.str.split("|")))
     frames = []
@@ -144,7 +205,7 @@ def calibration(results_dir, subset_dir, loads, mean):
         "dyn": 100 * (1 - sp.dynamic_gco2 / rr.dynamic_gco2),
         "attr": 100 * (1 - sp.attributed_gco2 / rr.attributed_gco2),
     }).reset_index()
-    r["hc"] = [100 * filled_headroom([mean[x] for x in regs[s]], cap, loads[seed])
+    r["hc"] = [hc_fn([mean[x] for x in regs[s]], cap, seed)
                for s, seed, cap in zip(r.set, r.seed, r.total_capacity)]
     g = r.groupby(["set", "total_capacity"]).mean(numeric_only=True).reset_index()
     fits = {}
@@ -168,6 +229,13 @@ def main():
                     help="per-seed workload folders (seed number in the folder name) "
                          "whose vm_requests.csv supplies the mean load; when omitted, "
                          "loads are read from the subset results, as for Azure")
+    ap.add_argument("--predictor", choices=["mean", "profile"], default="mean",
+                    help="mean: capacity-filled headroom from each seed's mean load "
+                         "(rounds 1 and 2); profile: computed hour by hour from each "
+                         "seed's load profile (round 3)")
+    ap.add_argument("--calib-workload-dirs", type=Path, nargs="*", default=[],
+                    help="per-seed workload folders of the calibration subsets, "
+                         "required for --predictor profile")
     ap.add_argument("--criteria", type=Path,
                     help="criteria file to write (default: beside --out, "
                          "named after it)")
@@ -179,8 +247,28 @@ def main():
     # The calibration is always fitted on the subset results with their own
     # loads; the predictions use the loads of the workload being predicted.
     calib_loads = seed_loads(args.results)
-    fits = calibration(args.results, args.subsets, calib_loads, mean)
     loads = workload_loads(args.workload_dirs) if args.workload_dirs else calib_loads
+    if args.predictor == "profile":
+        if not args.calib_workload_dirs or not args.workload_dirs:
+            raise SystemExit("--predictor profile needs --calib-workload-dirs and --workload-dirs")
+        calib_prof = seed_profiles(args.calib_workload_dirs)
+        prof = seed_profiles(args.workload_dirs)
+        # The calibration workloads must be the ones the subset results ran on.
+        for seed, c in calib_prof.items():
+            if abs(c.sum() / 720 - calib_loads[seed]) > 0.006:
+                raise SystemExit(f"calibration workload for seed {seed} does not match "
+                                 f"the subset results (load {c.sum() / 720:.3f} against "
+                                 f"{calib_loads[seed]:.3f})")
+        fits = calibration(args.results, args.subsets, calib_loads, mean,
+                           hc_fn=lambda cis, cap, seed: profile_headroom(cis, cap, calib_prof[seed]))
+
+        def predict_hc(cis, cap):
+            return float(np.mean([profile_headroom(cis, cap, prof[seed]) for seed in sorted(prof)]))
+    else:
+        fits = calibration(args.results, args.subsets, calib_loads, mean)
+
+        def predict_hc(cis, cap):
+            return float(np.mean([100 * filled_headroom(cis, cap, L) for L in loads.values()]))
 
     rows = []
     for root in args.holdout:
@@ -189,8 +277,7 @@ def main():
             regions = s.regions.split("|")
             size = len(regions)
             for rank, cap in enumerate(CAPS[size]):
-                hc = np.mean([100 * filled_headroom([mean[x] for x in regions], cap, L)
-                              for L in loads.values()])
+                hc = predict_hc([mean[x] for x in regions], cap)
                 row = {"set": s.set, "size": size, "regions": s.regions,
                        "total_capacity": cap, "util_rank": rank,
                        "dominance": s.dominance, "headroom": s.headroom,
@@ -214,6 +301,14 @@ def main():
         "Written by scripts/predict_holdout.py before any hold-out set was simulated.\n\n"
         f"hold-out sets: {', '.join(d.as_posix() for d in args.holdout)}\n"
         f"workload: {'sampled workloads in ' + ', '.join(d.as_posix() for d in args.workload_dirs) if args.workload_dirs else 'loads of the subset results'}\n"
+        + (("predictor: capacity-filled headroom computed hour by hour from each seed's "
+            "load profile (profile_headroom), calibrated per capacity level on the 30 "
+            "subsets with their own workload profiles\n"
+            "workload files sha256: " + ", ".join(
+                f"{d.as_posix()}/vm_requests.csv={content_hash(d / 'vm_requests.csv')}"
+                for d in [*args.calib_workload_dirs, *args.workload_dirs]) + "\n")
+           if args.predictor == "profile" else "")
+        + f"capacity-level breakdown of absolute error is reported for every round\n"
         f"calibration: {args.results.as_posix()} (seed loads "
         + ", ".join(f"{k}={v:.2f}" for k, v in sorted(calib_loads.items())) + ")\n"
         f"predictions file: {args.out.as_posix()}\n"

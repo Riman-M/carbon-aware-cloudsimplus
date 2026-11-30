@@ -1,0 +1,19 @@
+Pre-registered criteria for the hold-out region sets
+Written by scripts/predict_holdout.py before any hold-out set was simulated.
+
+hold-out sets: data/holdout-c-4, data/holdout-c-6
+workload: sampled workloads in data/wl_seed1, data/wl_seed2, data/wl_seed3
+predictor: capacity-filled headroom computed hour by hour from each seed's load profile (profile_headroom), calibrated per capacity level on the 30 subsets with their own workload profiles
+workload files sha256: data/wl_seed1/vm_requests.csv=35c1acd57e7d83f57e3d73d39be862a9c42c053adb6091d39eb231d49d449168, data/wl_seed2/vm_requests.csv=f07220d7966b24af40fe4f722bc659f1ce95d65aa5ce1c16a0b1195548ad4270, data/wl_seed3/vm_requests.csv=e76e1795be830f5943e080d35a3c9bf3e77292cd5160cf37d147b4e427f33fce, data/wl_seed1/vm_requests.csv=35c1acd57e7d83f57e3d73d39be862a9c42c053adb6091d39eb231d49d449168, data/wl_seed2/vm_requests.csv=f07220d7966b24af40fe4f722bc659f1ce95d65aa5ce1c16a0b1195548ad4270, data/wl_seed3/vm_requests.csv=e76e1795be830f5943e080d35a3c9bf3e77292cd5160cf37d147b4e427f33fce
+capacity-level breakdown of absolute error is reported for every round
+calibration: results/subsets (seed loads 1=40.94, 2=42.84, 3=47.23)
+predictions file: predictions/holdout-c-azure-predictions.csv
+sha256: b50c24467e8ebf5ce71d4477990dc4006e17584ec7a95fe2d228503c3b4f3eca
+workload seeds and mean loads: 1=40.94, 2=42.84, 3=47.23
+cells: 80 (20 sets x 4 capacity levels)
+
+Primary basis: dynamic. Policy: space against round-robin.
+C1  MAE of calibrated prediction <= 5.0 percentage points
+C2  Pearson r(calibrated prediction, observed) >= 0.9
+C3  95 % CI of slope (observed on raw H_c) contains 1.0
+All criteria are reported on both bases whatever the outcome.
