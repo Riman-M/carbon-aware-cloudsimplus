@@ -359,7 +359,7 @@ def tex_tables(out, basis, a, b, c, d):
               + "\n".join(lines) + "\n")
 
     lines = ["\\begin{tabular}{rrrrr}", "\\toprule",
-             "Slots & Margin (h) & Origin mean CI & Origin diurnal amplitude & Share in origin \\\\",
+             "Slots & Margin (h) & Origin mean CI & Origin diurnal amplitude & Busiest-region share \\\\",
              "\\midrule"]
     for cap, m, rc, rd, ps, share in b:
         lines.append(f"{cap} & {m} & ${rc[0]:+.3f}$ [${rc[1]:+.2f}$, ${rc[2]:+.2f}$] & "
