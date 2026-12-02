@@ -1,4 +1,10 @@
 name,basis,value,ci_lo,ci_hi,p,n,note
+policy_spread_within_cell_max_pct,total,0.5244351590607543,,,,,
+policy_spread_within_cell_median_pct,total,0.21823502614213286,,,,,
+policy_spread_within_cell_max_pct,dyn,313.86111180658133,,,,,
+policy_spread_within_cell_median_pct,dyn,48.70233300346158,,,,,
+policy_spread_within_cell_max_pct,attr,301.4693331136524,,,,,
+policy_spread_within_cell_median_pct,attr,45.880404568848405,,,,,
 margin_effect_cap56,dyn,5.933141495484258,-2.8292790348881907,14.695562025856706,0.1003879904491802,3.0,"space+time, 6 to 48 h, utilisation 79.0%"
 margin_effect_cap84,dyn,6.873737170675346,4.414539593171319,9.332934748179373,0.001485897619904571,5.0,"space+time, 6 to 48 h, utilisation 54.1%"
 margin_effect_cap140,dyn,8.396058310442918,3.9869153384123575,12.805201282473478,0.006140893776104035,5.0,"space+time, 6 to 48 h, utilisation 32.5%"
