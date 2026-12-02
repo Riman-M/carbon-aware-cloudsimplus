@@ -34,7 +34,7 @@ data/diag-huawei-seed4/
 # file that each run overwrites.
 # ---------------------------------------------------------------
 results/results.csv
-results/diag/
+# results/diag/
 
 # ---------------------------------------------------------------
 # Java / Maven
