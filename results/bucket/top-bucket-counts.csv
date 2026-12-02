@@ -1,0 +1,11 @@
+variant,workload,vms_by_cores,vms_by_memory,vms_changed,pct_vm_hours
+low 25/65,vm-requests-seed1,2,2,2,0.041
+low 25/65,vm-requests-seed2,5,5,5,0.107
+low 25/65,vm-requests-seed3,3,3,3,0.091
+low 25/65,vm-requests-seed4,10,10,10,1.068
+low 25/65,vm-requests-seed5,8,8,8,0.183
+high 32/128,vm-requests-seed1,2,2,2,0.041
+high 32/128,vm-requests-seed2,5,5,5,0.107
+high 32/128,vm-requests-seed3,3,3,3,0.091
+high 32/128,vm-requests-seed4,10,10,10,1.068
+high 32/128,vm-requests-seed5,8,8,8,0.183

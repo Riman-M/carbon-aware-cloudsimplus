@@ -1,0 +1,3 @@
+basis,cells,mae_pp,c1_pass,r,c2_pass,slope_raw_hc,slope_lo95,slope_hi95,c3_pass,intercept,r2,mean_signed_error_pp
+dyn,80,2.549179,True,0.990396,True,1.012923,0.941992,1.083854,True,-10.429992,0.911991,-0.720515
+attr,80,2.676455,True,0.989183,True,0.989425,0.913258,1.065591,True,-10.267736,0.895558,-1.813103

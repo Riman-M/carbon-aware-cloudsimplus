@@ -1,4 +1,12 @@
 name,basis,value,ci_lo,ci_hi,p,n,note
+reduction_space_cap55_median,attr,7.798717852300189,3.106832960211085,10.874693299564434,,30,ci_lo and ci_hi hold the range across sets
+reduction_space_cap85_median,attr,23.82818712646514,10.652671437507266,39.36184886380366,,30,ci_lo and ci_hi hold the range across sets
+reduction_space_cap140_median,attr,49.205886748582145,17.715350247730825,72.91578755676376,,30,ci_lo and ci_hi hold the range across sets
+reduction_space_cap350_median,attr,75.75719366408143,18.685837991319172,88.28506675635101,,30,ci_lo and ci_hi hold the range across sets
+reduction_space+time_cap55_median,attr,12.906952383177483,5.445776420341264,20.474098146011414,,30,ci_lo and ci_hi hold the range across sets
+reduction_space+time_cap85_median,attr,31.600469044155947,13.822769286130843,53.73999257415741,,30,ci_lo and ci_hi hold the range across sets
+reduction_space+time_cap140_median,attr,55.841348464909586,20.93829801723638,77.11202214590935,,30,ci_lo and ci_hi hold the range across sets
+reduction_space+time_cap350_median,attr,78.11074844026945,22.965973015109693,90.89129847684394,,30,ci_lo and ci_hi hold the range across sets
 simple_log_dominance_cap55_slope,attr,1.1516418648706845,-0.40982936151829796,2.7131130912596673,0.14205017870791467,30,
 simple_log_dominance_cap55_r2,attr,0.07537175116445838,,,,30,
 simple_log_spread_cap55_slope,attr,3.044310860652157,2.4618424911882757,3.626779230116038,2.0897613404590544e-11,30,
