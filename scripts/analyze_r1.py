@@ -395,6 +395,17 @@ def main():
     print("  US regions, July:    " + ", ".join(f"{r} {jul_mean[r]:.0f} ({jul_diu[r]:.1f}%)"
                                                 for r in sorted(jul_mean, key=jul_mean.get)))
 
+    # How far the policies differ within a cell on each basis, including the
+    # total basis, which counts every provisioned host and so barely moves.
+    uf = arms["us_full"]
+    for col, name in [("total_gco2", "total"), ("dynamic_gco2", "dyn"), ("attributed_gco2", "attr")]:
+        g = uf.groupby(["seed", "total_capacity", "deadline_margin_h"])[col].agg(["min", "max"])
+        spread = 100 * (g["max"] / g["min"] - 1)
+        headline("policy_spread_within_cell_max_pct", name, spread.max())
+        headline("policy_spread_within_cell_median_pct", name, spread.median())
+        print(f"  {name:<5} basis: largest spread across policies within a cell "
+              f"{spread.max():.1f} %, median {spread.median():.1f} %")
+
     for basis in BASES:
         print("\n\n" + "#" * 78 + f"\n#  {basis.upper()} BASIS" + (" (PRIMARY)" if basis == "dyn" else "")
               + "\n" + "#" * 78)
