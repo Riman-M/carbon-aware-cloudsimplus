@@ -9,8 +9,9 @@ Figures for the revised Paper A, built only from committed result files.
                                   (results/r1/us_home)
   fig-headroom-prediction.pdf     region-set composition: dominance against
                                   capacity-filled headroom on the 30 subsets,
-                                  and the pre-registered hold-out test
-                                  (results/subsets, results/holdout/score)
+                                  and the pre-registered hold-out rounds
+                                  (results/subsets, results/holdout-b/*/score,
+                                  results/holdout-c/*/score)
 
 Every plotted value is computed here from the result files, with the same
 estimators as analyze_r1.py and predict_holdout.py, whose functions are
@@ -170,51 +171,65 @@ def subset_cells():
     return g.merge(desc[["set", "dominance", "headroom"]], on="set")
 
 
+def holdout_panel(ax, rnd, title, letter):
+    """Predicted against observed reduction in one pre-registered round, both
+    workloads, from the scored files written by score_holdout.py."""
+    lo_all, hi_all, lines = [], [], []
+    for w, label, col, mk in [("azure", "Azure", BLUE, "o"), ("huawei", "Huawei", VERM, "^")]:
+        f = Path(f"results/holdout-{rnd}/{w}/score/holdout-scored.csv")
+        if not f.exists():
+            raise SystemExit(f"{f} is missing; run score_holdout.py for round {rnd} first")
+        h = pd.read_csv(f)
+        ax.plot(h.pred_dyn, h.dyn, mk, ms=3.6, color=col, mew=0, alpha=0.85, zorder=3,
+                label=label)
+        mae = (h.dyn - h.pred_dyn).abs().mean()
+        lines.append(f"{label}: MAE {mae:.2f} pp")
+        lo_all += [h.pred_dyn.min(), h.dyn.min()]
+        hi_all += [h.pred_dyn.max(), h.dyn.max()]
+    lim = [min(lo_all) - 3, max(hi_all) + 3]
+    ax.plot(lim, lim, color="#444444", lw=0.6, zorder=1)
+    ax.set_xlim(lim)
+    ax.set_ylim(lim)
+    ax.set_aspect("equal", adjustable="box")
+    ax.text(0.03, 0.97, f"({letter})  {title}\n" + "\n".join(lines),
+            transform=ax.transAxes, va="top", fontsize=7, color=INK)
+    ax.set_xlabel("Predicted reduction (%)")
+    ax.set_ylabel("Observed reduction (%)")
+    ax.legend(loc="lower right")
+
+
 def fig_headroom(out, cap=85):
     g = subset_cells()
     s = g[g.total_capacity == cap]
-    held = pd.read_csv("results/holdout/score/holdout-scored.csv")
 
-    fig, axes = plt.subplots(1, 3, figsize=(DOUBLE, 2.45))
+    fig, axes = plt.subplots(2, 2, figsize=(DOUBLE, 5.6))
 
-    ax = axes[0]
+    ax = axes[0, 0]
     ax.plot(s.dominance, s.red, "o", ms=4.5, color=GREY, mew=0)
     ax.set_xscale("log")
     ax.set_xticks([1, 2, 5, 10])
     ax.set_xticklabels(["1", "2", "5", "10"])
     r = stats.pearsonr(np.log(s.dominance), s.red)[0]
-    ax.text(0.03, 0.95, f"(a)  $R^2$ = {r**2:.2f}", transform=ax.transAxes, va="top")
+    ax.text(0.03, 0.97, f"(a)  calibration subsets, {cap} slots\n$R^2$ = {r**2:.2f}",
+            transform=ax.transAxes, va="top", fontsize=7, color=INK)
     ax.set_xlabel("Dominance ratio (log scale)")
-    ax.set_ylabel(f"Observed reduction, {cap} slots (%)")
+    ax.set_ylabel("Observed reduction (%)")
 
-    ax = axes[1]
+    ax = axes[0, 1]
     ax.plot(s.hc, s.red, "o", ms=4.5, color=BLUE, mew=0)
     lr = stats.linregress(s.hc, s.red)
     xx = np.linspace(s.hc.min(), s.hc.max(), 2)
     ax.plot(xx, lr.intercept + lr.slope * xx, color=BLUE, lw=0.8)
-    ax.text(0.03, 0.95, f"(b)  $R^2$ = {lr.rvalue**2:.2f}", transform=ax.transAxes, va="top")
+    ax.text(0.03, 0.97, f"(b)  calibration subsets, {cap} slots\n$R^2$ = {lr.rvalue**2:.2f}",
+            transform=ax.transAxes, va="top", fontsize=7, color=INK)
     ax.set_xlabel("Capacity-filled headroom (%)")
-    ax.sharey(axes[0])
-    ax.tick_params(labelleft=False)
-
-    ax = axes[2]
-    lim = [min(held.pred_dyn.min(), held.dyn.min()) - 3, max(held.pred_dyn.max(), held.dyn.max()) + 3]
-    ax.plot(lim, lim, color="#444444", lw=0.6, zorder=1)
-    for size, col, mk in [(4, BLUE, "o"), (6, VERM, "^")]:
-        h = held[held["size"] == size]
-        ax.plot(h.pred_dyn, h.dyn, mk, ms=4.5, color=col, mew=0, zorder=3,
-                label=f"{size}-region sets")
-    mae = (held.dyn - held.pred_dyn).abs().mean()
-    rr_ = stats.pearsonr(held.pred_dyn, held.dyn)[0]
-    ax.text(0.03, 0.95, f"(c)  MAE {mae:.2f} pp, $r$ = {rr_:.3f}",
-            transform=ax.transAxes, va="top")
-    ax.set_xlim(lim)
-    ax.set_ylim(lim)
-    ax.set_aspect("equal", adjustable="box")
-    ax.set_xlabel("Predicted reduction (%)")
     ax.set_ylabel("Observed reduction (%)")
-    ax.legend(loc="lower right")
-    fig.tight_layout(w_pad=1.2)
+    ax.sharey(axes[0, 0])
+
+    holdout_panel(axes[1, 0], "b", "hold-out, mean-load form", "c")
+    holdout_panel(axes[1, 1], "c", "hold-out, profile form", "d")
+
+    fig.tight_layout(w_pad=1.5, h_pad=1.2)
     fig.savefig(out / "fig-headroom-prediction.pdf")
     plt.close(fig)
 
