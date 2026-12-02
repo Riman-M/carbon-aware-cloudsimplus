@@ -106,7 +106,7 @@ def section(title):
 
 # ---------------------------------------------------------------- loading
 
-def load(base, arm):
+def load(base, arm, record=True):
     frames = []
     for p in sorted(glob.glob(str(base / f"{arm}_seed*.csv"))):
         seed = int(re.search(r"seed(\d+)\.csv$", os.path.basename(p)).group(1))
@@ -122,10 +122,38 @@ def load(base, arm):
         print(f"  {arm}: {len(bad)} of {len(df)} rows fail the placement or timing check, excluded:")
         print(bad.groupby(["policy", "total_capacity", "deadline_margin_h"]).seed
               .apply(lambda s: sorted(s)).to_string())
+    # Recorded so that every exclusion quoted in the text has a source. A row
+    # whose unfinished work was planned to end inside the window (before
+    # 768 h) is a schedule-fidelity failure rather than a fallback planned
+    # past the window, and is counted separately.
+    window_h = 768
+    if record and "unfinished_planned_end_h" not in df.columns:
+        raise SystemExit(f"{arm}: result files lack unfinished_planned_end_h; rerun with the current simulator")
+    inside = bad[(bad.unfinished_planned_end_h >= 0) & (bad.unfinished_planned_end_h < window_h)] \
+        if record else bad.iloc[0:0]
+    if record:
+        record_exclusions(arm, df, bad, inside)
     df = df.drop(bad.index)
     df["family"] = df.policy.where(~df.policy.str.startswith("time@"), "time")
     df["home"] = df.policy.str.extract(r"time@(.+)")[0]
     return df
+
+
+def record_exclusions(arm, df, bad, inside):
+    headline(f"{arm}_rows", "all", len(df))
+    headline(f"{arm}_rows_excluded", "all", len(bad))
+    headline(f"{arm}_rows_excluded_unfinished_inside_window", "all", len(inside))
+    if len(bad):
+        headline(f"{arm}_excluded_smallest_capacity", "all", int(bad.total_capacity.min()))
+        headline(f"{arm}_excluded_largest_capacity", "all", int(bad.total_capacity.max()))
+        past = bad[bad.unfinished_planned_end_h >= 768]
+        headline(f"{arm}_rows_excluded_planned_past_window", "all", len(past))
+        if len(past):
+            headline(f"{arm}_excluded_earliest_planned_end_h", "all",
+                     past.unfinished_planned_end_h.min(),
+                     note="fallbacks planned to finish after the window")
+    headline(f"{arm}_hosts_per_region_min", "all", int(df.hosts_per_region.min()))
+    headline(f"{arm}_hosts_per_region_max", "all", int(df.hosts_per_region.max()))
 
 
 def region_profiles(regions, start_hour):
@@ -297,6 +325,11 @@ def tex_write(path, body):
     print(f"  wrote {path}")
 
 
+def tx(x, nd=1):
+    """A number for a LaTeX table, with a true minus sign."""
+    return f"{x:.{nd}f}".replace("-", "$-$")
+
+
 def tex_tables(out, basis, a, b, c, d):
     cells, effects, ce, util, margins = a
     unit = "kgCO\\textsubscript{2}eq"
@@ -307,8 +340,8 @@ def tex_tables(out, basis, a, b, c, d):
              + f" & Effect of margin (\\%) \\\\", "\\midrule"]
     for r, eff in zip(cells, effects):
         vals = " & ".join(f"{r[m][0]:.1f} ({r[m][1]:.1f})" for m in margins)
-        lines.append(f"{r['cap']} & {r['util']:.0f}\\,\\% & {vals} & "
-                     f"{eff[2]:.1f} [{eff[3]:.1f}, {eff[4]:.1f}] \\\\")
+        lines.append(f"{r['cap']} & {r['util']:.1f}\\,\\% & {vals} & "
+                     f"{tx(eff[2])} [{tx(eff[3])}, {tx(eff[4])}] \\\\")
     lines += ["\\bottomrule", "\\end{tabular}"]
     tex_write(out / f"table-capacity-margin-{basis}.tex",
               f"% space+time emissions ({unit}), mean (95% CI half-width) over seeds; {basis} basis\n"
@@ -338,8 +371,8 @@ def tex_tables(out, basis, a, b, c, d):
         lines = ["\\begin{tabular}{rrrr}", "\\toprule",
                  "Utilisation (US / EU) & US set & EU set & EU/US \\\\", "\\midrule"]
         for c_u, uu, mu, c_e, ue, mel, p, ratio, *_ in d:
-            lines.append(f"{uu:.0f} / {ue:.0f}\\,\\% & {mu[0]:.1f} [{mu[1]:.1f}, {mu[2]:.1f}] & "
-                         f"{mel[0]:.1f} [{mel[1]:.1f}, {mel[2]:.1f}] & {ratio:.2f} \\\\")
+            lines.append(f"{uu:.1f} / {ue:.1f}\\,\\% & {tx(mu[0])} [{tx(mu[1])}, {tx(mu[2])}] & "
+                         f"{tx(mel[0])} [{tx(mel[1])}, {tx(mel[2])}] & {ratio:.2f} \\\\")
         lines += ["\\bottomrule", "\\end{tabular}"]
         tex_write(out / f"table-region-set-{basis}.tex",
                   f"% space vs round-robin reduction (%), mean [95% CI] over seeds; {basis} basis\n"
@@ -386,6 +419,27 @@ def main():
                   f"hosts per region {sorted(df.hosts_per_region.unique())}")
     if arms["us_full"] is None or arms["us_home"] is None:
         raise SystemExit("us_full and us_home are required")
+
+    # Deadline violations, which do not depend on the accounting basis, on
+    # the rows kept for analysis.
+    for a in ["us_full", "eu_full"]:
+        df = arms[a]
+        if df is None:
+            continue
+        caps = sorted(df.total_capacity.unique())
+        margins = sorted(df.deadline_margin_h.unique())
+        for cap in caps:
+            at = df[df.total_capacity == cap]
+            st = at[at.policy == "space+time"]
+            for m in (margins[0], margins[-1]):
+                headline(f"{a}_violations_spacetime_cap{cap}_m{m}_mean", "all",
+                         st[st.deadline_margin_h == m].deadline_violations.mean(),
+                         n=int((st.deadline_margin_h == m).sum()))
+            headline(f"{a}_violations_cap{cap}_max", "all", at.deadline_violations.max(),
+                     note="largest over policies, margins and seeds")
+        headline(f"{a}_violations_above_cap{caps[0]}_max", "all",
+                 df[df.total_capacity > caps[0]].deadline_violations.max())
+        headline(f"{a}_requests", "all", int(df.requests.max()))
 
     us_mean, us_diu = region_profiles(US, JAN)
     eu_mean, _ = region_profiles(EU, JAN)
@@ -464,9 +518,9 @@ def main():
     # revision pass itself, not for the Huawei arms analysed by the same script.
     if published.exists() and base.name == "r1":
         section("Published pass (results/robust, fleet sized from 200 slots) against r1, attributed basis")
-        old_full = load(published, "us_full")
-        old_home = load(published, "us_home")
-        old_eu = load(published, "eu_full")
+        old_full = load(published, "us_full", record=False)
+        old_home = load(published, "us_home", record=False)
+        old_eu = load(published, "eu_full", record=False)
         if old_full is not None and old_home is not None:
             oa = section_a(old_full, "attr", quiet=True)
             oc = section_c(old_home, "attr", quiet=True)
@@ -474,14 +528,22 @@ def main():
             nc = section_c(arms["us_home"], "attr", quiet=True)
             for (c, u, m, *_), (_, _, m2, *__) in zip(oa[1], na[1]):
                 print(f"  margin effect cap {c:>3}: published {m:6.1f}   r1 {m2:6.1f}")
+                headline(f"published_margin_effect_cap{c}", "attr", m,
+                         note="submitted pass, fleet sized from 200 slots")
             for o, n in zip(oc, nc):
                 print(f"  origin ratio cap {o[0]:>3} m {o[1]:>2}: published {o[5]:.2f}   r1 {n[5]:.2f}")
+                headline(f"published_origin_ratio_cap{o[0]}_m{o[1]}", "attr", o[5],
+                         note="submitted pass, fleet sized from 200 slots")
             if old_eu is not None and arms["eu_full"] is not None:
                 od = section_d(old_full, old_eu, "attr", us_mean, eu_mean, quiet=True)
                 nd = section_d(arms["us_full"], arms["eu_full"], "attr", us_mean, eu_mean, quiet=True)
                 for o, n in zip(od, nd):
                     print(f"  space vs RR US cap {o[0]:>3}: published {o[2][0]:5.1f}   r1 {n[2][0]:5.1f}"
                           f"   EU cap {o[3]:>3}: published {o[5][0]:5.1f}   r1 {n[5][0]:5.1f}")
+                    headline(f"published_us_space_reduction_cap{o[0]}", "attr", o[2][0],
+                             note="submitted pass, fleet sized from 200 slots")
+                    headline(f"published_eu_space_reduction_cap{o[3]}", "attr", o[5][0],
+                             note="submitted pass, fleet sized from 200 slots")
 
     out.mkdir(parents=True, exist_ok=True)
     h = pd.DataFrame(HEADLINE)

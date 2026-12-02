@@ -8,7 +8,9 @@ check, broken down by capacity, margin and policy family. It then compares
 attributed emissions between the two fleet sizings, cell by cell, and
 recomputes the headline origin spread at 350 slots and a 48 h margin under
 each. Finally it reports how much each accounting basis changes between the
-two fleets and writes that to fleet-sensitivity.csv in the results folder.
+two fleets and writes that to fleet-sensitivity.csv in the results folder,
+with the attributed change by cell in fleet-sensitivity-attr-by-cell.csv and
+the origin ratios in origin-ratio-by-fleet.csv.
 
 Reading the output:
   * If late VMs appear at 350 slots under fleet200 and vanish under fleet350,
@@ -78,18 +80,26 @@ def main():
     b = df[df.fleet == 350].set_index(keys).attributed_gco2
     rel = (100 * (b / a - 1)).rename("change_pct").reset_index()
     rel["family"] = rel.policy.where(~rel.policy.str.startswith("time@"), "time@*")
-    print(rel.groupby(["total_capacity", "deadline_margin_h", "family"]).change_pct
-          .agg(["mean", "min", "max"]).to_string(float_format=lambda v: f"{v:+.2f}%"))
+    by_cell = rel.groupby(["total_capacity", "deadline_margin_h", "family"]).change_pct \
+        .agg(["mean", "min", "max"])
+    print(by_cell.to_string(float_format=lambda v: f"{v:+.2f}%"))
+    by_cell.reset_index().to_csv(d / "fleet-sensitivity-attr-by-cell.csv", index=False,
+                                 float_format="%.4f")
 
     print("\n4. Origin spread at 350 slots, 48 h margin (all rows kept, per seed)")
     t = df[df.policy.str.startswith("time@") & (df.total_capacity == 350)
            & (df.deadline_margin_h == 48)]
+    ratios = []
     for (fleet, seed), gg in t.groupby(["fleet", "seed"]):
         best, worst = gg.attributed_gco2.min(), gg.attributed_gco2.max()
         dbest, dworst = gg.dynamic_gco2.min(), gg.dynamic_gco2.max()
+        ratios.append({"fleet": fleet, "seed": seed, "hosts_per_region": int(gg.hosts_per_region.iloc[0]),
+                       "attr_ratio": worst / best, "dyn_ratio": dworst / dbest})
         print(f"   fleet{fleet} seed{seed}: attr best {best/1000:6.0f}  worst {worst/1000:6.0f}  "
               f"ratio {worst/best:.2f}   dyn ratio {dworst/dbest:.2f}   "
               f"late VMs {int(gg.late_vms.sum())}")
+
+    pd.DataFrame(ratios).to_csv(d / "origin-ratio-by-fleet.csv", index=False, float_format="%.4f")
 
     # Fleet sensitivity of each accounting basis, over every seed and cell.
     # Written to a file so that the manuscript's statement on it has a source.
