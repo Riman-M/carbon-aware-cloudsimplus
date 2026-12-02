@@ -7,7 +7,8 @@ their planned finish, the largest lag, and how many rows fail the placement
 check, broken down by capacity, margin and policy family. It then compares
 attributed emissions between the two fleet sizings, cell by cell, and
 recomputes the headline origin spread at 350 slots and a 48 h margin under
-each.
+each. Finally it reports how much each accounting basis changes between the
+two fleets and writes that to fleet-sensitivity.csv in the results folder.
 
 Reading the output:
   * If late VMs appear at 350 slots under fleet200 and vanish under fleet350,
@@ -85,8 +86,30 @@ def main():
            & (df.deadline_margin_h == 48)]
     for (fleet, seed), gg in t.groupby(["fleet", "seed"]):
         best, worst = gg.attributed_gco2.min(), gg.attributed_gco2.max()
-        print(f"   fleet{fleet} seed{seed}: best {best/1000:6.0f}  worst {worst/1000:6.0f}  "
-              f"ratio {worst/best:.2f}   late VMs {int(gg.late_vms.sum())}")
+        dbest, dworst = gg.dynamic_gco2.min(), gg.dynamic_gco2.max()
+        print(f"   fleet{fleet} seed{seed}: attr best {best/1000:6.0f}  worst {worst/1000:6.0f}  "
+              f"ratio {worst/best:.2f}   dyn ratio {dworst/dbest:.2f}   "
+              f"late VMs {int(gg.late_vms.sum())}")
+
+    # Fleet sensitivity of each accounting basis, over every seed and cell.
+    # Written to a file so that the manuscript's statement on it has a source.
+    print("\n5. Change from fleet200 to fleet350 by accounting basis, all cells")
+    out = []
+    for basis, col in [("total", "total_gco2"), ("dyn", "dynamic_gco2"),
+                       ("attr", "attributed_gco2")]:
+        a = df[df.fleet == 200].set_index(keys)[col]
+        b = df[df.fleet == 350].set_index(keys)[col]
+        if set(a.index) != set(b.index):
+            raise SystemExit("fleet200 and fleet350 rows do not cover the same cells")
+        r = 100 * (b / a.reindex(b.index) - 1)
+        out.append({"basis": basis, "cells": len(r), "mean_change_pct": r.mean(),
+                    "min_change_pct": r.min(), "max_change_pct": r.max(),
+                    "max_abs_change_pct": r.abs().max()})
+    out = pd.DataFrame(out)
+    print(out.to_string(index=False, float_format=lambda v: f"{v:+.2f}"))
+    dest = d / "fleet-sensitivity.csv"
+    out.to_csv(dest, index=False, float_format="%.4f")
+    print(f"   wrote {dest}")
 
 
 if __name__ == "__main__":
