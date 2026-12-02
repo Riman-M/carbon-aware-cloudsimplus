@@ -1,4 +1,79 @@
 name,basis,value,ci_lo,ci_hi,p,n,note
+us_full_rows,all,320.0,,,,,
+us_full_rows_excluded,all,18.0,,,,,
+us_full_rows_excluded_unfinished_inside_window,all,0.0,,,,,
+us_full_excluded_smallest_capacity,all,56.0,,,,,
+us_full_excluded_largest_capacity,all,56.0,,,,,
+us_full_rows_excluded_planned_past_window,all,18.0,,,,,
+us_full_excluded_earliest_planned_end_h,all,777.0,,,,,fallbacks planned to finish after the window
+us_full_hosts_per_region_min,all,59.0,,,,,
+us_full_hosts_per_region_max,all,59.0,,,,,
+us_home_rows,all,200.0,,,,,
+us_home_rows_excluded,all,0.0,,,,,
+us_home_rows_excluded_unfinished_inside_window,all,0.0,,,,,
+us_home_hosts_per_region_min,all,59.0,,,,,
+us_home_hosts_per_region_max,all,59.0,,,,,
+eu_full_rows,all,320.0,,,,,
+eu_full_rows_excluded,all,21.0,,,,,
+eu_full_rows_excluded_unfinished_inside_window,all,0.0,,,,,
+eu_full_excluded_smallest_capacity,all,55.0,,,,,
+eu_full_excluded_largest_capacity,all,55.0,,,,,
+eu_full_rows_excluded_planned_past_window,all,21.0,,,,,
+eu_full_excluded_earliest_planned_end_h,all,771.0,,,,,fallbacks planned to finish after the window
+eu_full_hosts_per_region_min,all,83.0,,,,,
+eu_full_hosts_per_region_max,all,83.0,,,,,
+us_july_home_rows,all,200.0,,,,,
+us_july_home_rows_excluded,all,0.0,,,,,
+us_july_home_rows_excluded_unfinished_inside_window,all,0.0,,,,,
+us_july_home_hosts_per_region_min,all,59.0,,,,,
+us_july_home_hosts_per_region_max,all,59.0,,,,,
+us_delayins_home_rows,all,200.0,,,,,
+us_delayins_home_rows_excluded,all,0.0,,,,,
+us_delayins_home_rows_excluded_unfinished_inside_window,all,0.0,,,,,
+us_delayins_home_hosts_per_region_min,all,17.0,,,,,
+us_delayins_home_hosts_per_region_max,all,48.0,,,,,
+us_linear_full_rows,all,320.0,,,,,
+us_linear_full_rows_excluded,all,18.0,,,,,
+us_linear_full_rows_excluded_unfinished_inside_window,all,0.0,,,,,
+us_linear_full_excluded_smallest_capacity,all,56.0,,,,,
+us_linear_full_excluded_largest_capacity,all,56.0,,,,,
+us_linear_full_rows_excluded_planned_past_window,all,18.0,,,,,
+us_linear_full_excluded_earliest_planned_end_h,all,777.0,,,,,fallbacks planned to finish after the window
+us_linear_full_hosts_per_region_min,all,59.0,,,,,
+us_linear_full_hosts_per_region_max,all,59.0,,,,,
+us_linear_home_rows,all,200.0,,,,,
+us_linear_home_rows_excluded,all,0.0,,,,,
+us_linear_home_rows_excluded_unfinished_inside_window,all,0.0,,,,,
+us_linear_home_hosts_per_region_min,all,59.0,,,,,
+us_linear_home_hosts_per_region_max,all,59.0,,,,,
+us_full_violations_spacetime_cap56_m6_mean,all,365.25,,,,4.0,
+us_full_violations_spacetime_cap56_m48_mean,all,141.33333333333334,,,,3.0,
+us_full_violations_cap56_max,all,586.0,,,,,"largest over policies, margins and seeds"
+us_full_violations_spacetime_cap84_m6_mean,all,0.0,,,,5.0,
+us_full_violations_spacetime_cap84_m48_mean,all,0.0,,,,5.0,
+us_full_violations_cap84_max,all,0.0,,,,,"largest over policies, margins and seeds"
+us_full_violations_spacetime_cap140_m6_mean,all,0.0,,,,5.0,
+us_full_violations_spacetime_cap140_m48_mean,all,0.0,,,,5.0,
+us_full_violations_cap140_max,all,0.0,,,,,"largest over policies, margins and seeds"
+us_full_violations_spacetime_cap350_m6_mean,all,0.0,,,,5.0,
+us_full_violations_spacetime_cap350_m48_mean,all,0.0,,,,5.0,
+us_full_violations_cap350_max,all,0.0,,,,,"largest over policies, margins and seeds"
+us_full_violations_above_cap56_max,all,0.0,,,,,
+us_full_requests,all,1000.0,,,,,
+eu_full_violations_spacetime_cap55_m6_mean,all,426.5,,,,4.0,
+eu_full_violations_spacetime_cap55_m48_mean,all,35.0,,,,2.0,
+eu_full_violations_cap55_max,all,650.0,,,,,"largest over policies, margins and seeds"
+eu_full_violations_spacetime_cap85_m6_mean,all,0.0,,,,5.0,
+eu_full_violations_spacetime_cap85_m48_mean,all,0.0,,,,5.0,
+eu_full_violations_cap85_max,all,0.0,,,,,"largest over policies, margins and seeds"
+eu_full_violations_spacetime_cap140_m6_mean,all,0.0,,,,5.0,
+eu_full_violations_spacetime_cap140_m48_mean,all,0.0,,,,5.0,
+eu_full_violations_cap140_max,all,0.0,,,,,"largest over policies, margins and seeds"
+eu_full_violations_spacetime_cap350_m6_mean,all,0.0,,,,5.0,
+eu_full_violations_spacetime_cap350_m48_mean,all,0.0,,,,5.0,
+eu_full_violations_cap350_max,all,0.0,,,,,"largest over policies, margins and seeds"
+eu_full_violations_above_cap55_max,all,0.0,,,,,
+eu_full_requests,all,1000.0,,,,,
 policy_spread_within_cell_max_pct,total,0.5244351590607543,,,,,
 policy_spread_within_cell_median_pct,total,0.21823502614213286,,,,,
 policy_spread_within_cell_max_pct,dyn,313.86111180658133,,,,,
@@ -183,3 +258,19 @@ linear_origin_ratio_cap84_m6,attr,1.1099062890214675,,,,,
 linear_origin_ratio_cap84_m48,attr,1.1189295290734678,,,,,
 linear_origin_ratio_cap350_m6,attr,2.7804587990020155,,,,,
 linear_origin_ratio_cap350_m48,attr,3.967063252725894,,,,,
+published_margin_effect_cap56,attr,0.6461669410215864,,,,,"submitted pass, fleet sized from 200 slots"
+published_margin_effect_cap84,attr,6.065560409835508,,,,,"submitted pass, fleet sized from 200 slots"
+published_margin_effect_cap140,attr,7.660517680185954,,,,,"submitted pass, fleet sized from 200 slots"
+published_margin_effect_cap350,attr,32.666442522437166,,,,,"submitted pass, fleet sized from 200 slots"
+published_origin_ratio_cap84_m6,attr,1.1264151765802155,,,,,"submitted pass, fleet sized from 200 slots"
+published_origin_ratio_cap84_m48,attr,1.1385201102090667,,,,,"submitted pass, fleet sized from 200 slots"
+published_origin_ratio_cap350_m6,attr,2.616971962702535,,,,,"submitted pass, fleet sized from 200 slots"
+published_origin_ratio_cap350_m48,attr,4.145976631014059,,,,,"submitted pass, fleet sized from 200 slots"
+published_us_space_reduction_cap56,attr,7.564708821434626,,,,,"submitted pass, fleet sized from 200 slots"
+published_eu_space_reduction_cap55,attr,14.356995759103157,,,,,"submitted pass, fleet sized from 200 slots"
+published_us_space_reduction_cap84,attr,17.65912332905698,,,,,"submitted pass, fleet sized from 200 slots"
+published_eu_space_reduction_cap85,attr,36.91248016107174,,,,,"submitted pass, fleet sized from 200 slots"
+published_us_space_reduction_cap140,attr,34.85829668305731,,,,,"submitted pass, fleet sized from 200 slots"
+published_eu_space_reduction_cap140,attr,64.12524750352269,,,,,"submitted pass, fleet sized from 200 slots"
+published_us_space_reduction_cap350,attr,65.9774112213636,,,,,"submitted pass, fleet sized from 200 slots"
+published_eu_space_reduction_cap350,attr,89.857169452746,,,,,"submitted pass, fleet sized from 200 slots"

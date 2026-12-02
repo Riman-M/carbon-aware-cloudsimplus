@@ -1,4 +1,36 @@
 name,basis,value,ci_lo,ci_hi,p,n,note
+us_full_rows,all,320.0,,,,,
+us_full_rows_excluded,all,38.0,,,,,
+us_full_rows_excluded_unfinished_inside_window,all,0.0,,,,,
+us_full_excluded_smallest_capacity,all,56.0,,,,,
+us_full_excluded_largest_capacity,all,84.0,,,,,
+us_full_rows_excluded_planned_past_window,all,38.0,,,,,
+us_full_excluded_earliest_planned_end_h,all,768.0,,,,,fallbacks planned to finish after the window
+us_full_hosts_per_region_min,all,32.0,,,,,
+us_full_hosts_per_region_max,all,63.0,,,,,
+us_home_rows,all,200.0,,,,,
+us_home_rows_excluded,all,2.0,,,,,
+us_home_rows_excluded_unfinished_inside_window,all,1.0,,,,,
+us_home_excluded_smallest_capacity,all,84.0,,,,,
+us_home_excluded_largest_capacity,all,350.0,,,,,
+us_home_rows_excluded_planned_past_window,all,1.0,,,,,
+us_home_excluded_earliest_planned_end_h,all,770.0,,,,,fallbacks planned to finish after the window
+us_home_hosts_per_region_min,all,32.0,,,,,
+us_home_hosts_per_region_max,all,63.0,,,,,
+us_full_violations_spacetime_cap56_m6_mean,all,1005.6666666666666,,,,3.0,
+us_full_violations_spacetime_cap56_m48_mean,all,791.0,,,,1.0,
+us_full_violations_cap56_max,all,1100.0,,,,,"largest over policies, margins and seeds"
+us_full_violations_spacetime_cap84_m6_mean,all,550.2,,,,5.0,
+us_full_violations_spacetime_cap84_m48_mean,all,9.5,,,,4.0,
+us_full_violations_cap84_max,all,713.0,,,,,"largest over policies, margins and seeds"
+us_full_violations_spacetime_cap140_m6_mean,all,0.0,,,,5.0,
+us_full_violations_spacetime_cap140_m48_mean,all,0.0,,,,5.0,
+us_full_violations_cap140_max,all,0.0,,,,,"largest over policies, margins and seeds"
+us_full_violations_spacetime_cap350_m6_mean,all,0.0,,,,5.0,
+us_full_violations_spacetime_cap350_m48_mean,all,0.0,,,,5.0,
+us_full_violations_cap350_max,all,0.0,,,,,"largest over policies, margins and seeds"
+us_full_violations_above_cap56_max,all,713.0,,,,,
+us_full_requests,all,2000.0,,,,,
 policy_spread_within_cell_max_pct,total,0.5391224368627601,,,,,
 policy_spread_within_cell_median_pct,total,0.11981195927046606,,,,,
 policy_spread_within_cell_max_pct,dyn,249.98064311060125,,,,,

@@ -39,8 +39,12 @@ def main():
 
     summary, inside_rows = [], []
     for d in dirs:
-        files = sorted(p for p in glob.glob(str(d / "**" / "*.csv"), recursive=True)
-                       if "tables" not in Path(p).parts and "score" not in Path(p).parts)
+        # Raw result files only. Tables, scores and the per-set summaries
+        # written by the analysis scripts repeat rows of the raw files and
+        # would be counted twice.
+        files = sorted(p for p in glob.glob(str(d / "**" / "*seed*.csv"), recursive=True)
+                       if not any(part in ("tables", "score") or part.startswith("summary")
+                                  for part in Path(p).parts))
         rows = excluded = past = inside = late = misplaced = uncreated = 0
         used = 0
         for p in files:
