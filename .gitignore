@@ -24,6 +24,7 @@ data/subsets/sub*/
 data/holdout-*/h*/
 data/wl_seed*/
 data/wl_huawei_seed*/
+data/diag-huawei-seed4/
 
 # ---------------------------------------------------------------
 # Results.
@@ -33,6 +34,7 @@ data/wl_huawei_seed*/
 # file that each run overwrites.
 # ---------------------------------------------------------------
 results/results.csv
+results/diag/
 
 # ---------------------------------------------------------------
 # Java / Maven
