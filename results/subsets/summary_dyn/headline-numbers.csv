@@ -7,6 +7,14 @@ reduction_space+time_cap55_median,dyn,14.547930382314295,6.3293555769439465,26.3
 reduction_space+time_cap85_median,dyn,34.27429580883229,14.743669238106188,55.17699293611188,,30,ci_lo and ci_hi hold the range across sets
 reduction_space+time_cap140_median,dyn,56.97822139297744,20.769427544579347,77.2299501800274,,30,ci_lo and ci_hi hold the range across sets
 reduction_space+time_cap350_median,dyn,77.52524094951636,22.99280146428373,90.78128632407858,,30,ci_lo and ci_hi hold the range across sets
+share_space_cap55_median,dyn,0.3203333333333333,0.2956666666666667,0.3263333333333333,,30,ci_lo and ci_hi hold the range across sets
+share_space_cap85_median,dyn,0.657,0.37199999999999994,0.657,,30,ci_lo and ci_hi hold the range across sets
+share_space_cap140_median,dyn,0.8383333333333333,0.38366666666666666,0.8383333333333333,,30,ci_lo and ci_hi hold the range across sets
+share_space_cap350_median,dyn,0.995,0.36366666666666664,0.995,,30,ci_lo and ci_hi hold the range across sets
+share_space+time_cap55_median,dyn,0.5245,0.311,0.5525,,30,ci_lo and ci_hi hold the range across sets
+share_space+time_cap85_median,dyn,0.7103333333333334,0.3406666666666667,0.7233333333333333,,30,ci_lo and ci_hi hold the range across sets
+share_space+time_cap140_median,dyn,0.8766666666666666,0.5630000000000001,0.911,,30,ci_lo and ci_hi hold the range across sets
+share_space+time_cap350_median,dyn,0.9966666666666667,0.606,1.0,,30,ci_lo and ci_hi hold the range across sets
 simple_log_dominance_cap55_slope,dyn,0.28893743813844824,-0.7506242184644054,1.3284990947413018,0.5736665253908501,30,
 simple_log_dominance_cap55_r2,dyn,0.011444132568925736,,,,30,
 simple_log_spread_cap55_slope,dyn,1.7413271636758487,1.229441532606931,2.2532127947447664,1.4119202345202987e-07,30,
