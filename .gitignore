@@ -36,6 +36,17 @@ data/diag-huawei-seed4/
 results/results.csv
 # results/diag/
 
+
+
+#---------------------------------------------------------------
+# Figures
+#
+# Keep figures/ under version control, since they are the
+# final outputs of the paper, but exclude the scratch files that each
+# run overwrites.
+#---------------------------------------------------------------
+figures/
+
 # ---------------------------------------------------------------
 # Java / Maven
 # ---------------------------------------------------------------
