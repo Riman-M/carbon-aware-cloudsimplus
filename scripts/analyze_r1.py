@@ -279,6 +279,17 @@ def section_c(home, basis, tag="", quiet=False):
     return rows
 
 
+def write_origin_means(out, arm, home, basis):
+    """Each origin's emissions (kgCO2eq), mean over seeds, with space shifting
+    in the same cell, so that any single origin quoted in the text has a file."""
+    g = origin_means(home, basis)
+    sp = (home[home.policy == "space"].groupby(["total_capacity", "deadline_margin_h"])
+          [COL[basis]].mean().div(1000).rename("space").reset_index())
+    g = g.merge(sp, on=["total_capacity", "deadline_margin_h"], how="left")
+    out.mkdir(parents=True, exist_ok=True)
+    g.to_csv(out / f"origin-means-{arm}-{basis}.csv", index=False, float_format="%.3f")
+
+
 # ---------------------------------------------------------------- D
 
 def reduction(df, basis, policy="space"):
@@ -351,8 +362,8 @@ def tex_tables(out, basis, a, b, c, d):
              "Slots & Margin (h) & Origin mean CI & Origin diurnal amplitude & Share in origin \\\\",
              "\\midrule"]
     for cap, m, rc, rd, ps, share in b:
-        lines.append(f"{cap} & {m} & ${rc[0]:+.3f}$ [{rc[1]:+.2f}, {rc[2]:+.2f}] & "
-                     f"${rd[0]:+.3f}$ [{rd[1]:+.2f}, {rd[2]:+.2f}] & {share:.2f} \\\\")
+        lines.append(f"{cap} & {m} & ${rc[0]:+.3f}$ [${rc[1]:+.2f}$, ${rc[2]:+.2f}$] & "
+                     f"${rd[0]:+.3f}$ [${rd[1]:+.2f}$, ${rd[2]:+.2f}$] & {share:.2f} \\\\")
     lines += ["\\bottomrule", "\\end{tabular}"]
     tex_write(out / f"table-origin-correlation-{basis}.tex",
               f"% Pearson r over origins (origin means over seeds), 95% Fisher CI; {basis} basis\n"
@@ -466,6 +477,7 @@ def main():
         a = section_a(arms["us_full"], basis)
         b = section_b(arms["us_home"], basis, us_mean, us_diu)
         c = section_c(arms["us_home"], basis)
+        write_origin_means(out, "us_home", arms["us_home"], basis)
         d = section_d(arms["us_full"], arms["eu_full"], basis, us_mean, eu_mean) \
             if arms["eu_full"] is not None else None
         record(basis, a, b, c, d)
@@ -474,6 +486,7 @@ def main():
         if arms["us_july_home"] is not None:
             bj = section_b(arms["us_july_home"], basis, jul_mean, jul_diu, tag="-july")
             cj = section_c(arms["us_july_home"], basis, tag="-july")
+            write_origin_means(out, "us_july_home", arms["us_july_home"], basis)
             for cap, m, rc, rd, ps, share in bj:
                 headline(f"july_origin_ci_r_cap{cap}_m{m}", basis, rc[0], rc[1], rc[2], rc[3], rc[4])
                 headline(f"july_origin_diurnal_r_cap{cap}_m{m}", basis, rd[0], rd[1], rd[2], rd[3], rd[4])

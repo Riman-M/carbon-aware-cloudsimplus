@@ -35,6 +35,19 @@ import pandas as pd
 from scipy import stats
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import predict_holdout as ph  # noqa: E402
+
+# Every number the manuscript quotes from this analysis is also written to
+# summary_<basis>/headline-numbers.csv, so that none rests on console output.
+HEADLINE = []
+
+
+def headline(name, value, lo=np.nan, hi=np.nan, p=np.nan, n=np.nan, note=""):
+    HEADLINE.append({"name": name, "basis": BASIS, "value": value, "ci_lo": lo,
+                     "ci_hi": hi, "p": p, "n": n, "note": note})
+
+
 # Accounting basis for every reduction reported: "attr" (attributed, full draw
 # of active hosts) or "dyn" (draw above idle only). The fidelity diagnostic
 # showed the attributed basis depends on how many hosts are provisioned,
@@ -108,6 +121,38 @@ def ols(y, X, names):
     return tab, r2, n
 
 
+def ols_cluster(y, X, names, groups):
+    """OLS with standard errors clustered by group (CR1 small-sample
+    correction), and intervals and p-values from t with G - 1 degrees of
+    freedom, G the number of clusters. Used wherever cells sharing a region
+    set enter one regression, since such cells are not independent."""
+    X = np.column_stack([np.ones(len(y)), X])
+    n, k = X.shape
+    beta, *_ = np.linalg.lstsq(X, y, rcond=None)
+    resid = y - X @ beta
+    bread = np.linalg.inv(X.T @ X)
+    groups = np.asarray(groups)
+    labels = np.unique(groups)
+    G = len(labels)
+    if G < 2:
+        raise SystemExit("clustered standard errors need at least two clusters")
+    meat = np.zeros((k, k))
+    for g in labels:
+        sg = X[groups == g].T @ resid[groups == g]
+        meat += np.outer(sg, sg)
+    corr = G / (G - 1) * (n - 1) / (n - k)
+    cov = corr * bread @ meat @ bread
+    se = np.sqrt(np.diag(cov))
+    t = beta / se
+    p = 2 * stats.t.sf(np.abs(t), G - 1)
+    q = stats.t.ppf(0.975, G - 1)
+    r2 = 1 - (resid @ resid) / ((y - y.mean()) @ (y - y.mean()))
+    tab = pd.DataFrame({"coef": beta, "se": se, "lo95": beta - q * se,
+                        "hi95": beta + q * se, "p": p},
+                       index=["intercept"] + names)
+    return tab, r2, n, G
+
+
 def corr_ci(r, n):
     """Fisher-z 95 % interval for a Pearson coefficient."""
     if n <= 3 or abs(r) >= 1:
@@ -168,6 +213,8 @@ def report_simple(r):
         for d in ["log_dominance", "log_spread", "headroom"]:
             tab, r2, n = ols(g.red.values, g[[d]].values, [d])
             row = tab.loc[d]
+            headline(f"simple_{d}_cap{cap}_slope", row.coef, row.lo95, row.hi95, row.p, n)
+            headline(f"simple_{d}_cap{cap}_r2", r2, n=n)
             print(f"  {cap:>5d}  {d:<14} {r2:6.3f} {row.coef:9.2f} "
                   f"[{row.lo95:8.2f}, {row.hi95:8.2f}] {fmt_p(row.p):>9}")
         print()
@@ -184,8 +231,10 @@ def report_joint(s):
         tab, r2, n = ols(g.red.values, g[["log_dominance", "headroom"]].values,
                          ["log_dominance", "headroom"])
         print(f"  cap {cap}:  R2 = {r2:.3f}, n = {n}")
+        headline(f"joint_cap{cap}_r2", r2, n=n)
         for name in ["log_dominance", "headroom"]:
             row = tab.loc[name]
+            headline(f"joint_{name}_cap{cap}", row.coef, row.lo95, row.hi95, row.p, n)
             print(f"     {name:<14} {row.coef:8.2f}  [{row.lo95:7.2f}, {row.hi95:7.2f}]  p = {fmt_p(row.p)}")
         print()
 
@@ -207,8 +256,12 @@ def report_concentration(r):
     names.append("policy_space+time")
     X.append(d.headroom.values)
     names.append("headroom")
-    tab, r2, n = ols(d.red.values, np.column_stack(X), names)
-    print(f"  R2 = {r2:.3f}, n = {n}")
+    tab, r2, n, G = ols_cluster(d.red.values, np.column_stack(X), names, d.set.values)
+    print(f"  R2 = {r2:.3f}, n = {n}, standard errors clustered by set ({G} sets)")
+    row = tab.loc["share_pct"]
+    headline("concentration_share_coef", row.coef, row.lo95, row.hi95, row.p, n,
+             note=f"pp of reduction per pp of share; clustered by set, {G} clusters")
+    headline("concentration_r2", r2, n=n)
     shown = tab.copy()
     shown["p"] = shown.p.map(fmt_p)
     print(shown.to_string(float_format=lambda v: f"{v:9.3f}"))
@@ -216,7 +269,47 @@ def report_concentration(r):
     # The bivariate figure the manuscript reported, for comparison.
     rr = stats.pearsonr(d.max_region_share, d.red)
     print(f"\n  bivariate corr(share, reduction) = {rr.statistic:+.3f}, n = {len(d)}")
+    headline("concentration_bivariate_r", rr.statistic, n=len(d))
     print("  Note: share correlates with emissions negatively and with reduction positively.")
+
+
+def report_headroom(r, desc, subset_dir, results_dir):
+    """Capacity-filled headroom H_c against the observed reduction of space
+    shifting, on the 30 subsets. This is the analysis from which H_c was
+    identified, so it is exploratory; the confirmatory tests are the
+    pre-registered hold-out rounds."""
+    print("\n" + "=" * 78)
+    print("6. Capacity-filled headroom (exploratory: the form was chosen on these sets)")
+    print("=" * 78)
+    mean_ci, _ = region_profiles(subset_dir)
+    loads = ph.seed_loads(results_dir)
+    regs = dict(zip(desc.set, desc.regions.str.split("|")))
+    sp = r[r.policy == "space"].copy()
+    sp["hc"] = [100 * ph.filled_headroom([mean_ci[x] for x in regs[st]], cap, loads[seed])
+                for st, seed, cap in zip(sp.set, sp.seed, sp.total_capacity)]
+    g = sp.groupby(["set", "total_capacity"]).agg(
+        red=("red", "mean"), hc=("hc", "mean"), dominance=("dominance", "first")).reset_index()
+    tab, r2, n, G = ols_cluster(g.red.values, g[["hc"]].values, ["hc"], g.set.values)
+    row = tab.loc["hc"]
+    print(f"  pooled over capacities: reduction = {tab.loc['intercept'].coef:.2f} + "
+          f"{row.coef:.3f} H_c  [{row.lo95:.3f}, {row.hi95:.3f}], R2 = {r2:.3f}, "
+          f"n = {n}, clustered by set ({G})")
+    headline("headroom_pooled_slope", row.coef, row.lo95, row.hi95, row.p, n,
+             note=f"exploratory; clustered by set, {G} clusters")
+    headline("headroom_pooled_intercept", tab.loc["intercept"].coef,
+             tab.loc["intercept"].lo95, tab.loc["intercept"].hi95, n=n)
+    headline("headroom_pooled_r2", r2, n=n)
+    g["log_dominance"] = np.log(g.dominance)
+    for cap, gg in g.groupby("total_capacity"):
+        t1, r21, n1 = ols(gg.red.values, gg[["hc"]].values, ["hc"])
+        t2, r22, n2 = ols(gg.red.values, gg[["log_dominance", "hc"]].values, ["log_dominance", "hc"])
+        d = t2.loc["log_dominance"]
+        print(f"  cap {cap}: H_c alone R2 = {r21:.3f}, slope {t1.loc['hc'].coef:.3f};  "
+              f"with log dominance: dominance {d.coef:+.2f} [{d.lo95:+.2f}, {d.hi95:+.2f}] p = {fmt_p(d.p)}")
+        headline(f"headroom_cap{cap}_slope", t1.loc["hc"].coef, t1.loc["hc"].lo95, t1.loc["hc"].hi95,
+                 t1.loc["hc"].p, n1)
+        headline(f"headroom_cap{cap}_r2", r21, n=n1)
+        headline(f"headroom_dominance_given_hc_cap{cap}", d.coef, d.lo95, d.hi95, d.p, n2)
 
 
 def report_origin(origin, mean_ci, diurnal):
@@ -251,6 +344,16 @@ def report_origin(origin, mean_ci, diurnal):
               f"range [{gg.home_share.min():.2f}, {gg.home_share.max():.2f}]")
         print(f"    worst/best origin ratio:          median {gg.spread.median():.2f}, "
               f"range [{gg.spread.min():.2f}, {gg.spread.max():.2f}]")
+        n = len(gg)
+        headline(f"origin_r_ci_cap{cap}_median", gg.r_ci.median(), gg.r_ci.min(), gg.r_ci.max(), n=n,
+                 note="ci_lo and ci_hi hold the range across sets")
+        headline(f"origin_r_ci_cap{cap}_sets_above_0.8", int((gg.r_ci > 0.8).sum()), n=n)
+        headline(f"origin_r_diurnal_cap{cap}_median", gg.r_di.median(), gg.r_di.min(), gg.r_di.max(),
+                 n=n, note="ci_lo and ci_hi hold the range across sets")
+        headline(f"origin_ratio_cap{cap}_median", gg.spread.median(), gg.spread.min(), gg.spread.max(),
+                 n=n, note="ci_lo and ci_hi hold the range across sets")
+        headline(f"origin_home_share_cap{cap}_median", gg.home_share.median(), gg.home_share.min(),
+                 gg.home_share.max(), n=n, note="ci_lo and ci_hi hold the range across sets")
     return o
 
 
@@ -276,6 +379,8 @@ def main():
     report_joint(s)
     report_concentration(r)
 
+    report_headroom(r, desc, subset_dir, results_dir)
+
     out = results_dir / f"summary_{BASIS}"
     out.mkdir(exist_ok=True)
     r.to_csv(out / "reductions_by_cell.csv", index=False)
@@ -286,7 +391,8 @@ def main():
         mean_ci, diurnal = region_profiles(subset_dir)
         o = report_origin(origin, mean_ci, diurnal)
         o.to_csv(out / "origin_by_set.csv", index=False)
-    print(f"\nsummary tables written to {out}")
+    pd.DataFrame(HEADLINE).to_csv(out / "headline-numbers.csv", index=False)
+    print(f"\nsummary tables and {len(HEADLINE)} headline numbers written to {out}")
 
 
 if __name__ == "__main__":
