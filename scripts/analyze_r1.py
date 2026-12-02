@@ -379,11 +379,15 @@ def tex_tables(out, basis, a, b, c, d):
               + "\n".join(lines) + "\n")
 
     if d:
-        lines = ["\\begin{tabular}{rrrr}", "\\toprule",
-                 "Utilisation (US / EU) & US set & EU set & EU/US \\\\", "\\midrule"]
-        for c_u, uu, mu, c_e, ue, mel, p, ratio, *_ in d:
+        lines = ["\\begin{tabular}{rrrrrr}", "\\toprule",
+                 "& \\multicolumn{2}{c}{US set} & \\multicolumn{2}{c}{EU set} & \\\\",
+                 "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}",
+                 "Utilisation (US / EU) & Observed & $\\mathcal{H}$ & Observed & $\\mathcal{H}$ & EU/US \\\\",
+                 "\\midrule"]
+        for c_u, uu, mu, c_e, ue, mel, p, ratio, hcu, hce in d:
             lines.append(f"{uu:.1f} / {ue:.1f}\\,\\% & {tx(mu[0])} [{tx(mu[1])}, {tx(mu[2])}] & "
-                         f"{tx(mel[0])} [{tx(mel[1])}, {tx(mel[2])}] & {ratio:.2f} \\\\")
+                         f"{hcu:.1f} & {tx(mel[0])} [{tx(mel[1])}, {tx(mel[2])}] & {hce:.1f} & "
+                         f"{ratio:.2f} \\\\")
         lines += ["\\bottomrule", "\\end{tabular}"]
         tex_write(out / f"table-region-set-{basis}.tex",
                   f"% space vs round-robin reduction (%), mean [95% CI] over seeds; {basis} basis\n"
@@ -412,6 +416,8 @@ def record(basis, a, b, c, d, prefix=""):
         headline(f"{prefix}us_space_reduction_cap{c_u}", basis, mu[0], mu[1], mu[2], np.nan, mu[3])
         headline(f"{prefix}eu_space_reduction_cap{c_e}", basis, mel[0], mel[1], mel[2], np.nan, mel[3])
         headline(f"{prefix}eu_us_ratio_cap{c_u}", basis, ratio, p=p)
+        headline(f"{prefix}us_hc_cap{c_u}", basis, hcu, note="capacity-filled headroom, mean load")
+        headline(f"{prefix}eu_hc_cap{c_e}", basis, hce, note="capacity-filled headroom, mean load")
 
 
 # ---------------------------------------------------------------- main
@@ -498,6 +504,8 @@ def main():
             di = arms["us_delayins_home"]
             print(f"\n  delay-insensitive: requests per run {sorted(di.requests.unique())}, "
                   f"mean VM lifetime {di.vm_hours.mean() / di.requests.mean():.1f} h")
+            headline("delayins_mean_lifetime_h", basis, di.vm_hours.mean() / di.requests.mean())
+            headline("delayins_requests", basis, int(di.requests.max()))
             bd = section_b(di, basis, us_mean, us_diu, tag="-delay-insensitive")
             for cap, m, rc, rd, ps, share in bd:
                 headline(f"delayins_origin_ci_r_cap{cap}_m{m}", basis, rc[0], rc[1], rc[2], rc[3], rc[4])

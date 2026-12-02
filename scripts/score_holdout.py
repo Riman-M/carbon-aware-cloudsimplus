@@ -97,6 +97,7 @@ def main():
     m = pred.merge(cell, on=["set", "total_capacity"], how="inner")
     print(f"cells scored: {len(m)} of {len(pred)} predicted")
 
+    summary, levels = [], []
     for basis in ("dyn", "attr"):
         err = m[basis] - m[f"pred_{basis}"]
         mae = err.abs().mean()
@@ -116,11 +117,26 @@ def main():
         by = m.assign(abs_err=err.abs()).groupby(["size", "util_rank"]).abs_err.agg(["mean", "max"])
         print("  absolute error by set size and capacity level (pp):")
         print(by.to_string(float_format=lambda v: f"{v:6.2f}"))
+        # The same quantities, written to files so that the manuscript quotes
+        # a file rather than this console output. Nothing here alters the
+        # computation of the criteria above.
+        summary.append({"basis": basis, "cells": len(m), "mae_pp": mae, "c1_pass": mae <= 5.0,
+                        "r": r, "c2_pass": r >= 0.90, "slope_raw_hc": lr.slope,
+                        "slope_lo95": lo, "slope_hi95": hi, "c3_pass": lo <= 1.0 <= hi,
+                        "intercept": lr.intercept, "r2": lr.rvalue ** 2,
+                        "mean_signed_error_pp": err.mean()})
+        lv = m.assign(abs_err=err.abs(), err=err).groupby("util_rank").agg(
+            mae_pp=("abs_err", "mean"), max_abs_pp=("abs_err", "max"),
+            mean_signed_pp=("err", "mean"), cells=("abs_err", "size")).reset_index()
+        lv.insert(0, "basis", basis)
+        levels.append(lv)
 
     out = RESULTS / "score"
     out.mkdir(exist_ok=True)
     m.to_csv(out / "holdout-scored.csv", index=False)
-    print(f"\ncell-level table written to {out / 'holdout-scored.csv'}")
+    pd.DataFrame(summary).to_csv(out / "score-summary.csv", index=False, float_format="%.6f")
+    pd.concat(levels).to_csv(out / "error-by-level.csv", index=False, float_format="%.6f")
+    print(f"\ncell-level table, criteria and error by capacity level written to {out}")
 
 
 if __name__ == "__main__":

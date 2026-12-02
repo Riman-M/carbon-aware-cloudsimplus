@@ -38,6 +38,7 @@ VARIANTS = [("baseline 30/70", Path("results/r1")),
 
 def top_bucket_counts():
     print("VMs in a top bucket, per sampled workload (changed by the substitution):")
+    rows = []
     for name, d in VARIANTS[1:]:
         files = sorted(d.glob("vm-requests-seed*.csv"))
         if not files:
@@ -50,6 +51,11 @@ def top_bucket_counts():
             hours = w.duration_h[(w.pes == core) | (w.ram_mb == mem)].sum()
             print(f"  {name:<12} {f.stem}: {n_core} by cores, {n_mem} by memory, "
                   f"{100 * hours / w.duration_h.sum():.1f}% of VM-hours")
+            rows.append({"variant": name, "workload": f.stem, "vms_by_cores": n_core,
+                         "vms_by_memory": n_mem,
+                         "vms_changed": int(((w.pes == core) | (w.ram_mb == mem)).sum()),
+                         "pct_vm_hours": 100 * hours / w.duration_h.sum()})
+    return pd.DataFrame(rows)
 
 
 def summarise(d, basis):
@@ -76,7 +82,9 @@ def summarise(d, basis):
 
 
 def main():
-    top_bucket_counts()
+    counts = top_bucket_counts()
+    counts.to_csv("results/bucket/top-bucket-counts.csv", index=False, float_format="%.3f")
+    table = []
     for basis in ar.BASES:
         print("\n" + "=" * 100)
         print(f"{basis} basis" + (" (primary)" if basis == "dyn" else ""))
@@ -86,10 +94,26 @@ def main():
         print(f"{'quantity':<36}" + "".join(f"{name:>22}" for name, _ in cols))
         for k in keys:
             cells = []
-            for _, res in cols:
+            for name, res in cols:
                 m, lo, hi = res[k]
                 cells.append(f"{m:8.3f}" if np.isnan(lo) else f"{m:7.2f} [{lo:6.2f},{hi:6.2f}]")
+                table.append({"basis": basis, "quantity": k, "variant": name,
+                              "value": m, "ci_lo": lo, "ci_hi": hi})
             print(f"{k:<36}" + "".join(f"{c:>22}" for c in cells))
+    t = pd.DataFrame(table)
+    # Whether each variant's value lies inside the baseline interval, the
+    # statement the manuscript makes about this test.
+    base = t[t.variant == VARIANTS[0][0]].set_index(["basis", "quantity"])
+    t["inside_baseline_ci"] = [
+        bool(base.loc[(b, q), "ci_lo"] <= v <= base.loc[(b, q), "ci_hi"])
+        if not np.isnan(base.loc[(b, q), "ci_lo"]) else np.nan
+        for b, q, v in zip(t.basis, t.quantity, t.value)]
+    t.to_csv("results/bucket/bucket-comparison.csv", index=False, float_format="%.6f")
+    outside = t[(t.variant != VARIANTS[0][0]) & (t.inside_baseline_ci == False)]  # noqa: E712
+    print(f"\nvariant values outside the baseline 95% interval: {len(outside)}")
+    if len(outside):
+        print(outside.to_string(index=False))
+    print("wrote results/bucket/bucket-comparison.csv and results/bucket/top-bucket-counts.csv")
 
 
 if __name__ == "__main__":

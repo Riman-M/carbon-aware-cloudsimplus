@@ -195,6 +195,8 @@ def report_by_capacity(r):
         print(f"\n  {pol}: {BASIS} reduction (%), min / median / max across subsets")
         for cap in per.columns:
             col = per[cap]
+            headline(f"reduction_{pol}_cap{cap}_median", col.median(), col.min(), col.max(),
+                     n=len(col), note="ci_lo and ci_hi hold the range across sets")
             print(f"    cap {cap:>4d}  {col.min():6.1f}  {col.median():6.1f}  {col.max():6.1f}"
                   f"   (sd across seeds, median {g[g.total_capacity == cap].groupby('set').red.std().median():.1f})")
 
