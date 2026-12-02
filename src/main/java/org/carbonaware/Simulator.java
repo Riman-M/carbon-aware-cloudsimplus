@@ -223,6 +223,29 @@ public final class Simulator {
             b.submitVmList(vmsByRegion.get(region));
             b.submitCloudletList(cloudletsByRegion.get(region));
         }
+        // Diagnostic for the schedule-fidelity check (-Dsim.diag=true). Records
+        // when each VM was placed on a host and when a creation attempt failed,
+        // so that a cloudlet left unfinished inside the window can be traced to
+        // a late creation or to slow execution. Off by default; it does not
+        // change the simulation.
+        final boolean diag = Boolean.getBoolean("sim.diag");
+        final Map<Long, Double> placedAtSec = new HashMap<>();
+        final Map<Long, Double> firstFailSec = new HashMap<>();
+        final Map<Long, Integer> failCount = new HashMap<>();
+        final Map<Long, Long> placedHost = new HashMap<>();
+        if (diag) {
+            for (final Vm vm : vms) {
+                vm.addOnHostAllocationListener(info -> {
+                    placedAtSec.putIfAbsent(info.getVm().getId(), info.getTime());
+                    placedHost.putIfAbsent(info.getVm().getId(), info.getHost().getId());
+                });
+                vm.addOnCreationFailureListener(info -> {
+                    firstFailSec.putIfAbsent(info.getVm().getId(), info.getTime());
+                    failCount.merge(info.getVm().getId(), 1, Integer::sum);
+                });
+            }
+        }
+
         sim.start();
 
         // Placement is read back from each broker's created list rather than from
@@ -293,6 +316,33 @@ public final class Simulator {
         for (final var e : plannedFinishSec.entrySet()) {
             if (!finishedIds.contains(e.getKey())) {
                 unfinishedPlannedEndH = Math.max(unfinishedPlannedEndH, e.getValue() / 3600.0);
+            }
+        }
+
+        if (diag && unfinishedPlannedEndH >= 0 && unfinishedPlannedEndH * 3600.0 < windowSec) {
+            System.out.printf("DIAG %s cap=%d margin=%d: work planned to finish inside the window is unfinished%n",
+                planner.name(), capByRegion.values().stream().mapToInt(Integer::intValue).sum(), deadlineMarginH);
+            final Map<Long, VmRequest> reqById = new HashMap<>();
+            plan.keySet().forEach(r -> reqById.put(r.id(), r));
+            final Map<Long, Placement> plById = new HashMap<>();
+            plan.forEach((r, pl) -> plById.put(r.id(), pl));
+            for (final List<Cloudlet> list : cloudletsByRegion.values()) {
+                for (final Cloudlet c : list) {
+                    final long id = c.getId();
+                    if (finishedIds.contains(id) || plannedFinishSec.get(id) >= windowSec) continue;
+                    final VmRequest r = reqById.get(id);
+                    final Placement pl = plById.get(id);
+                    System.out.printf(
+                        "DIAG   vm %d: %d PEs, %d MB, region %s, planned start %d h, planned finish %.0f h, "
+                        + "placed at %s on host %s, creation failures %d (first at %s), "
+                        + "cloudlet %s, %.1f%% done%n",
+                        id, r.pes(), r.ramMb(), pl.region(), pl.startHour(), plannedFinishSec.get(id) / 3600.0,
+                        placedAtSec.containsKey(id) ? String.format("%.2f h", placedAtSec.get(id) / 3600.0) : "never",
+                        placedHost.containsKey(id) ? placedHost.get(id).toString() : "none",
+                        failCount.getOrDefault(id, 0),
+                        firstFailSec.containsKey(id) ? String.format("%.2f h", firstFailSec.get(id) / 3600.0) : "n/a",
+                        c.getStatus(), 100.0 * c.getFinishedLengthSoFar() / c.getLength());
+                }
             }
         }
 
