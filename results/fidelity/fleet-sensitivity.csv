@@ -1,0 +1,4 @@
+basis,cells,mean_change_pct,min_change_pct,max_change_pct,max_abs_change_pct
+total,80,72.8497,72.5100,73.3276,73.3276
+dyn,80,-0.4003,-1.5612,0.0000,1.5612
+attr,80,8.8754,0.0000,31.7844,31.7844
