@@ -201,6 +201,19 @@ def report_by_capacity(r):
                   f"   (sd across seeds, median {g[g.total_capacity == cap].groupby('set').red.std().median():.1f})")
 
 
+def report_share(r):
+    """Share of the workload in the busiest region under each spatial
+    policy, per capacity level, across subsets (mean over seeds first)."""
+    print("\n  share of the workload in the busiest region, min / median / max across subsets")
+    for pol, g in r.groupby("policy"):
+        per = g.groupby(["total_capacity", "set"]).max_region_share.mean().unstack(0)
+        for cap in per.columns:
+            col = per[cap]
+            print(f"    {pol:<11} cap {cap:>4d}  {col.min():.3f}  {col.median():.3f}  {col.max():.3f}")
+            headline(f"share_{pol}_cap{cap}_median", col.median(), col.min(), col.max(),
+                     n=len(col), note="ci_lo and ci_hi hold the range across sets")
+
+
 def report_simple(r):
     print("\n" + "=" * 78)
     print("2. Which composition descriptor predicts the reduction? (space, per capacity)")
@@ -377,6 +390,7 @@ def main():
 
     r = reductions(core, desc)
     report_by_capacity(r)
+    report_share(r)
     s = report_simple(r)
     report_joint(s)
     report_concentration(r)
