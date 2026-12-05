@@ -10,11 +10,12 @@
 #  Training split only (VMs created before day 14). The evaluation split
 #  stays unopened until the full run.
 #
-#  Results go to results\paper-c. Every file name carries the workload,
+#  Results go to results\paper-c\offline-train-main. Every file name carries the workload,
 #  the regions, the carbon basis, the window start and the split, so no
 #  run overwrites another.
 # ===================================================================
 $ErrorActionPreference = "Stop"
+$Out        = "results\paper-c\offline-train-main"
 $Script     = "scripts\payback_offline.py"
 $CC         = "data\carboncast"
 $Azure      = "data\AzureVMTraces\vmtable_with_header.csv"
@@ -28,7 +29,7 @@ function Check($step) { if ($LASTEXITCODE -ne 0) { throw "FAILED at: $step" } }
 foreach ($f in @($Script, $Azure, $Huawei)) {
     if (-not (Test-Path $f)) { throw "$f is missing" }
 }
-New-Item -ItemType Directory -Force -Path "results\paper-c" | Out-Null
+New-Item -ItemType Directory -Force -Path $Out | Out-Null
 
 $n = 0
 foreach ($w in $Windows) {
@@ -37,7 +38,7 @@ foreach ($w in $Windows) {
         $step = "azure, regions $r, window $w"
         Write-Host "`n############ run $n of 16: $step ############"
         python $Script --vmtable $Azure --has-header --carboncast-dir $CC `
-            --regions $r --ci-start $w --split train
+            --regions $r --ci-start $w --split train --out $Out
         Check $step
 
         foreach ($cpu in $CpuLevels) {
@@ -45,9 +46,9 @@ foreach ($w in $Windows) {
             $step = "huawei at $cpu % CPU, regions $r, window $w"
             Write-Host "`n############ run $n of 16: $step ############"
             python $Script --vm-format huawei --assumed-cpu $cpu --vmtable $Huawei `
-                --carboncast-dir $CC --regions $r --ci-start $w --split train
+                --carboncast-dir $CC --regions $r --ci-start $w --split train --out $Out
             Check $step
         }
     }
 }
-Write-Host "`nAll 16 offline runs finished. Results are in results\paper-c."
+Write-Host "`nAll 16 offline runs finished. Results are in $Out."

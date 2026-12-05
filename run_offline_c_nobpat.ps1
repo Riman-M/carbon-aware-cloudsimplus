@@ -12,9 +12,10 @@
 #
 #  Same runs as run_offline_c.ps1 for this region set: Azure, and
 #  Huawei-East-1 at 10, 50 and 100 % assumed CPU, for both windows.
-#  8 runs, training split only. Results go to results\paper-c.
+#  8 runs, training split only. Results go to results\paper-c\offline-train-nobpat.
 # ===================================================================
 $ErrorActionPreference = "Stop"
+$Out     = "results\paper-c\offline-train-nobpat"
 $Script  = "scripts\payback_offline.py"
 $CC      = "data\carboncast"
 $Azure   = "data\AzureVMTraces\vmtable_with_header.csv"
@@ -28,7 +29,7 @@ function Check($step) { if ($LASTEXITCODE -ne 0) { throw "FAILED at: $step" } }
 foreach ($f in @($Script, $Azure, $Huawei)) {
     if (-not (Test-Path $f)) { throw "$f is missing" }
 }
-New-Item -ItemType Directory -Force -Path "results\paper-c" | Out-Null
+New-Item -ItemType Directory -Force -Path $Out | Out-Null
 
 $n = 0
 foreach ($w in $Windows) {
@@ -36,7 +37,7 @@ foreach ($w in $Windows) {
     $step = "azure, regions $Regions, window $w"
     Write-Host "`n############ run $n of 8: $step ############"
     python $Script --vmtable $Azure --has-header --carboncast-dir $CC `
-        --regions $Regions --ci-start $w --split train
+        --regions $Regions --ci-start $w --split train --out $Out
     Check $step
 
     foreach ($cpu in $CpuLevels) {
@@ -44,8 +45,8 @@ foreach ($w in $Windows) {
         $step = "huawei at $cpu % CPU, regions $Regions, window $w"
         Write-Host "`n############ run $n of 8: $step ############"
         python $Script --vm-format huawei --assumed-cpu $cpu --vmtable $Huawei `
-            --carboncast-dir $CC --regions $Regions --ci-start $w --split train
+            --carboncast-dir $CC --regions $Regions --ci-start $w --split train --out $Out
         Check $step
     }
 }
-Write-Host "`nAll 8 runs finished. Results are in results\paper-c."
+Write-Host "`nAll 8 runs finished. Results are in $Out."
