@@ -10,6 +10,13 @@ each policy would make:
           covers the migration cost (H = 6, 24, 168 h; margin 0)
   p3      P3, migrate when the estimated probability that the VM outlives
           its payback time, S(a + T*) / S(a), is at least q (q = 0.5, 0.75, 0.9)
+  p3 EV   P3 with an expected-value gate (added 6 Dec 2026 after the training
+          results): migrate when P_vm * PUE * integral, from t + D to the end of
+          the end of the split's accounting window (day 14 for train, the trace
+          end for eval), of S(age) / S(a) * (I_s - I_d) exceeds the migration
+          cost. The survival curve inside the integral is taken in hourly steps.
+  p3 EV and q   both gates at once: the expected-value gate decides whether the
+          stake is worth it, the probability gate decides when to move.
   oracle  P4, migrate exactly the proposals with a positive net saving
 
 Checks. "once" takes each policy's decision at the first proposal only, as
@@ -50,12 +57,14 @@ import os
 import numpy as np
 import pandas as pd
 
-from payback_offline import (BANDWIDTH_GBPS, CLASSES, E_NET_KWH_PER_GB, POWER_BASES, build_pairs, fail,
+from payback_offline import (BANDWIDTH_GBPS, CLASSES, E_NET_KWH_PER_GB, POWER_BASES, SPLIT_S, build_pairs, fail,
                              first_proposals, load_ci, load_huawei, load_vms, migration, vm_kw)
 
 P2_HORIZONS_H = (6, 24, 168)
 P3_THRESHOLDS = (0.5, 0.75, 0.9)
-CI_KNOWLEDGE = ("perfect", "persistence")
+GAP_ESTIMATES = ("persistence", "trailing24")
+CI_KNOWLEDGE = ("perfect",) + GAP_ESTIMATES
+TRAILING_H = 24
 RECHECK_AGES_H = (1, 2, 4, 8, 16, 32, 64, 128, 256)
 SURVIVAL_REPORT_H = (1, 6, 24, 72, 168, 336)
 NO, YES, UNDETERMINED = 0, 1, 2
@@ -123,6 +132,15 @@ class FastPair:
     def at(self, x):
         return self.pr.at(x)
 
+    def set_survival(self, s_hour, acct_end_h):
+        g = np.where(np.arange(self.H) < acct_end_h, self.g, 0.0)
+        self.ev = survival_weight_table(g, s_hour, self.H)
+
+    def ev_weight(self, a, s0, s_hour):
+        """Survival-weighted gap integral from a to the end of the window (see survival_weight_table)."""
+        ja = np.floor(a).astype(int)
+        return self.g[ja] * s_hour[ja - s0] * (ja + 1 - a) + self.ev[s0, ja + 1]
+
     def first_crossing(self, a, rise):
         """First time x >= a at which G(x) - G(a) >= rise (rise > 0). inf if never in the window."""
         out = np.full(len(a), np.inf)
@@ -144,6 +162,20 @@ class FastPair:
         start_g = np.where(pos == 0, ga, self.G[seg])
         out[ids] = start_t + (tgt - start_g) / self.g[seg]
         return out
+
+
+def survival_weight_table(g, s_hour, H):
+    """T[s0, j0] = sum over hours j >= j0 of g[j] * s_hour[j - s0].
+
+    s0 is the hour in which the VM started and s_hour[i] the survival curve at an
+    age of i + 0.5 h, so T gives the survival-weighted integral of g from hour j0
+    to the end of the window in hourly steps. Column H is zero.
+    """
+    T = np.zeros((H, H + 1))
+    for s0 in range(H):
+        v = g[s0:H] * s_hour[:H - s0]
+        T[s0, s0:H] = np.cumsum(v[::-1])[::-1]
+    return T
 
 
 # ---------------------------------------------------------------- checks
@@ -201,11 +233,15 @@ def score_rows(key, label, m, base, net_once, entries):
     return out
 
 
-def evaluate(vms, ci, pairs, seeds, pue, km):
+def evaluate(vms, ci, pairs, seeds, pue, km, acct_end_h):
     rows = []
     H = ci.shape[1]
     K = 1 + len(RECHECK_AGES_H)
     home_prefix = np.concatenate([np.zeros((ci.shape[0], 1)), np.cumsum(ci, axis=1)], axis=1)
+    s_hour = km(np.arange(H + 1) + 0.5)
+    life_table = survival_weight_table((np.arange(H) < acct_end_h).astype(float), s_hour, H)
+    for pr in pairs.values():
+        pr.set_survival(s_hour, acct_end_h)
     for seed in seeds:
         prop = first_proposals(vms, ci, seed)
         sel = prop["alive_at_decision"].to_numpy()
@@ -216,12 +252,19 @@ def evaluate(vms, ci, pairs, seeds, pue, km):
         end_h, cens = v["end_h"].to_numpy(), v["censored"].to_numpy()
         mem = v["mem_gb"].to_numpy()
         start_h = v["start_h"].to_numpy()
+        s0 = np.floor(start_h).astype(int)
+        if (s0 < 0).any() or (s0 >= H).any():
+            fail("a VM starts outside the carbon window")
         age_known = v["created"].to_numpy() > 0
         hours, valid, dest = check_schedule(p, v, ci)
         ages = hours - start_h[None, :]
         s_age = km(ages)
         ibar = 0.5 * (ci[src[None, :], hours] + ci[dest, hours])
         gap = ci[src[None, :], hours] - ci[dest, hours]
+        span = np.minimum(hours, TRAILING_H)
+        trailing = ((home_prefix[src[None, :], hours] - home_prefix[src[None, :], hours - span])
+                    - (home_prefix[dest, hours] - home_prefix[dest, hours - span])) / span
+        est = {"persistence": gap, "trailing24": trailing}
         groups = [("all", np.ones(n, dtype=bool))]
         if (~age_known).any():
             groups += [("age:known", age_known), ("age:unknown", ~age_known)]
@@ -240,6 +283,7 @@ def evaluate(vms, ci, pairs, seeds, pue, km):
                         p3 = {kn: np.zeros((K, n)) for kn in CI_KNOWLEDGE}
                         beyond = {kn: np.zeros((K, n), dtype=bool) for kn in CI_KNOWLEDGE}
                         p2 = {(kn, h): np.zeros((K, n), dtype=bool) for kn in CI_KNOWLEDGE for h in P2_HORIZONS_H}
+                        ev = {kn: np.zeros((K, n), dtype=bool) for kn in CI_KNOWLEDGE}
                         for k in range(K):
                             vk = valid[k]
                             hk, dk = hours[k], dest[k]
@@ -250,6 +294,13 @@ def evaluate(vms, ci, pairs, seeds, pue, km):
                             x = np.full(n, np.inf)
                             s_life = np.zeros(n)
                             gain = {h: np.zeros(n) for h in P2_HORIZONS_H}
+                            inw = vk & (a < acct_end_h)
+                            w = {kn: np.zeros(n) for kn in CI_KNOWLEDGE}
+                            wi = np.nonzero(inw)[0]
+                            ja = np.floor(a[wi]).astype(int)
+                            life = s_hour[ja - s0[wi]] * (ja + 1 - a[wi]) + life_table[s0[wi], ja + 1]
+                            for kn in GAP_ESTIMATES:
+                                w[kn][wi] = est[kn][k][wi] * life
                             for (s, d), pr in pairs.items():
                                 idx = np.nonzero(vk & (src == s) & (dk == d))[0]
                                 if len(idx) == 0:
@@ -262,11 +313,16 @@ def evaluate(vms, ci, pairs, seeds, pue, km):
                                     ok = b > a[idx]
                                     oi = idx[ok]
                                     gain[h][oi] = pr.at(b[ok]) - pr.at(a[oi])
+                                ei = idx[a[idx] < acct_end_h]
+                                w["perfect"][ei] = pr.ev_weight(a[ei], s0[ei], s_hour)
                             net[k] = np.where(vk, s_life - c_mig, 0.0)
                             paid = x <= end_h
                             status[k] = np.where(paid, YES, np.where(cens, UNDETERMINED, NO))
                             with np.errstate(divide="ignore", invalid="ignore"):
-                                tstar = {"perfect": x - hk, "persistence": dur + rise / gap[k]}
+                                tstar = {"perfect": x - hk}
+                                for kn in GAP_ESTIMATES:
+                                    gk = est[kn][k]
+                                    tstar[kn] = np.where(gk > 0, dur + rise / gk, np.inf)
                             for kn, ts in tstar.items():
                                 fin = vk & np.isfinite(ts)
                                 target = np.where(fin, ages[k] + np.where(fin, ts, 0.0), np.inf)
@@ -275,9 +331,14 @@ def evaluate(vms, ci, pairs, seeds, pue, km):
                                 prob[ok] = km(target[ok]) / s_age[k][ok]
                                 p3[kn][k] = prob
                                 beyond[kn][k] = fin & (target > km.last_h)
+                            for kn in CI_KNOWLEDGE:
+                                okw = inw & (s_age[k] > 0)
+                                ev[kn][k][okw] = w[kn][okw] / s_age[k][okw] >= rise[okw]
                             for h in P2_HORIZONS_H:
                                 p2[("perfect", h)][k] = vk & (gain[h] >= rise)
-                                p2[("persistence", h)][k] = vk & (gap[k] * np.maximum(h - dur, 0.0) >= rise)
+                                for kn in GAP_ESTIMATES:
+                                    gk = est[kn][k]
+                                    p2[(kn, h)][k] = vk & (gk > 0) & (gk * np.maximum(h - dur, 0.0) >= rise)
 
                         net_once, status_once = net[0], status[0]
                         none = np.zeros(n, dtype=bool)
@@ -316,6 +377,9 @@ def evaluate(vms, ci, pairs, seeds, pue, km):
                                 add("p2", f"H={h}h", kn, p2[(kn, h)], None)
                             for q in P3_THRESHOLDS:
                                 add("p3", f"q={q}", kn, p3[kn] >= q, beyond[kn])
+                            add("p3", "EV", kn, ev[kn], None)
+                            for q in P3_THRESHOLDS:
+                                add("p3", f"EV and q={q}", kn, ev[kn] & (p3[kn] >= q), beyond[kn])
                         key = {"seed": seed, "power_basis": basis, "workload_class": cls,
                                "k": round(cdef["k"], 4), "bandwidth_gbps": bw, "e_net_kwh_per_gb": e_net}
                         for label, m in groups:
@@ -387,7 +451,9 @@ def main():
           f"last observed lifetime {km.last_h:.1f} h")
     print("S(t) at " + ", ".join(f"{h} h {float(km(h)):.3f}" for h in SURVIVAL_REPORT_H))
 
-    res = evaluate(vms, ci, pairs, seeds, args.pue, km)
+    acct_end_h = min(trace_hours, SPLIT_S / 3600.0) if args.split == "train" else float(trace_hours)
+    print(f"P3 EV counts expected savings up to hour {acct_end_h:g}, where this split's accounting ends")
+    res = evaluate(vms, ci, pairs, seeds, args.pue, km, acct_end_h)
     f1 = os.path.join(args.out, f"rq3-policies-{label}.csv")
     res.to_csv(f1, index=False)
     surv = pd.DataFrame({"lifetime_h": km.times, "survival": km.surv})

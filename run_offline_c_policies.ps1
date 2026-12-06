@@ -6,7 +6,10 @@
 #  run_offline_c.ps1 and run_offline_c_nobpat.ps1: two seasonal windows,
 #  three region sets, the Azure 2019 trace and the Huawei-East-1 trace
 #  at three assumed CPU levels. The Huawei runs go first because they
-#  are quick; the six Azure runs take most of the time.
+#  are quick; the six Azure runs take most of the time (about 30 to 45
+#  minutes each). After the 24 runs, scripts\select_policy.py applies the
+#  selection rule from the design note and writes
+#  results\paper-c\rq3-selection-train.csv.
 #
 #  Training split only (VMs created before day 14). The evaluation split
 #  stays unopened until the full run.
@@ -31,7 +34,7 @@ $Total     = $Windows.Count * $Sets.Count * ($CpuLevels.Count + 1)
 
 function Check($step) { if ($LASTEXITCODE -ne 0) { throw "FAILED at: $step" } }
 
-foreach ($f in @($Script, "scripts\payback_offline.py", $Azure, $Huawei)) {
+foreach ($f in @($Script, "scripts\payback_offline.py", "scripts\select_policy.py", $Azure, $Huawei)) {
     if (-not (Test-Path $f)) { throw "$f is missing" }
 }
 foreach ($s in $Sets) { New-Item -ItemType Directory -Force -Path $s.Out | Out-Null }
@@ -59,4 +62,7 @@ foreach ($s in $Sets) {
         Check $step
     }
 }
-Write-Host "`nAll $Total policy runs finished. Results are in results\paper-c\policy-train-main and policy-train-nobpat."
+Write-Host "`nAll $Total policy runs finished. Applying the selection rule."
+python scripts\select_policy.py --results results\paper-c
+Check "selection rule"
+Write-Host "`nDone. Results are in results\paper-c\policy-train-main, policy-train-nobpat and rq3-selection-train.csv."
