@@ -1,0 +1,21 @@
+trace,set,workload_class,1 h,6 h,24 h,168 h,Trace,Region set,Class
+Azure,no BPAT,idle,0.0001,0.0016,0.0056,0.0359,Azure,no BPAT,idle
+Azure,no BPAT,tpcc,0.0001,0.0016,0.0053,0.0346,Azure,no BPAT,tpcc
+Azure,no BPAT,dbench,0.0001,0.0013,0.0045,0.0291,Azure,no BPAT,dbench
+Azure,no BPAT,linpack,$-$0.0001,0.0004,0.0016,0.0112,Azure,no BPAT,linpack
+Azure,no BPAT,specweb,$-$0.0001,0.0003,0.0015,0.0102,Azure,no BPAT,specweb
+Azure,with BPAT,idle,0.0003,0.0028,0.0110,0.0732,Azure,with BPAT,idle
+Azure,with BPAT,tpcc,0.0003,0.0027,0.0105,0.0705,Azure,with BPAT,tpcc
+Azure,with BPAT,dbench,0.0002,0.0022,0.0089,0.0593,Azure,with BPAT,dbench
+Azure,with BPAT,linpack,$-$0.0000,0.0008,0.0033,0.0229,Azure,with BPAT,linpack
+Azure,with BPAT,specweb,$-$0.0000,0.0007,0.0030,0.0208,Azure,with BPAT,specweb
+Huawei,no BPAT,idle,0.0003,0.0024,0.0087,0.0542,Huawei,no BPAT,idle
+Huawei,no BPAT,tpcc,0.0003,0.0023,0.0083,0.0521,Huawei,no BPAT,tpcc
+Huawei,no BPAT,dbench,0.0002,0.0019,0.0070,0.0439,Huawei,no BPAT,dbench
+Huawei,no BPAT,linpack,$-$0.0000,0.0006,0.0026,0.0169,Huawei,no BPAT,linpack
+Huawei,no BPAT,specweb,$-$0.0000,0.0006,0.0024,0.0154,Huawei,no BPAT,specweb
+Huawei,with BPAT,idle,0.0006,0.0041,0.0156,0.1024,Huawei,with BPAT,idle
+Huawei,with BPAT,tpcc,0.0005,0.0039,0.0150,0.0986,Huawei,with BPAT,tpcc
+Huawei,with BPAT,dbench,0.0004,0.0033,0.0126,0.0830,Huawei,with BPAT,dbench
+Huawei,with BPAT,linpack,0.0001,0.0012,0.0048,0.0321,Huawei,with BPAT,linpack
+Huawei,with BPAT,specweb,0.0000,0.0011,0.0043,0.0292,Huawei,with BPAT,specweb

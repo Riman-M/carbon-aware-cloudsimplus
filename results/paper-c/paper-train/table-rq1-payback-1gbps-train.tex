@@ -1,0 +1,72 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Payback time of one migration at 1 Gbps, attributed power, train split. Decision-hour-weighted median over region pairs and VM types of the per-pair, per-type median, and weighted shares of decision hours whose migration pays back within 24 h and 168 h.}
+\label{tab:rq1-payback-train}
+\begin{tabular}{lllllll}
+\toprule
+Trace & Region set & Class & kWh/GB & Median payback (h) & Within 24 h (\%) & Within 168 h (\%) \\
+\midrule
+Azure & no BPAT & idle & 0 & 0.56 & 97.0 & 97.9 \\
+Azure & no BPAT & idle & 0.004 & 16.57 & 61.4 & 87.6 \\
+Azure & no BPAT & idle & 0.06 & $\infty$ & 0.1 & 31.7 \\
+Azure & no BPAT & tpcc & 0 & 0.58 & 96.9 & 97.9 \\
+Azure & no BPAT & tpcc & 0.004 & 17.26 & 60.2 & 87.4 \\
+Azure & no BPAT & tpcc & 0.06 & $\infty$ & 0.0 & 30.5 \\
+Azure & no BPAT & dbench & 0 & 0.69 & 96.5 & 97.6 \\
+Azure & no BPAT & dbench & 0.004 & 20.57 & 54.6 & 86.4 \\
+Azure & no BPAT & dbench & 0.06 & $\infty$ & 0.0 & 23.6 \\
+Azure & no BPAT & linpack & 0 & 1.77 & 93.5 & 95.8 \\
+Azure & no BPAT & linpack & 0.004 & 57.87 & 19.2 & 76.5 \\
+Azure & no BPAT & linpack & 0.06 & $\infty$ & 0.0 & 3.6 \\
+Azure & no BPAT & specweb & 0 & 1.95 & 93.1 & 95.5 \\
+Azure & no BPAT & specweb & 0.004 & 63.59 & 16.3 & 74.9 \\
+Azure & no BPAT & specweb & 0.06 & $\infty$ & 0.0 & 2.7 \\
+Azure & with BPAT & idle & 0 & 0.34 & 97.8 & 98.5 \\
+Azure & with BPAT & idle & 0.004 & 8.53 & 74.6 & 91.2 \\
+Azure & with BPAT & idle & 0.06 & 137.31 & 9.9 & 54.7 \\
+Azure & with BPAT & tpcc & 0 & 0.35 & 97.8 & 98.5 \\
+Azure & with BPAT & tpcc & 0.004 & 8.87 & 73.8 & 91.1 \\
+Azure & with BPAT & tpcc & 0.06 & 142.85 & 8.5 & 53.9 \\
+Azure & with BPAT & dbench & 0 & 0.41 & 97.5 & 98.3 \\
+Azure & with BPAT & dbench & 0.004 & 10.77 & 70.1 & 90.4 \\
+Azure & with BPAT & dbench & 0.06 & $\infty$ & 5.3 & 49.5 \\
+Azure & with BPAT & linpack & 0 & 1.05 & 95.4 & 97.0 \\
+Azure & with BPAT & linpack & 0.004 & 28.71 & 45.5 & 83.7 \\
+Azure & with BPAT & linpack & 0.06 & $\infty$ & 0.0 & 29.0 \\
+Azure & with BPAT & specweb & 0 & 1.16 & 95.1 & 96.8 \\
+Azure & with BPAT & specweb & 0.004 & 31.77 & 42.4 & 82.7 \\
+Azure & with BPAT & specweb & 0.06 & $\infty$ & 0.0 & 26.0 \\
+Huawei & no BPAT & idle & 0 & 0.36 & 97.8 & 98.5 \\
+Huawei & no BPAT & idle & 0.004 & 10.39 & 75.2 & 89.8 \\
+Huawei & no BPAT & idle & 0.06 & $\infty$ & 0.7 & 46.8 \\
+Huawei & no BPAT & tpcc & 0 & 0.37 & 97.7 & 98.4 \\
+Huawei & no BPAT & tpcc & 0.004 & 10.86 & 74.3 & 89.6 \\
+Huawei & no BPAT & tpcc & 0.06 & $\infty$ & 0.6 & 45.3 \\
+Huawei & no BPAT & dbench & 0 & 0.44 & 97.4 & 98.2 \\
+Huawei & no BPAT & dbench & 0.004 & 13.06 & 69.7 & 88.8 \\
+Huawei & no BPAT & dbench & 0.06 & $\infty$ & 0.2 & 38.0 \\
+Huawei & no BPAT & linpack & 0 & 1.14 & 95.1 & 96.7 \\
+Huawei & no BPAT & linpack & 0.004 & 35.98 & 32.4 & 82.7 \\
+Huawei & no BPAT & linpack & 0.06 & $\infty$ & 0.0 & 7.4 \\
+Huawei & no BPAT & specweb & 0 & 1.25 & 94.8 & 96.5 \\
+Huawei & no BPAT & specweb & 0.004 & 39.54 & 28.6 & 81.7 \\
+Huawei & no BPAT & specweb & 0.06 & $\infty$ & 0.0 & 5.7 \\
+Huawei & with BPAT & idle & 0 & 0.22 & 98.4 & 98.9 \\
+Huawei & with BPAT & idle & 0.004 & 5.87 & 83.5 & 92.8 \\
+Huawei & with BPAT & idle & 0.06 & 95.99 & 17.5 & 64.8 \\
+Huawei & with BPAT & tpcc & 0 & 0.23 & 98.3 & 98.9 \\
+Huawei & with BPAT & tpcc & 0.004 & 6.10 & 82.9 & 92.6 \\
+Huawei & with BPAT & tpcc & 0.06 & 99.25 & 16.5 & 63.9 \\
+Huawei & with BPAT & dbench & 0 & 0.27 & 98.1 & 98.7 \\
+Huawei & with BPAT & dbench & 0.004 & 7.25 & 80.0 & 92.1 \\
+Huawei & with BPAT & dbench & 0.06 & 119.78 & 13.3 & 59.2 \\
+Huawei & with BPAT & linpack & 0 & 0.70 & 96.5 & 97.7 \\
+Huawei & with BPAT & linpack & 0.004 & 20.11 & 55.7 & 87.8 \\
+Huawei & with BPAT & linpack & 0.06 & $\infty$ & 1.1 & 37.3 \\
+Huawei & with BPAT & specweb & 0 & 0.76 & 96.2 & 97.5 \\
+Huawei & with BPAT & specweb & 0.004 & 22.08 & 53.1 & 87.1 \\
+Huawei & with BPAT & specweb & 0.06 & $\infty$ & 0.7 & 34.9 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,42 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Share of the oracle carbon saving lost (\%) when Interactive VMs may migrate only if their downtime stays under the cap. Azure, attributed power, 0.004 kWh/GB, eval split; mean over 5 seeds (intervals in the CSV).}
+\label{tab:rq5-eval}
+\begin{tabular}{lllllll}
+\toprule
+Hot set & Class & Gbps & cap 0.1 s & cap 0.5 s & cap 1 s & cap 5 s \\
+\midrule
+fixed & idle & 0.1 & 0.0 & 0.0 & 0.0 & 0.0 \\
+fixed & idle & 1 & 0.0 & 0.0 & 0.0 & 0.0 \\
+fixed & idle & 10 & 0.0 & 0.0 & 0.0 & 0.0 \\
+fixed & tpcc & 0.1 & 0.0 & 0.0 & 0.0 & 0.0 \\
+fixed & tpcc & 1 & 0.0 & 0.0 & 0.0 & 0.0 \\
+fixed & tpcc & 10 & 0.0 & 0.0 & 0.0 & 0.0 \\
+fixed & dbench & 0.1 & 20.4 & 20.4 & 0.0 & 0.0 \\
+fixed & dbench & 1 & 0.0 & 0.0 & 0.0 & 0.0 \\
+fixed & dbench & 10 & 0.0 & 0.0 & 0.0 & 0.0 \\
+fixed & linpack & 0.1 & 26.0 & 26.0 & 26.0 & 0.0 \\
+fixed & linpack & 1 & 25.2 & 0.0 & 0.0 & 0.0 \\
+fixed & linpack & 10 & 0.0 & 0.0 & 0.0 & 0.0 \\
+fixed & specweb & 0.1 & 26.7 & 26.7 & 26.7 & 26.7 \\
+fixed & specweb & 1 & 25.8 & 25.8 & 0.0 & 0.0 \\
+fixed & specweb & 10 & 0.0 & 0.0 & 0.0 & 0.0 \\
+proportional & idle & 0.1 & 14.1 & 10.9 & 1.2 & 0.0 \\
+proportional & idle & 1 & 1.2 & 0.0 & 0.0 & 0.0 \\
+proportional & idle & 10 & 0.0 & 0.0 & 0.0 & 0.0 \\
+proportional & tpcc & 0.1 & 17.4 & 11.0 & 1.2 & 0.0 \\
+proportional & tpcc & 1 & 10.8 & 0.0 & 0.0 & 0.0 \\
+proportional & tpcc & 10 & 0.0 & 0.0 & 0.0 & 0.0 \\
+proportional & dbench & 0.1 & 20.4 & 20.4 & 20.4 & 11.3 \\
+proportional & dbench & 1 & 20.0 & 11.1 & 11.1 & 0.0 \\
+proportional & dbench & 10 & 11.1 & 0.0 & 0.0 & 0.0 \\
+proportional & linpack & 0.1 & 26.0 & 26.0 & 26.0 & 26.0 \\
+proportional & linpack & 1 & 25.2 & 25.2 & 21.7 & 13.0 \\
+proportional & linpack & 10 & 25.1 & 13.0 & 13.0 & 0.0 \\
+proportional & specweb & 0.1 & 26.7 & 26.7 & 26.7 & 26.7 \\
+proportional & specweb & 1 & 25.8 & 25.8 & 25.8 & 17.5 \\
+proportional & specweb & 10 & 25.7 & 17.4 & 13.2 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,72 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Share of first proposals that pay back before the VM ends, and net saving as a percentage of no-migration emissions when every proposal is migrated or only those that pay back (oracle). Attributed power, 1 Gbps, train split; mean and 95\% interval over 5 seeds.}
+\label{tab:rq2-train}
+\begin{tabular}{lllllll}
+\toprule
+Trace & Region set & Class & kWh/GB & Paying back (\%) & Migrate all (\%) & Oracle (\%) \\
+\midrule
+Azure & no BPAT & idle & 0 & 80.3 $\pm$ 0.0 & 21.2 $\pm$ 0.0 & 23.3 $\pm$ 0.0 \\
+Azure & no BPAT & idle & 0.004 & 42.6 $\pm$ 0.0 & 17.1 $\pm$ 0.0 & 21.8 $\pm$ 0.0 \\
+Azure & no BPAT & idle & 0.06 & 23.9 $\pm$ 0.0 & $-$41.2 $\pm$ 0.0 & 12.7 $\pm$ 0.0 \\
+Azure & no BPAT & tpcc & 0 & 79.9 $\pm$ 0.0 & 21.2 $\pm$ 0.0 & 23.3 $\pm$ 0.0 \\
+Azure & no BPAT & tpcc & 0.004 & 42.1 $\pm$ 0.0 & 16.9 $\pm$ 0.0 & 21.7 $\pm$ 0.0 \\
+Azure & no BPAT & tpcc & 0.06 & 23.6 $\pm$ 0.0 & $-$43.6 $\pm$ 0.0 & 12.4 $\pm$ 0.0 \\
+Azure & no BPAT & dbench & 0 & 78.1 $\pm$ 0.0 & 21.2 $\pm$ 0.0 & 23.2 $\pm$ 0.0 \\
+Azure & no BPAT & dbench & 0.004 & 40.4 $\pm$ 0.0 & 16.1 $\pm$ 0.0 & 21.5 $\pm$ 0.0 \\
+Azure & no BPAT & dbench & 0.06 & 21.7 $\pm$ 0.0 & $-$55.8 $\pm$ 0.0 & 11.3 $\pm$ 0.0 \\
+Azure & no BPAT & linpack & 0 & 67.9 $\pm$ 0.0 & 20.8 $\pm$ 0.0 & 23.1 $\pm$ 0.0 \\
+Azure & no BPAT & linpack & 0.004 & 31.7 $\pm$ 0.0 & 7.6 $\pm$ 0.0 & 19.7 $\pm$ 0.0 \\
+Azure & no BPAT & linpack & 0.06 & 13.9 $\pm$ 0.0 & $-$178.0 $\pm$ 0.1 & 4.5 $\pm$ 0.0 \\
+Azure & no BPAT & specweb & 0 & 66.9 $\pm$ 0.0 & 20.8 $\pm$ 0.0 & 23.0 $\pm$ 0.0 \\
+Azure & no BPAT & specweb & 0.004 & 31.1 $\pm$ 0.0 & 6.2 $\pm$ 0.0 & 19.5 $\pm$ 0.0 \\
+Azure & no BPAT & specweb & 0.06 & 12.9 $\pm$ 0.0 & $-$197.4 $\pm$ 0.1 & 3.9 $\pm$ 0.0 \\
+Azure & with BPAT & idle & 0 & 91.8 $\pm$ 0.0 & 81.7 $\pm$ 0.0 & 81.7 $\pm$ 0.0 \\
+Azure & with BPAT & idle & 0.004 & 59.1 $\pm$ 0.0 & 78.6 $\pm$ 0.0 & 80.0 $\pm$ 0.0 \\
+Azure & with BPAT & idle & 0.06 & 35.8 $\pm$ 0.0 & 35.3 $\pm$ 0.1 & 68.6 $\pm$ 0.0 \\
+Azure & with BPAT & tpcc & 0 & 91.6 $\pm$ 0.0 & 81.7 $\pm$ 0.0 & 81.7 $\pm$ 0.0 \\
+Azure & with BPAT & tpcc & 0.004 & 58.7 $\pm$ 0.0 & 78.4 $\pm$ 0.0 & 79.9 $\pm$ 0.0 \\
+Azure & with BPAT & tpcc & 0.06 & 35.6 $\pm$ 0.0 & 33.5 $\pm$ 0.1 & 68.2 $\pm$ 0.0 \\
+Azure & with BPAT & dbench & 0 & 89.9 $\pm$ 0.0 & 81.6 $\pm$ 0.0 & 81.6 $\pm$ 0.0 \\
+Azure & with BPAT & dbench & 0.004 & 57.0 $\pm$ 0.0 & 77.8 $\pm$ 0.0 & 79.7 $\pm$ 0.0 \\
+Azure & with BPAT & dbench & 0.06 & 34.7 $\pm$ 0.0 & 24.5 $\pm$ 0.1 & 66.4 $\pm$ 0.0 \\
+Azure & with BPAT & linpack & 0 & 80.2 $\pm$ 0.0 & 81.3 $\pm$ 0.0 & 81.4 $\pm$ 0.0 \\
+Azure & with BPAT & linpack & 0.004 & 47.8 $\pm$ 0.0 & 71.5 $\pm$ 0.0 & 77.3 $\pm$ 0.0 \\
+Azure & with BPAT & linpack & 0.06 & 30.0 $\pm$ 0.0 & $-$66.3 $\pm$ 0.2 & 50.3 $\pm$ 0.0 \\
+Azure & with BPAT & specweb & 0 & 79.3 $\pm$ 0.0 & 81.2 $\pm$ 0.0 & 81.4 $\pm$ 0.0 \\
+Azure & with BPAT & specweb & 0.004 & 46.9 $\pm$ 0.0 & 70.4 $\pm$ 0.0 & 77.0 $\pm$ 0.0 \\
+Azure & with BPAT & specweb & 0.06 & 29.2 $\pm$ 0.0 & $-$80.7 $\pm$ 0.2 & 48.1 $\pm$ 0.0 \\
+Huawei & no BPAT & idle & 0 & 89.3 $\pm$ 0.1 & 18.7 $\pm$ 0.5 & 21.2 $\pm$ 0.4 \\
+Huawei & no BPAT & idle & 0.004 & 28.6 $\pm$ 0.1 & 14.5 $\pm$ 0.5 & 19.2 $\pm$ 0.5 \\
+Huawei & no BPAT & idle & 0.06 & 6.5 $\pm$ 0.1 & $-$44.3 $\pm$ 0.8 & 10.1 $\pm$ 0.4 \\
+Huawei & no BPAT & tpcc & 0 & 88.9 $\pm$ 0.1 & 18.7 $\pm$ 0.5 & 21.2 $\pm$ 0.4 \\
+Huawei & no BPAT & tpcc & 0.004 & 27.9 $\pm$ 0.2 & 14.4 $\pm$ 0.5 & 19.2 $\pm$ 0.5 \\
+Huawei & no BPAT & tpcc & 0.06 & 6.4 $\pm$ 0.1 & $-$46.8 $\pm$ 0.9 & 9.8 $\pm$ 0.4 \\
+Huawei & no BPAT & dbench & 0 & 87.1 $\pm$ 0.1 & 18.7 $\pm$ 0.5 & 21.2 $\pm$ 0.4 \\
+Huawei & no BPAT & dbench & 0.004 & 24.9 $\pm$ 0.1 & 13.5 $\pm$ 0.5 & 18.9 $\pm$ 0.5 \\
+Huawei & no BPAT & dbench & 0.06 & 5.8 $\pm$ 0.1 & $-$59.1 $\pm$ 0.9 & 8.7 $\pm$ 0.4 \\
+Huawei & no BPAT & linpack & 0 & 73.8 $\pm$ 0.1 & 18.3 $\pm$ 0.5 & 20.9 $\pm$ 0.4 \\
+Huawei & no BPAT & linpack & 0.004 & 12.7 $\pm$ 0.1 & 5.0 $\pm$ 0.6 & 16.8 $\pm$ 0.5 \\
+Huawei & no BPAT & linpack & 0.06 & 2.5 $\pm$ 0.0 & $-$182.5 $\pm$ 1.7 & 2.6 $\pm$ 0.2 \\
+Huawei & no BPAT & specweb & 0 & 72.3 $\pm$ 0.1 & 18.3 $\pm$ 0.5 & 20.9 $\pm$ 0.4 \\
+Huawei & no BPAT & specweb & 0.004 & 12.0 $\pm$ 0.1 & 3.6 $\pm$ 0.6 & 16.5 $\pm$ 0.5 \\
+Huawei & no BPAT & specweb & 0.06 & 2.2 $\pm$ 0.1 & $-$202.2 $\pm$ 1.8 & 2.2 $\pm$ 0.2 \\
+Huawei & with BPAT & idle & 0 & 98.1 $\pm$ 0.0 & 82.0 $\pm$ 0.1 & 82.0 $\pm$ 0.1 \\
+Huawei & with BPAT & idle & 0.004 & 61.2 $\pm$ 0.2 & 78.9 $\pm$ 0.1 & 79.7 $\pm$ 0.1 \\
+Huawei & with BPAT & idle & 0.06 & 12.6 $\pm$ 0.1 & 35.1 $\pm$ 0.3 & 65.8 $\pm$ 0.1 \\
+Huawei & with BPAT & tpcc & 0 & 98.0 $\pm$ 0.0 & 82.0 $\pm$ 0.1 & 82.0 $\pm$ 0.1 \\
+Huawei & with BPAT & tpcc & 0.004 & 60.4 $\pm$ 0.2 & 78.8 $\pm$ 0.1 & 79.6 $\pm$ 0.1 \\
+Huawei & with BPAT & tpcc & 0.06 & 12.3 $\pm$ 0.1 & 33.3 $\pm$ 0.3 & 65.4 $\pm$ 0.1 \\
+Huawei & with BPAT & dbench & 0 & 97.6 $\pm$ 0.0 & 82.0 $\pm$ 0.1 & 82.0 $\pm$ 0.1 \\
+Huawei & with BPAT & dbench & 0.004 & 56.4 $\pm$ 0.2 & 78.1 $\pm$ 0.1 & 79.2 $\pm$ 0.1 \\
+Huawei & with BPAT & dbench & 0.06 & 11.4 $\pm$ 0.1 & 24.1 $\pm$ 0.3 & 63.5 $\pm$ 0.1 \\
+Huawei & with BPAT & linpack & 0 & 93.1 $\pm$ 0.0 & 81.6 $\pm$ 0.1 & 81.6 $\pm$ 0.1 \\
+Huawei & with BPAT & linpack & 0.004 & 35.0 $\pm$ 0.1 & 71.6 $\pm$ 0.0 & 75.9 $\pm$ 0.1 \\
+Huawei & with BPAT & linpack & 0.06 & 9.0 $\pm$ 0.0 & $-$67.9 $\pm$ 0.9 & 47.6 $\pm$ 0.1 \\
+Huawei & with BPAT & specweb & 0 & 92.4 $\pm$ 0.1 & 81.5 $\pm$ 0.1 & 81.6 $\pm$ 0.1 \\
+Huawei & with BPAT & specweb & 0.004 & 32.8 $\pm$ 0.1 & 70.6 $\pm$ 0.0 & 75.5 $\pm$ 0.1 \\
+Huawei & with BPAT & specweb & 0.06 & 8.8 $\pm$ 0.1 & $-$82.6 $\pm$ 1.0 & 45.4 $\pm$ 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
