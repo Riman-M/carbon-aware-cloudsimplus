@@ -4,7 +4,9 @@ Reads results/paper-c (offline-<split>-* and policy-<split>-* folders) and
 writes every table as CSV and LaTeX and every figure as PDF and PNG into
 results/paper-c/paper-<split>. Nothing is recomputed from the traces: every
 number comes from the result files, and manifest-<split>.csv lists each input
-file with its SHA-256.
+file with its SHA-256. The hash is taken after turning Windows line endings
+into Unix ones, so it is the same for a Windows working copy and for the file
+as git stores it.
 
 Conventions (also printed in the LaTeX captions):
   - Region sets: "with BPAT" pools the four-site and seven-region sets, "no
@@ -106,7 +108,9 @@ def load(results, split, stage, kind, manifest):
         if meta["kind"] != kind:
             continue
         with open(f, "rb") as fh:
-            manifest.append({"file": os.path.relpath(f, results), "sha256": hashlib.sha256(fh.read()).hexdigest()})
+            content = fh.read().replace(b"\r\n", b"\n")
+        manifest.append({"file": os.path.relpath(f, results).replace(os.sep, "/"),
+                         "sha256_lf": hashlib.sha256(content).hexdigest()})
         d = pd.read_csv(f, keep_default_na=False, na_values=[""])
         if "parameter" in d.columns:
             d["parameter"] = d["parameter"].fillna("")
