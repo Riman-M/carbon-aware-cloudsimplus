@@ -202,7 +202,7 @@ def style(ax):
 
 
 def save(fig, out, name):
-    fig.savefig(os.path.join(out, f"{name}.pdf"), bbox_inches="tight")
+    fig.savefig(os.path.join(out, f"{name}.pdf"), bbox_inches="tight", metadata={"CreationDate": None})
     fig.savefig(os.path.join(out, f"{name}.png"), dpi=200, bbox_inches="tight")
     plt.close(fig)
 
