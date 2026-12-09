@@ -1,0 +1,17 @@
+Headroom,Policy,Mean net saving (%),Worst cell (%),Cells losing (%)
+0.25,Migrate all,$-$185.38 $\pm$ 2.03,$-$2685.55,53.6
+0.25,P2 (H = 24 h),7.68 $\pm$ 0.29,0.00,0.0
+0.25,P3 (EV and q = 0.5),9.22 $\pm$ 0.32,$-$1.04,5.6
+0.25,Hindsight-greedy,10.41 $\pm$ 0.35,0.00,0.0
+0.5,Migrate all,$-$290.29 $\pm$ 6.07,$-$3818.72,53.9
+0.5,P2 (H = 24 h),12.40 $\pm$ 0.40,0.00,0.0
+0.5,P3 (EV and q = 0.5),15.23 $\pm$ 0.51,$-$0.83,3.6
+0.5,Hindsight-greedy,16.95 $\pm$ 0.52,0.00,0.0
+1,Migrate all,$-$361.85 $\pm$ 7.97,$-$4518.38,52.2
+1,P2 (H = 24 h),18.74 $\pm$ 0.50,0.00,0.0
+1,P3 (EV and q = 0.5),23.36 $\pm$ 0.68,$-$0.83,3.6
+1,Hindsight-greedy,25.66 $\pm$ 0.68,0.00,0.0
+unlimited,Migrate all,$-$343.66 $\pm$ 9.11,$-$5066.12,45.6
+unlimited,P2 (H = 24 h),30.66 $\pm$ 0.13,0.00,0.0
+unlimited,P3 (EV and q = 0.5),38.24 $\pm$ 0.19,$-$0.83,3.6
+unlimited,Hindsight-greedy,42.38 $\pm$ 0.18,0.00,0.0

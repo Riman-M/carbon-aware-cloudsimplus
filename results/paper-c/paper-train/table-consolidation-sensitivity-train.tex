@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Host-level net saving (\% of the planner's baseline) of P2 and P3 at headroom 0.5, attributed power, train split, against the consolidation threshold.}
+\label{tab:consolidation-sensitivity-train}
+\begin{tabular}{llllllll}
+\toprule
+Class & kWh/GB & Policy & Planner (\%) & No consolidation (\%) & Threshold 0.3 (\%) & Threshold 0.5 (\%) & Threshold 0.7 (\%) \\
+\midrule
+idle & 0.004 & P2 (H = 24 h) & 15.6 & $-$18.3 & $-$6.8 & 4.9 & 7.6 \\
+idle & 0.004 & P3 (EV and q = 0.5) & 16.0 & $-$10.4 & $-$2.3 & 4.1 & 8.7 \\
+idle & 0.06 & P2 (H = 24 h) & 16.6 & $-$1.4 & 1.4 & 10.7 & 14.0 \\
+idle & 0.06 & P3 (EV and q = 0.5) & 13.3 & $-$15.6 & $-$2.5 & 6.2 & 7.6 \\
+specweb & 0.004 & P2 (H = 24 h) & 16.7 & $-$13.2 & 6.2 & 9.5 & 8.7 \\
+specweb & 0.004 & P3 (EV and q = 0.5) & 17.7 & $-$13.7 & 1.8 & 8.3 & 10.9 \\
+specweb & 0.06 & P2 (H = 24 h) & 0.2 & $-$0.2 & $-$0.1 & 0.0 & 0.1 \\
+specweb & 0.06 & P3 (EV and q = 0.5) & 10.4 & $-$8.0 & $-$4.9 & 4.6 & 8.3 \\
+\bottomrule
+\end{tabular}
+\end{table}

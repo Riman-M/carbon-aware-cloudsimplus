@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Consolidation inside each region with no migration between regions, train split, two weeks (training) or the evaluation window. A host is lightly loaded when its allocated cores and memory are both below the threshold; checked hourly. Payback: the moves' carbon against 230 W of idle power saved until the host is used again; paid back: share of emptied hosts that pay back before reuse. Savings relative to the same run without consolidation.}
+\label{tab:consolidation-train}
+\begin{tabular}{llllllllll}
+\toprule
+Threshold & Class & Moves & Move carbon (kg) & Hosts emptied & Paid back (\%) & Median payback (s) & 90th pct payback (s) & Attributed saving (\%) & Dynamic saving (\%) \\
+\midrule
+0.3 & idle & 42 & 0.03 & 22 & 90.9 & 83 & 147 & 0.5 & 0.0 \\
+0.3 & specweb & 42 & 0.12 & 20 & 100.0 & 289 & 513 & 0.5 & $-$0.0 \\
+0.5 & idle & 207 & 0.34 & 120 & 95.0 & 147 & 220 & 1.0 & $-$0.1 \\
+0.5 & specweb & 209 & 1.17 & 109 & 93.6 & 513 & 770 & 1.0 & $-$0.3 \\
+0.7 & idle & 825 & 0.69 & 205 & 95.6 & 147 & 333 & 2.2 & $-$0.2 \\
+0.7 & specweb & 782 & 2.40 & 176 & 90.9 & 513 & 1157 & 2.2 & $-$0.5 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,7 @@
+Basis,Host-level accounting,Order kept,"Order kept, amended","Gap, median (points)","Gap, range (points)"
+attributed,"CloudSim replay, no consolidation",30 of 32,29 of 31,2.0,$-$15.3 to 25.9
+attributed,"Host simulator, consolidation at 50%",30 of 32,29 of 31,1.2,$-$9.6 to 13.0
+attributed,Ideal packing (exploratory),30 of 32,29 of 31,$-$0.0,$-$12.5 to 6.6
+dynamic,"CloudSim replay, no consolidation",32 of 32,30 of 30,$-$5.9,$-$12.9 to 0.0
+dynamic,"Host simulator, consolidation at 50%",32 of 32,30 of 30,$-$5.8,$-$12.2 to 0.0
+dynamic,Ideal packing (exploratory),32 of 32,30 of 30,$-$6.3,$-$13.8 to 0.0

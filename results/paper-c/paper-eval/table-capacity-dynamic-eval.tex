@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Policies under finite capacity, dynamic power, 1 Gbps, eval split: each region keeps its own peak home demand and offers migrants a headroom of that peak. Over the 360 cells per headroom (24 runs, 5 workload classes, 3 network energy values) of 50,000 sampled VMs; mean with 95\% interval over 5 seeds. Under capacity the oracle is a hindsight-greedy reference, not an upper bound.}
+\label{tab:capacity-dynamic-eval}
+\begin{tabular}{lllll}
+\toprule
+Headroom & Policy & Mean net saving (\%) & Worst cell (\%) & Cells losing (\%) \\
+\midrule
+0.25 & Migrate all & $-$440.39 $\pm$ 14.05 & $-$7950.76 & 52.5 \\
+0.25 & P2 (H = 24 h) & 5.63 $\pm$ 0.30 & $-$33.58 & 11.7 \\
+0.25 & P3 (EV and q = 0.5) & 9.07 $\pm$ 0.22 & $-$1.30 & 8.9 \\
+0.25 & Hindsight-greedy & 9.78 $\pm$ 0.20 & 0.00 & 0.0 \\
+0.5 & Migrate all & $-$722.78 $\pm$ 20.84 & $-$13267.66 & 52.2 \\
+0.5 & P2 (H = 24 h) & 9.55 $\pm$ 0.28 & $-$33.58 & 11.7 \\
+0.5 & P3 (EV and q = 0.5) & 14.64 $\pm$ 0.26 & $-$1.30 & 9.2 \\
+0.5 & Hindsight-greedy & 16.12 $\pm$ 0.19 & 0.00 & 0.0 \\
+1 & Migrate all & $-$867.12 $\pm$ 20.98 & $-$15881.68 & 50.3 \\
+1 & P2 (H = 24 h) & 15.00 $\pm$ 0.28 & $-$33.58 & 11.7 \\
+1 & P3 (EV and q = 0.5) & 21.81 $\pm$ 0.27 & $-$1.30 & 9.2 \\
+1 & Hindsight-greedy & 24.27 $\pm$ 0.25 & 0.00 & 0.0 \\
+unlimited & Migrate all & $-$829.37 $\pm$ 22.25 & $-$17980.20 & 44.2 \\
+unlimited & P2 (H = 24 h) & 25.66 $\pm$ 0.23 & $-$33.58 & 11.7 \\
+unlimited & P3 (EV and q = 0.5) & 35.12 $\pm$ 0.11 & $-$1.30 & 9.2 \\
+unlimited & Hindsight-greedy & 39.18 $\pm$ 0.11 & 0.00 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

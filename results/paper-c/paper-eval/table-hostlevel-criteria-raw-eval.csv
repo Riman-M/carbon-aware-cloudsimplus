@@ -1,0 +1,7 @@
+power_basis,comparison,comparisons,same_sign,counted_amended,same_sign_amended,gap_median_points,gap_min_points,gap_max_points
+attributed,"CloudSim replay, no consolidation",32,30,31,29,1.9724862349999999,-15.276415480000004,25.937231699999984
+attributed,"Host simulator, consolidation at 50%",32,30,31,29,1.2235952950000026,-9.591547239,13.047646600000007
+attributed,Ideal packing (exploratory),32,30,31,29,-0.020608589549999667,-12.506814002999999,6.565254999999979
+dynamic,"CloudSim replay, no consolidation",32,32,30,30,-5.882156854999998,-12.868243000000348,0.0
+dynamic,"Host simulator, consolidation at 50%",32,32,30,30,-5.814434535000001,-12.217419999999947,0.03215469353
+dynamic,Ideal packing (exploratory),32,32,30,30,-6.280834414999999,-13.77467999999999,0.0

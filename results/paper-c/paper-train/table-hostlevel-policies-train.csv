@@ -1,0 +1,65 @@
+Basis,Class,kWh/GB,Headroom,Policy,Migrated,Planner (%),CloudSim (%),Consolidation (%)
+attributed,idle,0.004,0.5,Migrate all,11723,15.4,$-$3.8,5.2
+attributed,idle,0.004,0.5,P2 (H = 24 h),6251,15.6,$-$18.3,4.9
+attributed,idle,0.004,0.5,P3 (EV and q = 0.5),4500,16.0,$-$10.4,4.1
+attributed,idle,0.004,0.5,Hindsight-greedy,2944,17.1,$-$7.3,9.6
+attributed,idle,0.004,unlimited,Migrate all,19792,81.9,82.3,81.5
+attributed,idle,0.004,unlimited,P2 (H = 24 h),19792,81.9,82.3,81.5
+attributed,idle,0.004,unlimited,P3 (EV and q = 0.5),14602,82.6,82.8,82.0
+attributed,idle,0.004,unlimited,Hindsight-greedy,11805,83.3,83.4,82.6
+attributed,idle,0.06,0.5,Migrate all,11111,$-$13.9,$-$33.1,$-$23.0
+attributed,idle,0.06,0.5,P2 (H = 24 h),1701,16.6,$-$1.4,10.7
+attributed,idle,0.06,0.5,P3 (EV and q = 0.5),3264,13.3,$-$15.6,6.2
+attributed,idle,0.06,0.5,Hindsight-greedy,2091,15.3,$-$17.1,7.6
+attributed,idle,0.06,unlimited,Migrate all,19792,38.1,38.6,37.7
+attributed,idle,0.06,unlimited,P2 (H = 24 h),9017,47.4,$-$10.7,33.4
+attributed,idle,0.06,unlimited,P3 (EV and q = 0.5),7330,65.9,56.5,62.0
+attributed,idle,0.06,unlimited,Hindsight-greedy,7138,71.8,67.3,69.9
+attributed,specweb,0.004,0.5,Migrate all,12466,9.7,$-$3.6,2.2
+attributed,specweb,0.004,0.5,P2 (H = 24 h),4663,16.7,$-$13.2,9.5
+attributed,specweb,0.004,0.5,P3 (EV and q = 0.5),3960,17.7,$-$13.7,8.3
+attributed,specweb,0.004,0.5,Hindsight-greedy,2453,17.7,$-$20.8,9.1
+attributed,specweb,0.004,unlimited,Migrate all,19792,73.6,74.0,73.1
+attributed,specweb,0.004,unlimited,P2 (H = 24 h),19367,74.1,74.5,73.6
+attributed,specweb,0.004,unlimited,P3 (EV and q = 0.5),11230,78.0,74.3,75.7
+attributed,specweb,0.004,unlimited,Hindsight-greedy,9404,80.2,79.5,79.3
+attributed,specweb,0.06,0.5,Migrate all,11437,$-$103.1,$-$124.8,$-$111.9
+attributed,specweb,0.06,0.5,P2 (H = 24 h),322,0.2,$-$0.2,0.0
+attributed,specweb,0.06,0.5,P3 (EV and q = 0.5),2018,10.4,$-$8.0,4.6
+attributed,specweb,0.06,0.5,Hindsight-greedy,1979,14.7,$-$10.7,7.8
+attributed,specweb,0.06,unlimited,Migrate all,19792,$-$79.3,$-$79.0,$-$79.8
+attributed,specweb,0.06,unlimited,P2 (H = 24 h),322,0.2,$-$0.2,0.0
+attributed,specweb,0.06,unlimited,P3 (EV and q = 0.5),5557,40.4,$-$11.8,27.9
+attributed,specweb,0.06,unlimited,Hindsight-greedy,5946,53.0,38.2,49.4
+dynamic,idle,0.004,0.5,Migrate all,12356,9.2,1.4,1.3
+dynamic,idle,0.004,0.5,P2 (H = 24 h),3631,40.3,32.7,32.7
+dynamic,idle,0.004,0.5,P3 (EV and q = 0.5),4011,37.1,29.4,29.3
+dynamic,idle,0.004,0.5,Hindsight-greedy,2518,41.4,35.0,34.9
+dynamic,idle,0.004,unlimited,Migrate all,19792,32.6,24.0,24.0
+dynamic,idle,0.004,unlimited,P2 (H = 24 h),8810,47.1,38.7,38.7
+dynamic,idle,0.004,unlimited,P3 (EV and q = 0.5),7374,65.6,56.9,56.7
+dynamic,idle,0.004,unlimited,Hindsight-greedy,6914,71.4,63.2,63.0
+dynamic,idle,0.06,0.5,Migrate all,11344,$-$499.6,$-$502.8,$-$502.8
+dynamic,idle,0.06,0.5,P2 (H = 24 h),381,1.2,0.2,0.3
+dynamic,idle,0.06,0.5,P3 (EV and q = 0.5),927,17.0,11.8,11.8
+dynamic,idle,0.06,0.5,Hindsight-greedy,1372,23.5,18.2,18.3
+dynamic,idle,0.06,unlimited,Migrate all,19792,$-$676.5,$-$685.0,$-$685.0
+dynamic,idle,0.06,unlimited,P2 (H = 24 h),381,1.2,0.2,0.3
+dynamic,idle,0.06,unlimited,P3 (EV and q = 0.5),927,17.0,11.8,11.8
+dynamic,idle,0.06,unlimited,Hindsight-greedy,2313,29.8,23.1,23.1
+dynamic,specweb,0.004,0.5,Migrate all,11886,$-$95.1,$-$101.4,$-$101.7
+dynamic,specweb,0.004,0.5,P2 (H = 24 h),2864,13.7,7.1,7.2
+dynamic,specweb,0.004,0.5,P3 (EV and q = 0.5),1691,35.8,29.0,29.1
+dynamic,specweb,0.004,0.5,Hindsight-greedy,1969,31.5,26.1,26.0
+dynamic,specweb,0.004,unlimited,Migrate all,19792,$-$98.6,$-$107.1,$-$107.3
+dynamic,specweb,0.004,unlimited,P2 (H = 24 h),2864,13.7,7.1,7.2
+dynamic,specweb,0.004,unlimited,P3 (EV and q = 0.5),3969,46.1,38.9,38.4
+dynamic,specweb,0.004,unlimited,Hindsight-greedy,4714,56.5,49.1,48.5
+dynamic,specweb,0.06,0.5,Migrate all,11330,$-$1776.0,$-$1777.5,$-$1777.7
+dynamic,specweb,0.06,0.5,P2 (H = 24 h),0,0.0,0.0,0.0
+dynamic,specweb,0.06,0.5,P3 (EV and q = 0.5),91,3.3,1.4,1.4
+dynamic,specweb,0.06,0.5,Hindsight-greedy,263,7.3,3.0,3.0
+dynamic,specweb,0.06,unlimited,Migrate all,19792,$-$2577.0,$-$2585.5,$-$2585.6
+dynamic,specweb,0.06,unlimited,P2 (H = 24 h),0,0.0,0.0,0.0
+dynamic,specweb,0.06,unlimited,P3 (EV and q = 0.5),91,3.3,1.4,1.4
+dynamic,specweb,0.06,unlimited,Hindsight-greedy,263,7.3,3.0,3.0

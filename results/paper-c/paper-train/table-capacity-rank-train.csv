@@ -1,0 +1,9 @@
+power_basis,headroom,cells,p3_above_p2,p3_below_p2_by_more_than_half_point,p3_above_hindsight_greedy
+attributed,0.25,360,272,16,36
+attributed,0.5,360,313,6,31
+attributed,1.0,360,302,11,20
+attributed,inf,360,229,3,0
+dynamic,0.25,360,280,14,47
+dynamic,0.5,360,299,4,29
+dynamic,1.0,360,302,7,21
+dynamic,inf,360,269,2,0

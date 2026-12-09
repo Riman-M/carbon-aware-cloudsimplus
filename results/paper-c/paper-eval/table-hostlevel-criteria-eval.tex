@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Host-level net saving against the planner's, eval split (Azure, four sites, January, 50,000 VMs, seed 1; 32 cells and policy pairs per basis). Order kept: policy pairs (P3 against P2; P2, P3 and the hindsight-greedy reference against migrate-all) whose difference has the planner's sign. Amended: only pairs whose planner difference exceeds T = 0.64 points, twice the median seed spread of the training capacity runs (decided after the training results). Gap: host level minus planner, points of the planner's baseline.}
+\label{tab:hostlevel-criteria-eval}
+\begin{tabular}{llllll}
+\toprule
+Basis & Host-level accounting & Order kept & Order kept, amended & Gap, median (points) & Gap, range (points) \\
+\midrule
+attributed & CloudSim replay, no consolidation & 30 of 32 & 29 of 31 & 2.0 & $-$15.3 to 25.9 \\
+attributed & Host simulator, consolidation at 50\% & 30 of 32 & 29 of 31 & 1.2 & $-$9.6 to 13.0 \\
+attributed & Ideal packing (exploratory) & 30 of 32 & 29 of 31 & $-$0.0 & $-$12.5 to 6.6 \\
+dynamic & CloudSim replay, no consolidation & 32 of 32 & 30 of 30 & $-$5.9 & $-$12.9 to 0.0 \\
+dynamic & Host simulator, consolidation at 50\% & 32 of 32 & 30 of 30 & $-$5.8 & $-$12.2 to 0.0 \\
+dynamic & Ideal packing (exploratory) & 32 of 32 & 30 of 30 & $-$6.3 & $-$13.8 to 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

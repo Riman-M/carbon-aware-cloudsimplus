@@ -1,0 +1,76 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Net saving (\% of the planner's baseline) per replay, eval split: planner, CloudSim replay without consolidation, and host simulator with consolidation at 50\%.}
+\label{tab:hostlevel-policies-eval}
+\begin{tabular}{lllllllll}
+\toprule
+Basis & Class & kWh/GB & Headroom & Policy & Migrated & Planner (\%) & CloudSim (\%) & Consolidation (\%) \\
+\midrule
+attributed & idle & 0.004 & 0.5 & Migrate all & 11454 & 15.3 & 3.3 & 15.7 \\
+attributed & idle & 0.004 & 0.5 & P2 (H = 24 h) & 7353 & 21.9 & 22.8 & 25.7 \\
+attributed & idle & 0.004 & 0.5 & P3 (EV and q = 0.5) & 4077 & 27.8 & 30.8 & 30.2 \\
+attributed & idle & 0.004 & 0.5 & Hindsight-greedy & 2647 & 31.3 & 35.2 & 34.3 \\
+attributed & idle & 0.004 & unlimited & Migrate all & 17140 & 60.3 & 86.2 & 73.3 \\
+attributed & idle & 0.004 & unlimited & P2 (H = 24 h) & 17140 & 60.3 & 86.2 & 73.3 \\
+attributed & idle & 0.004 & unlimited & P3 (EV and q = 0.5) & 11406 & 64.8 & 88.3 & 75.9 \\
+attributed & idle & 0.004 & unlimited & Hindsight-greedy & 7587 & 70.3 & 95.1 & 82.2 \\
+attributed & idle & 0.06 & 0.5 & Migrate all & 13471 & $-$254.6 & $-$269.3 & $-$259.4 \\
+attributed & idle & 0.06 & 0.5 & P2 (H = 24 h) & 4902 & $-$2.9 & $-$13.7 & $-$12.5 \\
+attributed & idle & 0.06 & 0.5 & P3 (EV and q = 0.5) & 1325 & 11.1 & 9.5 & 9.3 \\
+attributed & idle & 0.06 & 0.5 & Hindsight-greedy & 786 & 19.5 & 20.8 & 19.8 \\
+attributed & idle & 0.06 & unlimited & Migrate all & 17140 & $-$222.1 & $-$196.3 & $-$209.1 \\
+attributed & idle & 0.06 & unlimited & P2 (H = 24 h) & 5048 & $-$4.1 & $-$14.7 & $-$13.6 \\
+attributed & idle & 0.06 & unlimited & P3 (EV and q = 0.5) & 1959 & 16.7 & 19.3 & 17.6 \\
+attributed & idle & 0.06 & unlimited & Hindsight-greedy & 1673 & 33.7 & 40.9 & 37.7 \\
+attributed & specweb & 0.004 & 0.5 & Migrate all & 12256 & $-$33.8 & $-$49.1 & $-$35.5 \\
+attributed & specweb & 0.004 & 0.5 & P2 (H = 24 h) & 4324 & 14.9 & 15.6 & 15.8 \\
+attributed & specweb & 0.004 & 0.5 & P3 (EV and q = 0.5) & 2303 & 21.6 & 26.0 & 23.1 \\
+attributed & specweb & 0.004 & 0.5 & Hindsight-greedy & 1666 & 27.0 & 32.6 & 29.5 \\
+attributed & specweb & 0.004 & unlimited & Migrate all & 17140 & 7.2 & 33.1 & 20.2 \\
+attributed & specweb & 0.004 & unlimited & P2 (H = 24 h) & 16487 & 11.2 & 34.0 & 22.4 \\
+attributed & specweb & 0.004 & unlimited & P3 (EV and q = 0.5) & 6634 & 43.1 & 56.7 & 49.0 \\
+attributed & specweb & 0.004 & unlimited & Hindsight-greedy & 4423 & 56.1 & 75.7 & 65.7 \\
+attributed & specweb & 0.06 & 0.5 & Migrate all & 13906 & $-$997.2 & $-$1005.1 & $-$1001.9 \\
+attributed & specweb & 0.06 & 0.5 & P2 (H = 24 h) & 153 & $-$0.8 & $-$0.8 & $-$1.2 \\
+attributed & specweb & 0.06 & 0.5 & P3 (EV and q = 0.5) & 477 & 1.6 & $-$4.8 & $-$3.4 \\
+attributed & specweb & 0.06 & 0.5 & Hindsight-greedy & 436 & 10.8 & 8.1 & 8.4 \\
+attributed & specweb & 0.06 & unlimited & Migrate all & 17140 & $-$980.0 & $-$954.0 & $-$966.9 \\
+attributed & specweb & 0.06 & unlimited & P2 (H = 24 h) & 153 & $-$0.8 & $-$0.8 & $-$1.2 \\
+attributed & specweb & 0.06 & unlimited & P3 (EV and q = 0.5) & 477 & 1.6 & $-$4.8 & $-$3.4 \\
+attributed & specweb & 0.06 & unlimited & Hindsight-greedy & 540 & 12.8 & 8.9 & 9.8 \\
+dynamic & idle & 0.004 & 0.5 & Migrate all & 13657 & $-$187.6 & $-$197.7 & $-$197.7 \\
+dynamic & idle & 0.004 & 0.5 & P2 (H = 24 h) & 7542 & $-$18.9 & $-$31.2 & $-$31.0 \\
+dynamic & idle & 0.004 & 0.5 & P3 (EV and q = 0.5) & 2521 & 22.9 & 14.2 & 14.2 \\
+dynamic & idle & 0.004 & 0.5 & Hindsight-greedy & 1240 & 29.6 & 22.6 & 22.5 \\
+dynamic & idle & 0.004 & unlimited & Migrate all & 17140 & $-$170.8 & $-$183.7 & $-$183.0 \\
+dynamic & idle & 0.004 & unlimited & P2 (H = 24 h) & 7578 & $-$19.3 & $-$31.6 & $-$31.5 \\
+dynamic & idle & 0.004 & unlimited & P3 (EV and q = 0.5) & 3112 & 24.7 & 15.2 & 15.0 \\
+dynamic & idle & 0.004 & unlimited & Hindsight-greedy & 1972 & 41.6 & 31.5 & 31.5 \\
+dynamic & idle & 0.06 & 0.5 & Migrate all & 14125 & $-$3511.7 & $-$3518.3 & $-$3518.3 \\
+dynamic & idle & 0.06 & 0.5 & P2 (H = 24 h) & 391 & $-$8.9 & $-$9.2 & $-$9.4 \\
+dynamic & idle & 0.06 & 0.5 & P3 (EV and q = 0.5) & 121 & $-$0.4 & $-$1.9 & $-$1.9 \\
+dynamic & idle & 0.06 & 0.5 & Hindsight-greedy & 125 & 7.0 & 3.8 & 3.6 \\
+dynamic & idle & 0.06 & unlimited & Migrate all & 17140 & $-$3570.6 & $-$3583.4 & $-$3582.8 \\
+dynamic & idle & 0.06 & unlimited & P2 (H = 24 h) & 391 & $-$8.9 & $-$9.2 & $-$9.4 \\
+dynamic & idle & 0.06 & unlimited & P3 (EV and q = 0.5) & 121 & $-$0.4 & $-$1.9 & $-$1.9 \\
+dynamic & idle & 0.06 & unlimited & Hindsight-greedy & 125 & 7.0 & 3.8 & 3.6 \\
+dynamic & specweb & 0.004 & 0.5 & Migrate all & 13929 & $-$797.6 & $-$805.1 & $-$804.7 \\
+dynamic & specweb & 0.004 & 0.5 & P2 (H = 24 h) & 2752 & $-$29.7 & $-$35.5 & $-$35.4 \\
+dynamic & specweb & 0.004 & 0.5 & P3 (EV and q = 0.5) & 751 & 8.3 & 3.5 & 3.6 \\
+dynamic & specweb & 0.004 & 0.5 & Hindsight-greedy & 643 & 21.8 & 15.8 & 15.5 \\
+dynamic & specweb & 0.004 & unlimited & Migrate all & 17140 & $-$800.1 & $-$812.7 & $-$810.7 \\
+dynamic & specweb & 0.004 & unlimited & P2 (H = 24 h) & 2752 & $-$29.7 & $-$35.5 & $-$35.4 \\
+dynamic & specweb & 0.004 & unlimited & P3 (EV and q = 0.5) & 751 & 8.3 & 3.5 & 3.6 \\
+dynamic & specweb & 0.004 & unlimited & Hindsight-greedy & 649 & 21.9 & 15.7 & 15.9 \\
+dynamic & specweb & 0.06 & 0.5 & Migrate all & 14131 & $-$12434.5 & $-$12440.8 & $-$12440.8 \\
+dynamic & specweb & 0.06 & 0.5 & P2 (H = 24 h) & 0 & 0.0 & 0.0 & 0.0 \\
+dynamic & specweb & 0.06 & 0.5 & P3 (EV and q = 0.5) & 5 & $-$0.1 & $-$0.1 & $-$0.0 \\
+dynamic & specweb & 0.06 & 0.5 & Hindsight-greedy & 15 & 0.9 & 0.4 & 0.4 \\
+dynamic & specweb & 0.06 & unlimited & Migrate all & 17140 & $-$12682.7 & $-$12695.3 & $-$12693.3 \\
+dynamic & specweb & 0.06 & unlimited & P2 (H = 24 h) & 0 & 0.0 & 0.0 & 0.0 \\
+dynamic & specweb & 0.06 & unlimited & P3 (EV and q = 0.5) & 5 & $-$0.1 & $-$0.1 & $-$0.0 \\
+dynamic & specweb & 0.06 & unlimited & Hindsight-greedy & 15 & 0.9 & 0.4 & 0.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
