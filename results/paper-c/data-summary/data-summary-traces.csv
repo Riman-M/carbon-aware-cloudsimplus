@@ -1,0 +1,5 @@
+trace,split,trace_hours,vms,unknown_age_vms,unknown_age_vm_hours_pct,censored_vms_pct,censored_vm_hours_pct,vm_hours,median_life_h_ended,ended_under_1h_pct,mem_gb_p25,mem_gb_median,mem_gb_p75,mem_gb_max,mem_le_2gb_pct,vcpu_median,delay-insensitive_vms_pct,delay-insensitive_vm_hours_pct,interactive_vms_pct,interactive_vm_hours_pct,unknown_vms_pct,unknown_vm_hours_pct
+Azure,train,720,1408219,227316,89.8292,16.1074,88.9337,75741690.3333,0.4167,70.0572,4.0000,8.0000,32.0000,64.0000,13.9267,2.0000,10.8240,62.6270,5.2423,30.3821,83.9337,6.9909
+Huawei-East-1,train,744,61899,1,0.0000,6.9500,71.8735,922606.9908,1.2056,43.5092,2.0000,2.0000,2.0000,128.0000,76.4390,1.0000,,,,,,
+Azure,eval,720,1287329,0,0.0000,2.3992,38.3930,8732130.0833,0.4167,68.6718,8.0000,8.0000,32.0000,64.0000,10.0927,2.0000,0.5585,20.4826,0.3616,13.2672,99.0799,66.2502
+Huawei-East-1,eval,744,63531,0,0.0000,8.8744,87.2840,1151616.3911,0.1242,80.4018,1.0000,2.0000,8.0000,128.0000,55.2848,1.0000,,,,,,
