@@ -17,6 +17,9 @@ RQ4b  Consolidation alone: the no-migration run without consolidation minus
       emptied (230 W idle against the carbon of the moves that emptied it).
 Sensitivity: thresholds 0.3 and 0.7 for consolidation alone and for P2 and P3
       at headroom 0.5, attributed basis.
+With --noise-threshold the amended criterion of 9 Dec 2026 is applied as well:
+      only comparisons where the planner's two policies differ by more than T
+      points of baseline count, and each must keep the planner's sign.
 
 Writes CSV files to the folder of the rq4 file.
 
@@ -47,6 +50,7 @@ def main():
     ap.add_argument("--segments", required=True)
     ap.add_argument("--off", required=True, help="HostSimRunner validate output (consolidation off)")
     ap.add_argument("--rq4", required=True, help="HostSimRunner rq4 output (consolidation on)")
+    ap.add_argument("--noise-threshold", help="noise-threshold.csv for the amended criterion")
     args = ap.parse_args()
 
     outdir = os.path.dirname(os.path.abspath(args.rq4))
@@ -101,6 +105,10 @@ def main():
                           "planner_diff_points": pd_, "host_on_diff_points": od,
                           "same_sign": np.sign(pd_) == np.sign(od)})
     order = pd.DataFrame(order)
+    T = None
+    if args.noise_threshold:
+        T = float(pd.read_csv(args.noise_threshold)["threshold_points"].iloc[0])
+        order["counted_amended"] = order["planner_diff_points"].abs() > T
     order.to_csv(os.path.join(outdir, "rq4a-order.csv"), index=False, float_format="%.10g")
 
     # RQ4b: consolidation alone, and payback per emptied host
@@ -151,6 +159,15 @@ def main():
                   f"{g['gap_on_points'].max():.2f} points (without: median {g['gap_off_points'].median():.2f})")
         if n_bad:
             print(mo[~mo["same_sign"]].round(3).to_string(index=False))
+        if T is not None:
+            c = mo[mo["counted_amended"]]
+            nb = int((~c["same_sign"]).sum())
+            print(f"Amended criterion (T = {T:.4f} points): {len(c)} of {len(mo)} counted, {len(c) - nb} keep the "
+                  f"sign: {'MET' if nb == 0 else 'NOT MET'} (dynamic "
+                  f"{int(c[c['power_basis'] == 'dynamic']['same_sign'].sum())} of "
+                  f"{int((c['power_basis'] == 'dynamic').sum())}, attributed "
+                  f"{int(c[c['power_basis'] == 'attributed']['same_sign'].sum())} of "
+                  f"{int((c['power_basis'] == 'attributed').sum())})")
         print("\nRQ4b, consolidation alone (no migration between regions)")
         print(alone.round(3).to_string(index=False))
         so = order[order["threshold"] != MAIN]

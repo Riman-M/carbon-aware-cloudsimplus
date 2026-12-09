@@ -10,6 +10,11 @@ planner in every cell: the sign of P3 minus P2, and of each gated policy
 (P2, P3, hindsight-greedy) minus migrate-all. The size of the gap between the
 two accountings is reported as found (design note, 8 Dec 2026).
 
+With --noise-threshold (noise-threshold.csv from noise_threshold.py) the
+amended criterion of 9 Dec 2026 is applied as well: only comparisons where the
+planner's two policies differ by more than T points of baseline count, and
+each counted comparison must keep the planner's sign.
+
 Usage:
     python scripts\\compare_replay.py --segments results\\paper-c\\replay-train
         --replay results\\paper-c\\replay-train\\replay.csv [more part files]
@@ -33,6 +38,7 @@ def main():
     ap.add_argument("--replay", required=True, nargs="+",
                     help="one or more CSV files written by ReplayRunner (parallel parts are read together)")
     ap.add_argument("--out", help="output CSV (default: replay-compare.csv beside the replay file)")
+    ap.add_argument("--noise-threshold", help="noise-threshold.csv for the amended criterion")
     args = ap.parse_args()
 
     arms = pd.read_csv(os.path.join(args.segments, "arms.csv"))
@@ -76,8 +82,14 @@ def main():
             pd_ = g.loc[a, "planner_net_kg"] - g.loc[b, "planner_net_kg"]
             hd = g.loc[a, "host_net_kg"] - g.loc[b, "host_net_kg"]
             rows.append({**dict(zip(CELL, key)), "pair": f"{a} vs {b}", "planner_diff_kg": pd_, "host_diff_kg": hd,
+                         "planner_diff_points": g.loc[a, "planner_net_pct"] - g.loc[b, "planner_net_pct"],
+                         "host_diff_points": g.loc[a, "host_net_pct"] - g.loc[b, "host_net_pct"],
                          "same_sign": np.sign(pd_) == np.sign(hd)})
     order = pd.DataFrame(rows)
+    T = None
+    if args.noise_threshold:
+        T = float(pd.read_csv(args.noise_threshold)["threshold_points"].iloc[0])
+        order["counted_amended"] = order["planner_diff_points"].abs() > T
     fo = f.replace(".csv", "-order.csv")
     order.to_csv(fo, index=False, float_format="%.10g")
 
@@ -88,6 +100,15 @@ def main():
     print(f"\nPolicy order: {len(order) - n_bad} of {len(order)} comparisons have the same sign at host level.")
     if n_bad:
         print(order[~order["same_sign"]].round(4).to_string(index=False))
+    if T is not None:
+        c = order[order["counted_amended"]]
+        nb = int((~c["same_sign"]).sum())
+        print(f"Amended criterion (T = {T:.4f} points): {len(c)} of {len(order)} comparisons counted, "
+              f"{len(c) - nb} keep the sign: {'MET' if nb == 0 else 'NOT MET'}"
+              f" (dynamic {int(c[c['power_basis'] == 'dynamic']['same_sign'].sum())} of "
+              f"{int((c['power_basis'] == 'dynamic').sum())}, attributed "
+              f"{int(c[c['power_basis'] == 'attributed']['same_sign'].sum())} of "
+              f"{int((c['power_basis'] == 'attributed').sum())})")
     print(f"Gap host minus planner, % points of baseline: min {out['gap_points'].min():.3f}, "
           f"median {out['gap_points'].median():.3f}, max {out['gap_points'].max():.3f}")
     print(f"Wrote {f} and {fo}")

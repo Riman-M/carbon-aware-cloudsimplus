@@ -17,6 +17,10 @@ The cells were fixed in the design note on 8 Dec 2026, before any replay
 result. Unlimited headroom is checked against policy_offline.py on the same
 sample, as in capacity_planner.py --validate.
 
+--split eval samples from the evaluation split (VMs created on or after day
+14, scored to the trace end), with the survival curve fitted on the training
+split, as in policy_offline.py and capacity_planner.py.
+
 Usage:
     python scripts\\make_segments.py --vmtable data\\AzureVMTraces\\vmtable_with_header.csv --has-header
         --carboncast-dir data\\carboncast --ci-start 2021-01-04T00:00 --out results\\paper-c\\replay-train
@@ -55,6 +59,7 @@ def main():
     ap.add_argument("--ci-start", required=True)
     ap.add_argument("--sample-size", type=int, default=50000)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--split", choices=["train", "eval"], default="train")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
@@ -68,12 +73,19 @@ def main():
 
     train_vms, trace_end_s = load_vms(args.vmtable, args.has_header, "train")
     km = fit_survival(train_vms)
+    if args.split == "train":
+        vms = train_vms
+    else:
+        vms, eval_end_s = load_vms(args.vmtable, args.has_header, "eval")
+        if eval_end_s != trace_end_s:
+            fail("the two splits report different trace ends")
+    del train_vms
     trace_hours = int(np.ceil(trace_end_s / 3600.0))
     ci = load_ci(args.carboncast_dir, regions, args.ci_basis, start, trace_hours)
     pairs = build_pairs(ci)
-    acct_end_h = min(trace_hours, SPLIT_S / 3600.0)
-    sample = sample_vms(train_vms, args.sample_size, args.seed)
-    del train_vms
+    acct_end_h = min(trace_hours, SPLIT_S / 3600.0) if args.split == "train" else float(trace_hours)
+    sample = sample_vms(vms, args.sample_size, args.seed)
+    del vms
 
     wanted = {(b, c, e, h, p) for b in CELL_BASES for c in CELL_CLASSES for e in CELL_E_NET
               for h in CELL_HEADROOM for p in CELL_POLICIES}
@@ -150,7 +162,7 @@ def main():
 
     pd.DataFrame({"key": ["window_h", "regions", "seed", "sample_size", "ci_start", "ci_basis", "split"],
                   "value": [f"{acct_end_h:g}", ";".join(regions), args.seed, args.sample_size,
-                            args.ci_start, args.ci_basis, "train"]}).to_csv(
+                            args.ci_start, args.ci_basis, args.split]}).to_csv(
         os.path.join(args.out, "meta.csv"), index=False)
     print(f"Wrote {len(arms)} migration files, {len(vm):,} VMs and {len(regions)} carbon series to {args.out}")
 
