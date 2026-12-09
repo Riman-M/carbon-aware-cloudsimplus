@@ -1,0 +1,2 @@
+arm,pieces_created,pieces_skipped,skipped_vm_s,migrations,migration_kg,hosts_per_region,peak_active_hosts,active_host_hours,attributed_kg,dynamic_kg,attributed_kwh,dynamic_kwh,tick_attributed_kg,tick_dynamic_kg,max_start_lag_s,max_end_lag_s,wall_s
+none,47359,2641,0.000000000,0,0.000000000,140;140;139;142,378,124045.1667,8527.502524,458.5933176,30135.43832,1605.049986,8527.523546,458.5939703,0.1000000001,0.1099988000,1265.5

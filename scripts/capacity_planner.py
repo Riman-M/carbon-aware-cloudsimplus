@@ -183,7 +183,8 @@ def allocate(gate, prio, net, dest, hours, end_h, cores, mem, cap_c, cap_m):
 
 # ---------------------------------------------------------------- one seed
 
-def run_seed(vms, ci, pairs, seed, pue, km, acct_end_h, headrooms):
+def run_seed(vms, ci, pairs, seed, pue, km, acct_end_h, headrooms, on_alloc=None):
+    """All cells for one seed. on_alloc, if given, receives each cell's decisions (used by make_segments.py)."""
     n_reg, H = ci.shape
     prop = first_proposals(vms, ci, seed)
     sel = prop["alive_at_decision"].to_numpy()
@@ -273,6 +274,16 @@ def run_seed(vms, ci, pairs, seed, pue, km, acct_end_h, headrooms):
                     for pol in POLICIES:
                         done, got, at_k, at_r, no_room = allocate(gates[pol], prios[pol], net, dest, hours, end_h,
                                                                   cores, mem, cap_c, cap_m)
+                        if on_alloc is not None:
+                            vv = np.nonzero(done)[0]
+                            kk, rr = at_k[vv], at_r[vv]
+                            on_alloc({"power_basis": basis, "workload_class": cls, "e_net_kwh_per_gb": e_net,
+                                      "headroom": s, "policy": pol},
+                                     {"sample_row": np.nonzero(sel)[0][vv], "home": src[vv],
+                                      "check_h": hours[kk, vv], "dest": dest[kk, rr, vv],
+                                      "switch_h": hours[kk, vv] + dur[vv], "v_gb": v_gb[vv],
+                                      "e_srv_kwh": e_srv[vv], "c_mig_g": c_mig[kk, rr, vv], "net_g": got[vv],
+                                      "baseline_g": baseline.sum(), "home_all": home_all})
                         nm = int(done.sum())
                         rows.append({
                             "seed": seed, "power_basis": basis, "workload_class": cls, "k": round(cdef["k"], 4),

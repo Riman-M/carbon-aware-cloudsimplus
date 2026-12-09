@@ -20,6 +20,8 @@
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <cloudsimplus.version>8.5.7</cloudsimplus.version>
+    <!-- Default program for mvn exec:java; override with -Dexec.mainClass=... -->
+    <exec.mainClass>org.carbonaware.ExperimentRunner</exec.mainClass>
   </properties>
 
   <dependencies>
@@ -51,7 +53,7 @@
         <artifactId>exec-maven-plugin</artifactId>
         <version>3.2.0</version>
         <configuration>
-          <mainClass>org.carbonaware.ExperimentRunner</mainClass>
+          <mainClass>${exec.mainClass}</mainClass>
         </configuration>
       </plugin>
     </plugins>

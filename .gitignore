@@ -95,3 +95,8 @@ desktop.ini
 paper/
 # Huawei-East-1 trace (CC-BY-NC). Fetched, not redistributed, as with Azure.
 data/huawei/
+
+# Paper C CloudSim replay inputs. Rebuilt exactly by make_segments.py
+# (step 1 of run_replay_c.ps1); the replay results are kept under results/.
+data/replay-train/
+data/replay-eval/
