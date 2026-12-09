@@ -1,0 +1,2 @@
+threshold_points,median_sd_points,n_sd,files,seeds,rule
+0.6445660811,0.3222830405,5760,24,5,twice the median across-seed sd of the pair difference
