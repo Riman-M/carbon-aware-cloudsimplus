@@ -22,6 +22,9 @@ import java.util.*;
  * <p>While integrating, every host is checked against its cores and memory on
  * this planned timeline. A host over either limit throws: the placement did not
  * keep to the planned times.
+ *
+ * <p>A piece that moves between hosts of its region is metered as several
+ * stays, one per host, each from the time it arrived there to the time it left.
  */
 public final class ReplayMeter {
 
@@ -29,6 +32,13 @@ public final class ReplayMeter {
 
     public record Result(double attributedG, double dynamicG, double attributedKwh, double dynamicKwh,
                          double activeHostHours) { }
+
+    /** A piece on one host from t0 to t1 (seconds). */
+    public record Stay(Piece piece, String host, double t0, double t1) {
+        public Stay {
+            if (!(t1 >= t0)) throw new IllegalArgumentException("stay of piece " + piece.id() + " ends before it starts");
+        }
+    }
 
     private ReplayMeter() { }
 
@@ -42,20 +52,32 @@ public final class ReplayMeter {
      */
     public static Result measure(final List<Piece> pieces, final Map<Long, String> hostOf, final int hostPes,
                                  final long hostRamMb, final CarbonTrace ci, final double windowS) {
-        // Per host: event times with the change they bring.
-        final Map<String, List<double[]>> events = new HashMap<>();
-        final Map<String, String> regionOfHost = new HashMap<>();
+        final List<Stay> stays = new ArrayList<>(pieces.size());
         for (final Piece p : pieces) {
             final String h = hostOf.get(p.id());
             if (h == null) throw new IllegalStateException("piece " + p.id() + " has no host");
+            stays.add(new Stay(p, h, p.startS(), p.endS()));
+        }
+        return measureStays(stays, hostPes, hostRamMb, ci, windowS);
+    }
+
+    /** As {@link #measure}, for pieces that may sit on more than one host. */
+    public static Result measureStays(final List<Stay> stays, final int hostPes, final long hostRamMb,
+                                      final CarbonTrace ci, final double windowS) {
+        // Per host: event times with the change they bring.
+        final Map<String, List<double[]>> events = new HashMap<>();
+        final Map<String, String> regionOfHost = new HashMap<>();
+        for (final Stay st : stays) {
+            final Piece p = st.piece();
+            final String h = st.host();
             final String prev = regionOfHost.putIfAbsent(h, p.region());
             if (prev != null && !prev.equals(p.region())) {
                 throw new IllegalStateException("host " + h + " holds pieces of " + prev + " and " + p.region());
             }
             final List<double[]> ev = events.computeIfAbsent(h, k -> new ArrayList<>());
             // {time, kind (0 end, 1 start: ends first at equal times), core-utilisation, cores, memory}
-            ev.add(new double[] {p.startS(), 1, p.pes() * p.util(), p.pes(), p.ramMb()});
-            ev.add(new double[] {p.endS(), 0, -p.pes() * p.util(), -p.pes(), -p.ramMb()});
+            ev.add(new double[] {st.t0(), 1, p.pes() * p.util(), p.pes(), p.ramMb()});
+            ev.add(new double[] {st.t1(), 0, -p.pes() * p.util(), -p.pes(), -p.ramMb()});
         }
 
         final double idleW = SpecPower.idleWatts();

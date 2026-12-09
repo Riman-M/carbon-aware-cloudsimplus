@@ -39,14 +39,14 @@ import java.util.*;
  */
 public final class Replay {
 
-    public static final int HOST_PES = 64;
+    public static final int HOST_PES = Fleet.HOST_PES;
     public static final double HOST_MIPS = 2000;
-    public static final long HOST_RAM_MB = 256L * 1024;
+    public static final long HOST_RAM_MB = Fleet.HOST_RAM_MB;
     private static final long HOST_BW = 1_000_000_000L;
     private static final long HOST_STORAGE = 1_000_000_000L;
 
     /** Fleet per region: peak planned cores and memory of the replay times this factor. */
-    public static final double FLEET_FACTOR = 1.5;
+    public static final double FLEET_FACTOR = Fleet.FLEET_FACTOR;
 
     /** Seconds between CloudSim processing updates. */
     public static final double SCHEDULING_INTERVAL_S = 300;
@@ -202,23 +202,9 @@ public final class Replay {
             tick.attributedGrams(), tick.dynamicGrams(), tick.peakActiveHosts(), maxStartLag, maxEndLag);
     }
 
-    /** Hosts for a region: peak planned cores and memory there, times FLEET_FACTOR. */
+    /** Hosts for a region; see {@link Fleet#hostsFor}. */
     static int hostsFor(final List<Piece> pieces, final String region) {
-        final List<double[]> ev = new ArrayList<>();
-        for (final Piece p : pieces) {
-            if (!p.region().equals(region)) continue;
-            ev.add(new double[] {p.startS(), 1, p.pes(), p.ramMb()});
-            ev.add(new double[] {p.endS(), 0, -p.pes(), -p.ramMb()});
-        }
-        ev.sort(Comparator.<double[]>comparingDouble(a -> a[0]).thenComparingDouble(a -> a[1]));
-        double c = 0, r = 0, pc = 0, pr = 0;
-        for (final double[] a : ev) {
-            c += a[2];
-            r += a[3];
-            pc = Math.max(pc, c);
-            pr = Math.max(pr, r);
-        }
-        return Math.max(1, (int) Math.ceil(FLEET_FACTOR * Math.max(pc / HOST_PES, pr / HOST_RAM_MB)));
+        return Fleet.hostsFor(pieces, region);
     }
 
     private static Host newHost() {
