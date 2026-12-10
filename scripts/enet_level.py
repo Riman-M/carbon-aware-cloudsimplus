@@ -30,7 +30,6 @@ import argparse
 import glob
 import os
 import sys
-import time
 
 import numpy as np
 import pandas as pd
@@ -55,6 +54,16 @@ def out_dir(rest):
     p.add_argument("--out", required=True)
     args, _ = p.parse_known_args(rest)
     return args.out
+
+
+def stamps(folder):
+    """Size and modification time, in nanoseconds, of every CSV file in the folder: a file is written
+    by this run exactly when it is new or its stamp changed."""
+    out = {}
+    for f in glob.glob(os.path.join(folder, "*.csv")):
+        st = os.stat(f)
+        out[f] = (st.st_size, st.st_mtime_ns)
+    return out
 
 
 def compare(new, frozen_dir, level):
@@ -107,22 +116,19 @@ def main():
              f"to {CARBON_YEAR})"))
 
     out = out_dir(rest)
-    if os.path.isdir(out) and glob.glob(os.path.join(out, "*.csv")) and args.level_check is None:
-        before = set(glob.glob(os.path.join(out, "*.csv")))
-    else:
-        before = set()
-    start = time.time()
+    before = stamps(out)
     payback_offline.E_NET_KWH_PER_GB = (level,)
     policy_offline.E_NET_KWH_PER_GB = (level,)
     module = payback_offline if args.stage == "offline" else policy_offline
     sys.argv = [module.__file__] + rest
     module.main()
 
-    written = [f for f in glob.glob(os.path.join(out, "*.csv")) if os.path.getmtime(f) >= start - 1]
+    after = stamps(out)
+    written = [f for f, st in after.items() if before.get(f) != st]
     if not written:
         fail(f"no files were written to {out}")
-    clash = sorted(set(written) & before)
-    if clash:
+    clash = sorted(f for f in written if f in before)
+    if clash and args.level_check is None:
         fail(f"files were overwritten in {out}: {clash[0]} and {len(clash) - 1} more")
     for f in sorted(written):
         d = pd.read_csv(f, usecols=lambda c: c == E_COL)

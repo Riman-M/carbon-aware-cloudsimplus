@@ -1,7 +1,7 @@
 # ===================================================================
 #  Paper C, network energy level dated to 2021 (0.0075 kWh/GB) on the
 #  HELD-OUT split. Run ONCE, from the project root, after the code is
-#  committed and tagged paper-c-placement-frozen:
+#  committed and tagged paper-c-enet2021-frozen:
 #      .\run_eval_enet2021_c.ps1
 #
 #  Runs the frozen payback_offline.py (RQ1, RQ2, RQ5) and
@@ -13,15 +13,23 @@
 #  combination: run at the frozen levels 0.004 (offline) and 0.06
 #  (policy), it must reproduce the committed training files exactly.
 #
+#  A first attempt at the tag paper-c-placement-frozen stopped at run 2
+#  of 48 on a false alarm of the wrapper's overwrite check (a file the
+#  previous run wrote one second before was counted as written by the
+#  next run; nothing was overwritten). The check now compares exact file
+#  stamps. The first attempt's files are kept in
+#  results\paper-c\enet2021-eval-first-attempt, and at the end this run
+#  checks that it reproduces them byte for byte.
+#
 #  Safety checks before anything runs:
-#    - the scripts must match the commit tagged paper-c-placement-frozen
+#    - the scripts must match the commit tagged paper-c-enet2021-frozen
 #    - no output folder may exist yet
 #  The commit used is written to results\paper-c\enet2021-eval-run-commit.txt.
 #  Output folders are named enet2021-eval-*, so analyze_c.py, which reads
 #  offline-eval-* and policy-eval-*, is not affected.
 # ===================================================================
 $ErrorActionPreference = "Stop"
-$Tag     = "paper-c-placement-frozen"
+$Tag     = "paper-c-enet2021-frozen"
 $CC      = "data\carboncast"
 $Azure   = "data\AzureVMTraces\vmtable_with_header.csv"
 $Huawei  = "data\huawei\Huawei-East-1.csv"
@@ -33,14 +41,15 @@ $Sets    = @(
 )
 $CpuLevels = @(10, 50, 100)
 $Scripts   = @("scripts\enet_level.py", "scripts\payback_offline.py", "scripts\policy_offline.py",
-               "run_eval_enet2021_c.ps1")
+               "scripts\compare_attempts.py", "run_eval_enet2021_c.ps1")
+$First     = "results\paper-c\enet2021-eval-first-attempt\offline-main"
 $OutDirs   = @("results\paper-c\enet2021-eval-offline-main", "results\paper-c\enet2021-eval-offline-nobpat",
                "results\paper-c\enet2021-eval-policy-main", "results\paper-c\enet2021-eval-policy-nobpat")
 $Record    = "results\paper-c\enet2021-eval-run-commit.txt"
 
 function Check($step) { if ($LASTEXITCODE -ne 0) { throw "FAILED at: $step" } }
 
-foreach ($f in $Scripts + @($Azure, $Huawei, "results\paper-c\offline-train-main", "results\paper-c\policy-train-main")) {
+foreach ($f in $Scripts + @($Azure, $Huawei, "results\paper-c\offline-train-main", "results\paper-c\policy-train-main", $First)) {
     if (-not (Test-Path $f)) { throw "$f is missing" }
 }
 foreach ($d in $OutDirs) {
@@ -97,4 +106,8 @@ foreach ($stage in @("offline", "policy")) {
 }
 "enet2021 eval run finished $(Get-Date -Format s)" | Out-File -Append -Encoding ascii $Record
 Remove-Item -Recurse -Force $Scratch
+
+Write-Host "`n############ comparing with the interrupted first attempt ############"
+python scripts\compare_attempts.py --first $First --second results\paper-c\enet2021-eval-offline-main
+Check "comparison with the first attempt"
 Write-Host "`nAll $Total runs at 0.0075 kWh/GB finished. Results are in results\paper-c\enet2021-eval-*."
