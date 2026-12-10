@@ -1,0 +1,2 @@
+placement eval run started 2026-12-10T17:18:33 at commit 2ab606253ace1491f0bf5cd5ce848efb95d3b11d (tag paper-c-placement-frozen)
+placement eval run finished 2026-12-10T20:20:31

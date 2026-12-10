@@ -1,0 +1,92 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Placement and migration under finite capacity, dynamic power, 1 Gbps, eval split. Saving in percent of the emissions of random placement with no migration over the life of every sampled VM; each region holds (1 + headroom) times its peak demand with every VM at its random home, and every VM present counts. Mean with 95\% interval over 5 seeds; cell statistics use the seed mean of each cell (run, workload class, network energy). Added after the held-out results.}
+\label{tab:placement-dynamic-eval}
+\begin{tabular}{lllllllll}
+\toprule
+Regions & Headroom & Placement & Migration & Mean saving (\%) & Worst cell (\%) & Cells losing (\%) & VMs migrated (\%) & Arrivals off first choice (\%) \\
+\midrule
+with BPAT & 0.25 & Random & No migration & 0.00 $\pm$ 0.00 & 0.00 & 0.0 & 0.0 & 0.0 \\
+with BPAT & 0.25 & Random & Migrate all & $-$1023.96 $\pm$ 26.05 & $-$18754.17 & 50.0 & 36.7 & 25.0 \\
+with BPAT & 0.25 & Random & P2 (H = 24 h) & 13.32 $\pm$ 0.33 & $-$29.09 & 13.3 & 14.5 & 12.8 \\
+with BPAT & 0.25 & Random & P3 (EV and q = 0.5) & 19.65 $\pm$ 0.37 & $-$1.13 & 7.9 & 9.8 & 16.5 \\
+with BPAT & 0.25 & Random & Hindsight-greedy & 21.71 $\pm$ 0.31 & 0.00 & 0.0 & 7.1 & 18.2 \\
+with BPAT & 0.25 & Carbon-aware & No migration & 30.21 $\pm$ 0.67 & 21.56 & 0.0 & 0.0 & 63.7 \\
+with BPAT & 0.25 & Carbon-aware & Migrate all & $-$625.40 $\pm$ 21.22 & $-$14346.56 & 36.7 & 17.1 & 79.2 \\
+with BPAT & 0.25 & Carbon-aware & P2 (H = 24 h) & 29.62 $\pm$ 0.52 & $-$5.38 & 2.5 & 4.9 & 72.5 \\
+with BPAT & 0.25 & Carbon-aware & P3 (EV and q = 0.5) & 32.08 $\pm$ 0.43 & 21.19 & 0.0 & 3.3 & 74.1 \\
+with BPAT & 0.25 & Carbon-aware & Hindsight-greedy & 32.28 $\pm$ 0.39 & 22.12 & 0.0 & 2.6 & 75.6 \\
+with BPAT & 0.5 & Random & No migration & 0.00 $\pm$ 0.00 & 0.00 & 0.0 & 0.0 & 0.0 \\
+with BPAT & 0.5 & Random & Migrate all & $-$958.19 $\pm$ 23.45 & $-$17612.73 & 50.0 & 37.1 & 19.8 \\
+with BPAT & 0.5 & Random & P2 (H = 24 h) & 16.63 $\pm$ 0.32 & $-$29.09 & 13.3 & 15.7 & 9.9 \\
+with BPAT & 0.5 & Random & P3 (EV and q = 0.5) & 24.04 $\pm$ 0.38 & $-$1.13 & 7.9 & 10.6 & 12.6 \\
+with BPAT & 0.5 & Random & Hindsight-greedy & 26.58 $\pm$ 0.29 & 0.00 & 0.0 & 7.7 & 14.3 \\
+with BPAT & 0.5 & Carbon-aware & No migration & 37.40 $\pm$ 0.62 & 28.11 & 0.0 & 0.0 & 58.8 \\
+with BPAT & 0.5 & Carbon-aware & Migrate all & $-$505.27 $\pm$ 16.31 & $-$12006.28 & 31.7 & 15.7 & 75.0 \\
+with BPAT & 0.5 & Carbon-aware & P2 (H = 24 h) & 37.14 $\pm$ 0.54 & 2.46 & 0.0 & 4.6 & 67.3 \\
+with BPAT & 0.5 & Carbon-aware & P3 (EV and q = 0.5) & 39.27 $\pm$ 0.44 & 27.69 & 0.0 & 3.1 & 68.5 \\
+with BPAT & 0.5 & Carbon-aware & Hindsight-greedy & 39.49 $\pm$ 0.43 & 28.47 & 0.0 & 2.5 & 70.0 \\
+with BPAT & 1 & Random & No migration & 0.00 $\pm$ 0.00 & 0.00 & 0.0 & 0.0 & 0.0 \\
+with BPAT & 1 & Random & Migrate all & $-$863.36 $\pm$ 19.41 & $-$15985.05 & 46.7 & 37.3 & 14.6 \\
+with BPAT & 1 & Random & P2 (H = 24 h) & 21.52 $\pm$ 0.34 & $-$29.09 & 13.3 & 16.5 & 7.2 \\
+with BPAT & 1 & Random & P3 (EV and q = 0.5) & 30.59 $\pm$ 0.33 & $-$1.13 & 7.9 & 11.3 & 9.3 \\
+with BPAT & 1 & Random & Hindsight-greedy & 33.71 $\pm$ 0.29 & 0.00 & 0.0 & 8.4 & 10.6 \\
+with BPAT & 1 & Carbon-aware & No migration & 48.23 $\pm$ 0.70 & 37.70 & 0.0 & 0.0 & 50.0 \\
+with BPAT & 1 & Carbon-aware & Migrate all & $-$328.99 $\pm$ 11.62 & $-$8385.20 & 28.3 & 13.5 & 67.3 \\
+with BPAT & 1 & Carbon-aware & P2 (H = 24 h) & 48.15 $\pm$ 0.56 & 15.28 & 0.0 & 4.1 & 58.5 \\
+with BPAT & 1 & Carbon-aware & P3 (EV and q = 0.5) & 49.67 $\pm$ 0.41 & 37.51 & 0.0 & 2.8 & 59.6 \\
+with BPAT & 1 & Carbon-aware & Hindsight-greedy & 49.92 $\pm$ 0.35 & 37.91 & 0.0 & 2.5 & 61.3 \\
+with BPAT & unlimited & Random & No migration & 0.00 $\pm$ 0.00 & 0.00 & 0.0 & 0.0 & 0.0 \\
+with BPAT & unlimited & Random & Migrate all & $-$635.69 $\pm$ 15.67 & $-$11908.01 & 37.9 & 36.9 & 0.0 \\
+with BPAT & unlimited & Random & P2 (H = 24 h) & 32.58 $\pm$ 0.25 & $-$29.09 & 13.3 & 19.7 & 0.0 \\
+with BPAT & unlimited & Random & P3 (EV and q = 0.5) & 44.95 $\pm$ 0.19 & $-$1.13 & 7.9 & 14.7 & 0.0 \\
+with BPAT & unlimited & Random & Hindsight-greedy & 49.17 $\pm$ 0.17 & 0.00 & 0.0 & 11.0 & 0.0 \\
+with BPAT & unlimited & Carbon-aware & No migration & 75.08 $\pm$ 0.13 & 72.19 & 0.0 & 0.0 & 0.0 \\
+with BPAT & unlimited & Carbon-aware & Migrate all & 75.08 $\pm$ 0.13 & 72.19 & 0.0 & 0.0 & 0.0 \\
+with BPAT & unlimited & Carbon-aware & P2 (H = 24 h) & 75.08 $\pm$ 0.13 & 72.19 & 0.0 & 0.0 & 0.0 \\
+with BPAT & unlimited & Carbon-aware & P3 (EV and q = 0.5) & 75.08 $\pm$ 0.13 & 72.19 & 0.0 & 0.0 & 0.0 \\
+with BPAT & unlimited & Carbon-aware & Hindsight-greedy & 75.08 $\pm$ 0.13 & 72.19 & 0.0 & 0.0 & 0.0 \\
+no BPAT & 0.25 & Random & No migration & 0.00 $\pm$ 0.00 & 0.00 & 0.0 & 0.0 & 0.0 \\
+no BPAT & 0.25 & Random & Migrate all & $-$1059.75 $\pm$ 28.05 & $-$18203.07 & 59.2 & 38.9 & 21.5 \\
+no BPAT & 0.25 & Random & P2 (H = 24 h) & 4.07 $\pm$ 0.13 & $-$7.84 & 8.3 & 11.8 & 9.4 \\
+no BPAT & 0.25 & Random & P3 (EV and q = 0.5) & 5.31 $\pm$ 0.19 & $-$0.89 & 11.7 & 7.7 & 12.0 \\
+no BPAT & 0.25 & Random & Hindsight-greedy & 6.44 $\pm$ 0.18 & 0.00 & 0.0 & 5.7 & 13.9 \\
+no BPAT & 0.25 & Carbon-aware & No migration & 11.54 $\pm$ 0.32 & 10.05 & 0.0 & 0.0 & 54.6 \\
+no BPAT & 0.25 & Carbon-aware & Migrate all & $-$699.20 $\pm$ 18.16 & $-$13550.55 & 53.3 & 21.2 & 68.5 \\
+no BPAT & 0.25 & Carbon-aware & P2 (H = 24 h) & 11.67 $\pm$ 0.29 & 7.38 & 0.0 & 4.2 & 60.6 \\
+no BPAT & 0.25 & Carbon-aware & P3 (EV and q = 0.5) & 11.98 $\pm$ 0.31 & 9.40 & 0.0 & 3.1 & 60.7 \\
+no BPAT & 0.25 & Carbon-aware & Hindsight-greedy & 12.35 $\pm$ 0.30 & 9.28 & 0.0 & 2.9 & 65.2 \\
+no BPAT & 0.5 & Random & No migration & 0.00 $\pm$ 0.00 & 0.00 & 0.0 & 0.0 & 0.0 \\
+no BPAT & 0.5 & Random & Migrate all & $-$1032.22 $\pm$ 28.89 & $-$17499.07 & 58.3 & 39.6 & 15.3 \\
+no BPAT & 0.5 & Random & P2 (H = 24 h) & 4.85 $\pm$ 0.12 & $-$7.84 & 8.3 & 12.3 & 7.1 \\
+no BPAT & 0.5 & Random & P3 (EV and q = 0.5) & 6.29 $\pm$ 0.17 & $-$0.89 & 11.7 & 8.0 & 8.8 \\
+no BPAT & 0.5 & Random & Hindsight-greedy & 7.47 $\pm$ 0.17 & 0.00 & 0.0 & 6.0 & 10.7 \\
+no BPAT & 0.5 & Carbon-aware & No migration & 13.58 $\pm$ 0.28 & 11.21 & 0.0 & 0.0 & 47.9 \\
+no BPAT & 0.5 & Carbon-aware & Migrate all & $-$645.59 $\pm$ 21.38 & $-$12334.67 & 53.3 & 20.5 & 59.5 \\
+no BPAT & 0.5 & Carbon-aware & P2 (H = 24 h) & 13.88 $\pm$ 0.28 & 11.12 & 0.0 & 3.5 & 53.8 \\
+no BPAT & 0.5 & Carbon-aware & P3 (EV and q = 0.5) & 14.12 $\pm$ 0.29 & 10.83 & 0.0 & 2.7 & 53.9 \\
+no BPAT & 0.5 & Carbon-aware & Hindsight-greedy & 14.49 $\pm$ 0.29 & 11.11 & 0.0 & 2.6 & 57.5 \\
+no BPAT & 1 & Random & No migration & 0.00 $\pm$ 0.00 & 0.00 & 0.0 & 0.0 & 0.0 \\
+no BPAT & 1 & Random & Migrate all & $-$991.27 $\pm$ 22.32 & $-$16829.30 & 56.7 & 39.8 & 9.1 \\
+no BPAT & 1 & Random & P2 (H = 24 h) & 5.66 $\pm$ 0.12 & $-$7.84 & 8.3 & 13.1 & 3.8 \\
+no BPAT & 1 & Random & P3 (EV and q = 0.5) & 7.28 $\pm$ 0.17 & $-$0.89 & 11.7 & 8.5 & 4.1 \\
+no BPAT & 1 & Random & Hindsight-greedy & 8.74 $\pm$ 0.15 & 0.00 & 0.0 & 6.4 & 6.5 \\
+no BPAT & 1 & Carbon-aware & No migration & 16.19 $\pm$ 0.29 & 13.97 & 0.0 & 0.0 & 39.0 \\
+no BPAT & 1 & Carbon-aware & Migrate all & $-$548.94 $\pm$ 33.69 & $-$10225.01 & 52.5 & 18.2 & 38.9 \\
+no BPAT & 1 & Carbon-aware & P2 (H = 24 h) & 16.56 $\pm$ 0.30 & 13.97 & 0.0 & 3.2 & 42.8 \\
+no BPAT & 1 & Carbon-aware & P3 (EV and q = 0.5) & 16.71 $\pm$ 0.28 & 13.36 & 0.0 & 2.5 & 42.2 \\
+no BPAT & 1 & Carbon-aware & Hindsight-greedy & 17.02 $\pm$ 0.27 & 13.07 & 0.0 & 2.6 & 46.7 \\
+no BPAT & unlimited & Random & No migration & 0.00 $\pm$ 0.00 & 0.00 & 0.0 & 0.0 & 0.0 \\
+no BPAT & unlimited & Random & Migrate all & $-$943.55 $\pm$ 20.20 & $-$15933.71 & 56.7 & 40.5 & 0.0 \\
+no BPAT & unlimited & Random & P2 (H = 24 h) & 7.23 $\pm$ 0.16 & $-$7.84 & 8.3 & 14.6 & 0.0 \\
+no BPAT & unlimited & Random & P3 (EV and q = 0.5) & 8.69 $\pm$ 0.22 & $-$0.89 & 11.7 & 9.5 & 0.0 \\
+no BPAT & unlimited & Random & Hindsight-greedy & 11.54 $\pm$ 0.20 & 0.00 & 0.0 & 7.3 & 0.0 \\
+no BPAT & unlimited & Carbon-aware & No migration & 20.95 $\pm$ 0.30 & 19.14 & 0.0 & 0.0 & 0.0 \\
+no BPAT & unlimited & Carbon-aware & Migrate all & $-$375.88 $\pm$ 6.86 & $-$6334.77 & 50.0 & 16.1 & 0.0 \\
+no BPAT & unlimited & Carbon-aware & P2 (H = 24 h) & 21.24 $\pm$ 0.29 & 19.09 & 0.0 & 1.6 & 0.0 \\
+no BPAT & unlimited & Carbon-aware & P3 (EV and q = 0.5) & 21.04 $\pm$ 0.28 & 19.01 & 0.0 & 1.4 & 0.0 \\
+no BPAT & unlimited & Carbon-aware & Hindsight-greedy & 22.16 $\pm$ 0.28 & 19.14 & 0.0 & 1.6 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
