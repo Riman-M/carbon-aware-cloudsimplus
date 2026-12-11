@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Policies over all 120 cells (24 runs, 5 workload classes, 3 network energy values), attributed power, 1 Gbps, eval split. Net saving as a percentage of no-migration emissions; mean with 95\% interval over 5 seeds; cell statistics use the seed mean of each cell.}
+\label{tab:rq3-summary-eval}
+\begin{tabular}{llllll}
+\toprule
+Policy & Mean net saving (\%) & Median cell (\%) & Worst cell (\%) & Cells losing (\%) & Of oracle mean (\%) \\
+\midrule
+Migrate all & 32.04 $\pm$ 0.17 & 51.54 & $-$167.33 & 15.0 & 61.0 \\
+P2 (H = 24 h) & 41.40 $\pm$ 0.16 & 51.55 & $-$21.41 & 15.0 & 78.8 \\
+P3 (EV and q = 0.5) & 47.73 $\pm$ 0.16 & 59.35 & 1.19 & 0.0 & 90.9 \\
+Oracle & 52.51 $\pm$ 0.14 & 66.27 & 5.42 & 0.0 & 100.0 \\
+P3 as first fixed: q = 0.5, one check, persistence & 4.73 $\pm$ 0.10 & 0.04 & $-$1.29 & 26.7 & 9.0 \\
+P3 q = 0.5, re-checks, persistence & 46.74 $\pm$ 0.15 & 59.11 & $-$4.55 & 3.3 & 89.0 \\
+P3 q = 0.5, re-checks, trailing gap & 47.46 $\pm$ 0.16 & 59.13 & $-$1.57 & 3.3 & 90.4 \\
+P3 EV only, re-checks, trailing gap & 44.56 $\pm$ 0.17 & 54.63 & $-$4.70 & 8.3 & 84.9 \\
+P3 EV and q = 0.9, re-checks, trailing gap & 40.09 $\pm$ 0.13 & 43.79 & 0.30 & 0.0 & 76.3 \\
+P3 EV and q = 0.5, perfect carbon foresight & 48.00 $\pm$ 0.14 & 59.52 & 1.62 & 0.0 & 91.4 \\
+Oracle, first proposal only & 52.15 $\pm$ 0.14 & 66.26 & 4.66 & 0.0 & 99.3 \\
+\bottomrule
+\end{tabular}
+\end{table}

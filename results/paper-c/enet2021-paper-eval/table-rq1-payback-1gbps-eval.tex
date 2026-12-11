@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Payback time of one migration at 1 Gbps, attributed power, eval split. Decision-hour-weighted median over region pairs and VM types of the per-pair, per-type median, and weighted shares of decision hours whose migration pays back within 24 h and 168 h.}
+\label{tab:rq1-payback-eval}
+\begin{tabular}{lllllll}
+\toprule
+Trace & Region set & Class & kWh/GB & Median payback (h) & Within 24 h (\%) & Within 168 h (\%) \\
+\midrule
+Azure & no BPAT & idle & 0.0075 & 31.54 & 39.9 & 83.2 \\
+Azure & no BPAT & tpcc & 0.0075 & 32.65 & 38.3 & 82.8 \\
+Azure & no BPAT & dbench & 0.0075 & 40.11 & 31.8 & 80.9 \\
+Azure & no BPAT & linpack & 0.0075 & 109.87 & 6.7 & 62.3 \\
+Azure & no BPAT & specweb & 0.0075 & 119.90 & 5.6 & 59.5 \\
+Azure & with BPAT & idle & 0.0075 & 16.12 & 60.6 & 88.1 \\
+Azure & with BPAT & tpcc & 0.0075 & 16.89 & 59.5 & 87.9 \\
+Azure & with BPAT & dbench & 0.0075 & 19.91 & 55.1 & 86.6 \\
+Azure & with BPAT & linpack & 0.0075 & 52.01 & 32.5 & 74.7 \\
+Azure & with BPAT & specweb & 0.0075 & 56.99 & 30.7 & 72.8 \\
+Huawei & no BPAT & idle & 0.0075 & 19.49 & 57.8 & 86.9 \\
+Huawei & no BPAT & tpcc & 0.0075 & 20.33 & 56.4 & 86.7 \\
+Huawei & no BPAT & dbench & 0.0075 & 23.76 & 49.4 & 85.7 \\
+Huawei & no BPAT & linpack & 0.0075 & 64.22 & 11.9 & 75.0 \\
+Huawei & no BPAT & specweb & 0.0075 & 71.46 & 9.5 & 73.3 \\
+Huawei & with BPAT & idle & 0.0075 & 10.71 & 72.4 & 90.7 \\
+Huawei & with BPAT & tpcc & 0.0075 & 11.17 & 71.4 & 90.6 \\
+Huawei & with BPAT & dbench & 0.0075 & 13.73 & 66.9 & 89.8 \\
+Huawei & with BPAT & linpack & 0.0075 & 36.30 & 41.5 & 82.7 \\
+Huawei & with BPAT & specweb & 0.0075 & 39.44 & 39.3 & 81.6 \\
+\bottomrule
+\end{tabular}
+\end{table}

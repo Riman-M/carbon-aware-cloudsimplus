@@ -1,0 +1,2 @@
+enet2021 eval run started 2026-12-10T21:02:37 at commit 2012e504c1153bd5d219e00c23beb8cde1d95081 (tag paper-c-enet2021-frozen)
+enet2021 eval run finished 2026-12-10T22:27:34

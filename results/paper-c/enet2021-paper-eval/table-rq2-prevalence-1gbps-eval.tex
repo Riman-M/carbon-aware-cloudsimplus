@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Share of first proposals that pay back before the VM ends, and net saving as a percentage of no-migration emissions when every proposal is migrated or only those that pay back (oracle). Attributed power, 1 Gbps, eval split; mean and 95\% interval over 5 seeds.}
+\label{tab:rq2-eval}
+\begin{tabular}{lllllll}
+\toprule
+Trace & Region set & Class & kWh/GB & Paying back (\%) & Migrate all (\%) & Oracle (\%) \\
+\midrule
+Azure & no BPAT & idle & 0.0075 & 13.2 $\pm$ 0.0 & $-$32.2 $\pm$ 0.1 & 10.6 $\pm$ 0.1 \\
+Azure & no BPAT & tpcc & 0.0075 & 12.9 $\pm$ 0.0 & $-$34.3 $\pm$ 0.1 & 10.5 $\pm$ 0.1 \\
+Azure & no BPAT & dbench & 0.0075 & 11.2 $\pm$ 0.0 & $-$44.5 $\pm$ 0.1 & 9.7 $\pm$ 0.1 \\
+Azure & no BPAT & linpack & 0.0075 & 4.4 $\pm$ 0.0 & $-$146.8 $\pm$ 0.2 & 5.4 $\pm$ 0.1 \\
+Azure & no BPAT & specweb & 0.0075 & 4.0 $\pm$ 0.0 & $-$163.1 $\pm$ 0.2 & 5.0 $\pm$ 0.0 \\
+Azure & with BPAT & idle & 0.0075 & 34.5 $\pm$ 0.0 & 39.3 $\pm$ 0.1 & 62.0 $\pm$ 0.0 \\
+Azure & with BPAT & tpcc & 0.0075 & 33.9 $\pm$ 0.0 & 37.7 $\pm$ 0.1 & 61.5 $\pm$ 0.0 \\
+Azure & with BPAT & dbench & 0.0075 & 31.5 $\pm$ 0.0 & 30.0 $\pm$ 0.1 & 59.5 $\pm$ 0.0 \\
+Azure & with BPAT & linpack & 0.0075 & 18.6 $\pm$ 0.0 & $-$47.5 $\pm$ 0.3 & 46.0 $\pm$ 0.1 \\
+Azure & with BPAT & specweb & 0.0075 & 17.5 $\pm$ 0.0 & $-$59.8 $\pm$ 0.3 & 44.5 $\pm$ 0.1 \\
+Huawei & no BPAT & idle & 0.0075 & 24.0 $\pm$ 0.1 & 16.1 $\pm$ 0.6 & 20.5 $\pm$ 0.6 \\
+Huawei & no BPAT & tpcc & 0.0075 & 23.8 $\pm$ 0.1 & 15.9 $\pm$ 0.6 & 20.4 $\pm$ 0.6 \\
+Huawei & no BPAT & dbench & 0.0075 & 22.9 $\pm$ 0.1 & 15.1 $\pm$ 0.6 & 20.1 $\pm$ 0.6 \\
+Huawei & no BPAT & linpack & 0.0075 & 18.5 $\pm$ 0.1 & 6.5 $\pm$ 0.7 & 17.6 $\pm$ 0.6 \\
+Huawei & no BPAT & specweb & 0.0075 & 18.1 $\pm$ 0.1 & 5.2 $\pm$ 0.7 & 17.3 $\pm$ 0.6 \\
+Huawei & with BPAT & idle & 0.0075 & 33.7 $\pm$ 0.1 & 75.6 $\pm$ 0.0 & 76.7 $\pm$ 0.0 \\
+Huawei & with BPAT & tpcc & 0.0075 & 33.4 $\pm$ 0.1 & 75.4 $\pm$ 0.0 & 76.7 $\pm$ 0.0 \\
+Huawei & with BPAT & dbench & 0.0075 & 31.9 $\pm$ 0.1 & 74.8 $\pm$ 0.0 & 76.3 $\pm$ 0.0 \\
+Huawei & with BPAT & linpack & 0.0075 & 25.4 $\pm$ 0.1 & 68.2 $\pm$ 0.0 & 73.1 $\pm$ 0.0 \\
+Huawei & with BPAT & specweb & 0.0075 & 25.1 $\pm$ 0.1 & 67.2 $\pm$ 0.0 & 72.7 $\pm$ 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
