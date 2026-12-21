@@ -645,7 +645,7 @@ def capacity_figure(summ, out, split):
         ax.set_ylim(lo, 70)
         ax.set_xticks(range(len(HEADROOMS)))
         ax.set_xticklabels(["0.25", "0.5", "1.0", "unlimited"], fontsize=7)
-        ax.set_xlabel("Headroom for migrants (share of home peak)", fontsize=8)
+        ax.set_xlabel("Headroom for migrated VMs (share of home peak)", fontsize=8)
         ax.set_title(f"{basis.capitalize()} power", fontsize=8, loc="left")
         if j == 0:
             ax.set_ylabel("Net saving (% of baseline)", fontsize=8)
