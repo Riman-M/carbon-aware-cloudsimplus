@@ -1,0 +1,30 @@
+\begin{table}[tbp]
+\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Tests of H5 to H7 on the held-out split, recorded before any placement result and scored by script. Savings in \% and additions in points, of random placement with no migration; means over settings. H5: sets with BPAT, finite headroom; H6: six regions, all headrooms; H7: all sets, 0.06~kWh/GB. attr.: attributed; dyn.: dynamic.}
+\label{tab:placement-hypotheses}
+\begin{tabularx}{\textwidth}{llll>{\raggedright\arraybackslash}Xl}
+\toprule
+H & Basis & \makecell[l]{Head-\\room} & kWh/GB & Quantities tested & Holds \\
+\midrule
+H5 & attr. & 0.25 & all & alone 30.89 vs.\ random + P3 23.90 (ratio 1.29); P3 adds $-$0.11 & yes \\
+H5 & attr. & 0.5 & all & alone 38.09 vs.\ random + P3 29.85 (ratio 1.28); P3 adds 0.04 & yes \\
+H5 & attr. & 1 & all & alone 48.65 vs.\ random + P3 38.81 (ratio 1.25); P3 adds 0.11 & yes \\
+H5 & dyn. & 0.25 & all & alone 30.21 vs.\ random + P3 19.65 (ratio 1.54); P3 adds 1.87 & yes \\
+H5 & dyn. & 0.5 & all & alone 37.40 vs.\ random + P3 24.04 (ratio 1.56); P3 adds 1.87 & yes \\
+H5 & dyn. & 1 & all & alone 48.23 vs.\ random + P3 30.59 (ratio 1.58); P3 adds 1.44 & yes \\
+H6 & attr. & all & 0 & P3 adds 1.10; worst setting $-$0.74 & yes \\
+H6 & attr. & all & 0.004 & P3 adds 0.22; worst setting $-$1.87 & no \\
+H6 & dyn. & all & 0 & P3 adds 1.12; worst setting $-$1.32 & no \\
+H6 & dyn. & all & 0.004 & P3 adds 0.07; worst setting $-$1.80 & no \\
+H7 & attr. & 0.25 & 0.06 & alone 24.46 vs.\ + all $-$134.81 & yes \\
+H7 & attr. & 0.5 & 0.06 & alone 29.93 vs.\ + all $-$108.21 & yes \\
+H7 & attr. & 1 & 0.06 & alone 37.82 vs.\ + all $-$65.95 & yes \\
+H7 & attr. & $\infty$ & 0.06 & alone 56.96 vs.\ + all 22.91 & yes \\
+H7 & dyn. & 0.25 & 0.06 & alone 23.99 vs.\ + all $-$1872.96 & yes \\
+H7 & dyn. & 0.5 & 0.06 & alone 29.46 vs.\ + all $-$1607.10 & yes \\
+H7 & dyn. & 1 & 0.06 & alone 37.55 vs.\ + all $-$1199.35 & yes \\
+H7 & dyn. & $\infty$ & 0.06 & alone 57.03 vs.\ + all $-$310.86 & yes \\
+\bottomrule
+\end{tabularx}
+\end{table}

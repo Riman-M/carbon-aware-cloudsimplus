@@ -1,0 +1,28 @@
+\begin{table}[tbp]
+\centering
+\small
+\caption{Net saving (\% of no-migration emissions) by trace, region set and network energy, averaged over windows, classes and (Huawei) CPU levels (attributed power, 1~Gbit/s, held-out split; 5 seeds, widest 95\% seed interval $\pm$1.5 points). $^{a}$Level dated to 2021, added after the held-out results.}
+\label{tab:rq3-breakdown}
+\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}Xrrrrr}
+\toprule
+Trace & Region set & kWh/GB & Migrate all & P2 & P3 & Oracle \\
+\midrule
+Azure & no BPAT & 0 & 17.9 & 19.1 & 19.2 & 22.2 \\
+Azure & no BPAT & 0.004 & $-$36.5 & $-$0.9 & 7.4 & 12.6 \\
+Azure & no BPAT & 0.0075$^{a}$ & $-$84.2 & $-$3.0 & 4.5 & 9.7 \\
+Azure & no BPAT & 0.06 & $-$799.0 & $-$0.1 & 0.1 & 1.7 \\
+Azure & with BPAT & 0 & 76.8 & 76.8 & 76.7 & 77.1 \\
+Azure & with BPAT & 0.004 & 35.8 & 37.5 & 53.5 & 62.0 \\
+Azure & with BPAT & 0.0075$^{a}$ & $-$0.1 & 13.5 & 42.8 & 54.8 \\
+Azure & with BPAT & 0.06 & $-$537.9 & $-$1.6 & 9.2 & 22.6 \\
+Huawei & no BPAT & 0 & 20.3 & 21.7 & 21.6 & 23.3 \\
+Huawei & no BPAT & 0.004 & 15.7 & 17.4 & 17.4 & 21.4 \\
+Huawei & no BPAT & 0.0075$^{a}$ & 11.8 & 13.1 & 15.1 & 20.1 \\
+Huawei & no BPAT & 0.06 & $-$47.8 & 0.2 & 4.5 & 9.7 \\
+Huawei & with BPAT & 0 & 78.6 & 78.6 & 78.6 & 78.6 \\
+Huawei & with BPAT & 0.004 & 75.2 & 75.2 & 75.3 & 76.6 \\
+Huawei & with BPAT & 0.0075$^{a}$ & 72.2 & 72.3 & 72.9 & 75.1 \\
+Huawei & with BPAT & 0.06 & 27.6 & 27.6 & 54.0 & 60.7 \\
+\bottomrule
+\end{tabularx}
+\end{table}

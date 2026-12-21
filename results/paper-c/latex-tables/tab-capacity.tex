@@ -1,0 +1,18 @@
+\begin{table}[tbp]
+\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Policies under finite capacity (attributed power, 1~Gbit/s, held-out split). Each region keeps its own peak home demand and offers migrated VMs a headroom of that peak. Mean net saving and worst setting (\% of no-migration emissions) over 360 settings per headroom, 50,000-VM samples and 5 seeds; widest 95\% seed interval $\pm$1.12 points. All: migrate all; P2: $H$ = 24 h; P3: EV and $q$ = 0.5; HG: hindsight-greedy reference, not an upper bound under capacity.}
+\label{tab:capacity}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xrrrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Headroom 0.25} & \multicolumn{2}{c}{Headroom 0.5} & \multicolumn{2}{c}{Headroom 1} & \multicolumn{2}{c}{Headroom $\infty$} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+Policy & Mean & Worst & Mean & Worst & Mean & Worst & Mean & Worst \\
+\midrule
+All & $-$25.48 & $-$612.18 & $-$40.79 & $-$1043.02 & $-$42.25 & $-$1261.63 & $-$16.96 & $-$1436.95 \\
+P2 & 8.69 & $-$1.73 & 14.89 & $-$2.53 & 23.53 & $-$4.45 & 40.25 & $-$4.48 \\
+P3 & 10.15 & $-$0.65 & 17.48 & $-$0.61 & 27.50 & $-$0.61 & 46.71 & $-$0.61 \\
+HG & 11.24 & 0.33 & 19.28 & 0.33 & 29.95 & 0.33 & 50.48 & 0.33 \\
+\bottomrule
+\end{tabularx}
+\end{table}

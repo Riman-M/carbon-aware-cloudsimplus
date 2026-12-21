@@ -1,0 +1,21 @@
+\begin{table}[tbp]
+\centering
+\small
+\caption{Consolidation inside each region, no migration between regions (held-out split). A host is lightly loaded when its allocated cores and memory are both below the threshold, checked hourly. Payback: the moves' carbon against 230~W of idle power saved until the host is reused. Savings are relative to the same run without consolidation.}
+\label{tab:consolidation}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xrrrrrr}
+\toprule
+Threshold & 0.3 & 0.3 & 0.5 & 0.5 & 0.7 & 0.7 \\
+Class & idle & specweb & idle & specweb & idle & specweb \\
+\midrule
+Moves & 583 & 601 & 1395 & 1382 & 2138 & 2155 \\
+Move carbon (kg) & 0.51 & 1.75 & 1.37 & 5.05 & 1.97 & 6.72 \\
+Hosts emptied & 254 & 208 & 499 & 353 & 570 & 409 \\
+Hosts paid back (\%) & 89.8 & 94.7 & 87.8 & 90.1 & 86.0 & 85.8 \\
+Median payback (s) & 110 & 369 & 147 & 513 & 147 & 513 \\
+90th pct.\ payback (s) & 165 & 577 & 243 & 834 & 367 & 1155 \\
+Attributed saving (\%) & 8.0 & 8.0 & 10.4 & 9.9 & 11.2 & 10.5 \\
+Dynamic saving (\%) & $-$0.4 & $-$1.8 & $-$1.6 & $-$5.5 & $-$2.4 & $-$7.5 \\
+\bottomrule
+\end{tabularx}
+\end{table}

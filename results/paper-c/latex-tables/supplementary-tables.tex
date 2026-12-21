@@ -1,0 +1,728 @@
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lllrrrr}
+\caption{Payback time of one migration at 1~Gbit/s, attributed power, held-out split. Decision-hour-weighted median over region pairs and VM types of the per-pair, per-type median, and weighted shares of decision hours whose migration pays back within 24 h and 168 h.}\label{tab:rq1-payback}\\
+\toprule
+Trace & Set & Class & kWh/GB & \makecell[r]{Median\\payback (h)} & \makecell[r]{Within\\24 h (\%)} & \makecell[r]{Within\\168 h (\%)} \\
+\midrule
+\endfirsthead
+\multicolumn{7}{l}{\footnotesize Table \thetable, continued}\\
+\toprule
+Trace & Set & Class & kWh/GB & \makecell[r]{Median\\payback (h)} & \makecell[r]{Within\\24 h (\%)} & \makecell[r]{Within\\168 h (\%)} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Azure & no BPAT & idle & 0 & 0.55 & 97.0 & 97.9 \\
+Azure & no BPAT & idle & 0.004 & 16.32 & 61.6 & 87.7 \\
+Azure & no BPAT & idle & 0.06 & $\infty$ & 0.2 & 32.2 \\
+Azure & no BPAT & tpcc & 0 & 0.57 & 96.9 & 97.9 \\
+Azure & no BPAT & tpcc & 0.004 & 16.96 & 60.4 & 87.5 \\
+Azure & no BPAT & tpcc & 0.06 & $\infty$ & 0.2 & 31.0 \\
+Azure & no BPAT & dbench & 0 & 0.67 & 96.5 & 97.7 \\
+Azure & no BPAT & dbench & 0.004 & 20.31 & 54.8 & 86.5 \\
+Azure & no BPAT & dbench & 0.06 & $\infty$ & 0.0 & 24.3 \\
+Azure & no BPAT & linpack & 0 & 1.77 & 93.5 & 95.8 \\
+Azure & no BPAT & linpack & 0.004 & 57.42 & 19.9 & 76.6 \\
+Azure & no BPAT & linpack & 0.06 & $\infty$ & 0.0 & 4.4 \\
+Azure & no BPAT & specweb & 0 & 1.95 & 93.2 & 95.6 \\
+Azure & no BPAT & specweb & 0.004 & 62.46 & 17.1 & 74.9 \\
+Azure & no BPAT & specweb & 0.06 & $\infty$ & 0.0 & 3.6 \\
+Azure & with BPAT & idle & 0 & 0.33 & 97.8 & 98.5 \\
+Azure & with BPAT & idle & 0.004 & 8.43 & 74.7 & 91.3 \\
+Azure & with BPAT & idle & 0.06 & 135.93 & 10.3 & 55.0 \\
+Azure & with BPAT & tpcc & 0 & 0.34 & 97.8 & 98.5 \\
+Azure & with BPAT & tpcc & 0.004 & 8.76 & 73.9 & 91.1 \\
+Azure & with BPAT & tpcc & 0.06 & 141.44 & 9.0 & 54.2 \\
+Azure & with BPAT & dbench & 0 & 0.40 & 97.5 & 98.3 \\
+Azure & with BPAT & dbench & 0.004 & 10.49 & 70.3 & 90.4 \\
+Azure & with BPAT & dbench & 0.06 & $\infty$ & 5.4 & 49.9 \\
+Azure & with BPAT & linpack & 0 & 1.04 & 95.4 & 97.0 \\
+Azure & with BPAT & linpack & 0.004 & 28.49 & 46.0 & 83.8 \\
+Azure & with BPAT & linpack & 0.06 & $\infty$ & 0.1 & 29.5 \\
+Azure & with BPAT & specweb & 0 & 1.14 & 95.1 & 96.8 \\
+Azure & with BPAT & specweb & 0.004 & 31.28 & 42.8 & 82.7 \\
+Azure & with BPAT & specweb & 0.06 & $\infty$ & 0.0 & 26.6 \\
+Huawei & no BPAT & idle & 0 & 0.35 & 97.9 & 98.5 \\
+Huawei & no BPAT & idle & 0.004 & 9.85 & 76.5 & 90.0 \\
+Huawei & no BPAT & idle & 0.06 & $\infty$ & 0.6 & 48.9 \\
+Huawei & no BPAT & tpcc & 0 & 0.36 & 97.8 & 98.5 \\
+Huawei & no BPAT & tpcc & 0.004 & 10.24 & 75.6 & 89.8 \\
+Huawei & no BPAT & tpcc & 0.06 & $\infty$ & 0.5 & 47.5 \\
+Huawei & no BPAT & dbench & 0 & 0.43 & 97.5 & 98.3 \\
+Huawei & no BPAT & dbench & 0.004 & 12.33 & 71.3 & 89.0 \\
+Huawei & no BPAT & dbench & 0.06 & $\infty$ & 0.2 & 40.3 \\
+Huawei & no BPAT & linpack & 0 & 1.11 & 95.2 & 96.8 \\
+Huawei & no BPAT & linpack & 0.004 & 33.71 & 34.6 & 83.1 \\
+Huawei & no BPAT & linpack & 0.06 & $\infty$ & 0.0 & 7.3 \\
+Huawei & no BPAT & specweb & 0 & 1.21 & 94.9 & 96.6 \\
+Huawei & no BPAT & specweb & 0.004 & 37.48 & 30.6 & 82.2 \\
+Huawei & no BPAT & specweb & 0.06 & $\infty$ & 0.0 & 5.4 \\
+Huawei & with BPAT & idle & 0 & 0.22 & 98.4 & 99.0 \\
+Huawei & with BPAT & idle & 0.004 & 5.52 & 84.3 & 92.9 \\
+Huawei & with BPAT & idle & 0.06 & 90.77 & 19.5 & 66.2 \\
+Huawei & with BPAT & tpcc & 0 & 0.23 & 98.4 & 98.9 \\
+Huawei & with BPAT & tpcc & 0.004 & 5.77 & 83.7 & 92.8 \\
+Huawei & with BPAT & tpcc & 0.06 & 94.21 & 18.3 & 65.3 \\
+Huawei & with BPAT & dbench & 0 & 0.27 & 98.2 & 98.8 \\
+Huawei & with BPAT & dbench & 0.004 & 6.91 & 81.0 & 92.2 \\
+Huawei & with BPAT & dbench & 0.06 & 112.23 & 14.7 & 60.7 \\
+Huawei & with BPAT & linpack & 0 & 0.71 & 96.5 & 97.7 \\
+Huawei & with BPAT & linpack & 0.004 & 19.83 & 57.1 & 88.1 \\
+Huawei & with BPAT & linpack & 0.06 & $\infty$ & 0.9 & 37.4 \\
+Huawei & with BPAT & specweb & 0 & 0.77 & 96.3 & 97.6 \\
+Huawei & with BPAT & specweb & 0.004 & 21.61 & 54.5 & 87.4 \\
+Huawei & with BPAT & specweb & 0.06 & $\infty$ & 0.6 & 35.1 \\
+\end{longtable}
+}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lllrrrr}
+\caption{Break-even network energy (kWh/GB) at which a migration's carbon cost equals its saving within each horizon, attributed power, held-out split; decision-hour-weighted median. A negative value means the server-side energy alone exceeds the saving within that horizon.}\label{tab:rq1-breakeven}\\
+\toprule
+Trace & Set & Class & 1 h & 6 h & 24 h & 168 h \\
+\midrule
+\endfirsthead
+\multicolumn{7}{l}{\footnotesize Table \thetable, continued}\\
+\toprule
+Trace & Set & Class & 1 h & 6 h & 24 h & 168 h \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Azure & no BPAT & idle & 0.0001 & 0.0016 & 0.0056 & 0.0360 \\
+Azure & no BPAT & tpcc & 0.0001 & 0.0016 & 0.0054 & 0.0346 \\
+Azure & no BPAT & dbench & 0.0001 & 0.0013 & 0.0045 & 0.0291 \\
+Azure & no BPAT & linpack & $-$0.0001 & 0.0004 & 0.0016 & 0.0112 \\
+Azure & no BPAT & specweb & $-$0.0001 & 0.0004 & 0.0015 & 0.0102 \\
+Azure & with BPAT & idle & 0.0003 & 0.0028 & 0.0111 & 0.0737 \\
+Azure & with BPAT & tpcc & 0.0003 & 0.0027 & 0.0107 & 0.0710 \\
+Azure & with BPAT & dbench & 0.0003 & 0.0023 & 0.0090 & 0.0598 \\
+Azure & with BPAT & linpack & $-$0.0000 & 0.0008 & 0.0034 & 0.0230 \\
+Azure & with BPAT & specweb & $-$0.0000 & 0.0007 & 0.0031 & 0.0209 \\
+Huawei & no BPAT & idle & 0.0003 & 0.0025 & 0.0091 & 0.0577 \\
+Huawei & no BPAT & tpcc & 0.0003 & 0.0024 & 0.0088 & 0.0556 \\
+Huawei & no BPAT & dbench & 0.0002 & 0.0020 & 0.0074 & 0.0468 \\
+Huawei & no BPAT & linpack & $-$0.0000 & 0.0007 & 0.0028 & 0.0180 \\
+Huawei & no BPAT & specweb & $-$0.0000 & 0.0006 & 0.0025 & 0.0164 \\
+Huawei & with BPAT & idle & 0.0006 & 0.0043 & 0.0160 & 0.1082 \\
+Huawei & with BPAT & tpcc & 0.0006 & 0.0042 & 0.0154 & 0.1041 \\
+Huawei & with BPAT & dbench & 0.0004 & 0.0035 & 0.0129 & 0.0877 \\
+Huawei & with BPAT & linpack & 0.0001 & 0.0012 & 0.0049 & 0.0338 \\
+Huawei & with BPAT & specweb & 0.0000 & 0.0011 & 0.0045 & 0.0308 \\
+\end{longtable}
+}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lllrrrr}
+\caption{Share of first proposals that pay back before the VM ends, and net saving as a percentage of no-migration emissions when every proposal is migrated or only those that pay back (oracle). Attributed power, 1~Gbit/s, held-out split; mean and 95\% interval over 5 seeds.}\label{tab:rq2-full}\\
+\toprule
+Trace & Set & Class & kWh/GB & \makecell[r]{Paying\\back (\%)} & \makecell[r]{Migrate\\all (\%)} & \makecell[r]{Oracle\\(\%)} \\
+\midrule
+\endfirsthead
+\multicolumn{7}{l}{\footnotesize Table \thetable, continued}\\
+\toprule
+Trace & Set & Class & kWh/GB & \makecell[r]{Paying\\back (\%)} & \makecell[r]{Migrate\\all (\%)} & \makecell[r]{Oracle\\(\%)} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Azure & no BPAT & idle & 0 & 74.9 $\pm$ 0.0 & 19.1 $\pm$ 0.1 & 20.7 $\pm$ 0.0 \\
+Azure & no BPAT & idle & 0.004 & 20.5 $\pm$ 0.0 & $-$8.3 $\pm$ 0.1 & 13.3 $\pm$ 0.1 \\
+Azure & no BPAT & idle & 0.06 & 1.6 $\pm$ 0.0 & $-$391.4 $\pm$ 0.4 & 2.2 $\pm$ 0.0 \\
+Azure & no BPAT & tpcc & 0 & 74.3 $\pm$ 0.0 & 19.0 $\pm$ 0.1 & 20.6 $\pm$ 0.0 \\
+Azure & no BPAT & tpcc & 0.004 & 19.9 $\pm$ 0.0 & $-$9.4 $\pm$ 0.1 & 13.2 $\pm$ 0.1 \\
+Azure & no BPAT & tpcc & 0.06 & 1.6 $\pm$ 0.0 & $-$407.4 $\pm$ 0.4 & 2.1 $\pm$ 0.0 \\
+Azure & no BPAT & dbench & 0 & 71.6 $\pm$ 0.0 & 18.8 $\pm$ 0.1 & 20.5 $\pm$ 0.1 \\
+Azure & no BPAT & dbench & 0.004 & 17.7 $\pm$ 0.0 & $-$14.9 $\pm$ 0.1 & 12.4 $\pm$ 0.1 \\
+Azure & no BPAT & dbench & 0.06 & 1.3 $\pm$ 0.0 & $-$487.3 $\pm$ 0.5 & 1.7 $\pm$ 0.0 \\
+Azure & no BPAT & linpack & 0 & 55.6 $\pm$ 0.0 & 16.6 $\pm$ 0.1 & 19.3 $\pm$ 0.1 \\
+Azure & no BPAT & linpack & 0.004 & 8.3 $\pm$ 0.0 & $-$70.6 $\pm$ 0.1 & 8.1 $\pm$ 0.1 \\
+Azure & no BPAT & linpack & 0.06 & 0.3 $\pm$ 0.0 & $-$1290.5 $\pm$ 1.1 & 0.4 $\pm$ 0.0 \\
+Azure & no BPAT & specweb & 0 & 54.0 $\pm$ 0.0 & 16.2 $\pm$ 0.1 & 19.2 $\pm$ 0.1 \\
+Azure & no BPAT & specweb & 0.004 & 7.6 $\pm$ 0.0 & $-$79.4 $\pm$ 0.1 & 7.7 $\pm$ 0.1 \\
+Azure & no BPAT & specweb & 0.06 & 0.3 $\pm$ 0.0 & $-$1418.4 $\pm$ 1.2 & 0.3 $\pm$ 0.0 \\
+Azure & with BPAT & idle & 0 & 90.0 $\pm$ 0.0 & 77.9 $\pm$ 0.0 & 78.0 $\pm$ 0.0 \\
+Azure & with BPAT & idle & 0.004 & 43.7 $\pm$ 0.0 & 57.3 $\pm$ 0.1 & 67.7 $\pm$ 0.0 \\
+Azure & with BPAT & idle & 0.06 & 9.2 $\pm$ 0.0 & $-$231.0 $\pm$ 0.7 & 30.9 $\pm$ 0.1 \\
+Azure & with BPAT & tpcc & 0 & 89.7 $\pm$ 0.0 & 77.8 $\pm$ 0.0 & 77.9 $\pm$ 0.0 \\
+Azure & with BPAT & tpcc & 0.004 & 43.1 $\pm$ 0.0 & 56.4 $\pm$ 0.1 & 67.4 $\pm$ 0.0 \\
+Azure & with BPAT & tpcc & 0.06 & 8.9 $\pm$ 0.0 & $-$243.0 $\pm$ 0.8 & 30.3 $\pm$ 0.1 \\
+Azure & with BPAT & dbench & 0 & 87.6 $\pm$ 0.0 & 77.6 $\pm$ 0.0 & 77.7 $\pm$ 0.0 \\
+Azure & with BPAT & dbench & 0.004 & 40.5 $\pm$ 0.0 & 52.2 $\pm$ 0.1 & 65.9 $\pm$ 0.0 \\
+Azure & with BPAT & dbench & 0.06 & 7.7 $\pm$ 0.0 & $-$303.2 $\pm$ 0.9 & 27.3 $\pm$ 0.1 \\
+Azure & with BPAT & linpack & 0 & 75.8 $\pm$ 0.0 & 75.4 $\pm$ 0.0 & 76.1 $\pm$ 0.0 \\
+Azure & with BPAT & linpack & 0.004 & 26.7 $\pm$ 0.0 & 9.9 $\pm$ 0.2 & 54.9 $\pm$ 0.0 \\
+Azure & with BPAT & linpack & 0.06 & 2.9 $\pm$ 0.0 & $-$908.0 $\pm$ 2.4 & 11.8 $\pm$ 0.1 \\
+Azure & with BPAT & specweb & 0 & 74.3 $\pm$ 0.0 & 75.1 $\pm$ 0.0 & 75.8 $\pm$ 0.0 \\
+Azure & with BPAT & specweb & 0.004 & 25.3 $\pm$ 0.0 & 3.1 $\pm$ 0.2 & 53.6 $\pm$ 0.0 \\
+Azure & with BPAT & specweb & 0.06 & 2.7 $\pm$ 0.0 & $-$1004.3 $\pm$ 2.6 & 10.6 $\pm$ 0.1 \\
+Huawei & no BPAT & idle & 0 & 77.8 $\pm$ 0.1 & 20.4 $\pm$ 0.6 & 22.4 $\pm$ 0.6 \\
+Huawei & no BPAT & idle & 0.004 & 28.7 $\pm$ 0.1 & 18.1 $\pm$ 0.6 & 21.3 $\pm$ 0.6 \\
+Huawei & no BPAT & idle & 0.06 & 14.2 $\pm$ 0.1 & $-$13.8 $\pm$ 0.8 & 13.1 $\pm$ 0.6 \\
+Huawei & no BPAT & tpcc & 0 & 77.2 $\pm$ 0.1 & 20.4 $\pm$ 0.6 & 22.4 $\pm$ 0.6 \\
+Huawei & no BPAT & tpcc & 0.004 & 28.4 $\pm$ 0.1 & 18.0 $\pm$ 0.6 & 21.2 $\pm$ 0.6 \\
+Huawei & no BPAT & tpcc & 0.06 & 13.9 $\pm$ 0.1 & $-$15.1 $\pm$ 0.8 & 12.9 $\pm$ 0.6 \\
+Huawei & no BPAT & dbench & 0 & 74.6 $\pm$ 0.1 & 20.4 $\pm$ 0.6 & 22.4 $\pm$ 0.6 \\
+Huawei & no BPAT & dbench & 0.004 & 26.8 $\pm$ 0.1 & 17.5 $\pm$ 0.6 & 21.1 $\pm$ 0.6 \\
+Huawei & no BPAT & dbench & 0.06 & 12.8 $\pm$ 0.1 & $-$21.8 $\pm$ 0.9 & 11.7 $\pm$ 0.6 \\
+Huawei & no BPAT & linpack & 0 & 58.2 $\pm$ 0.1 & 20.1 $\pm$ 0.6 & 22.3 $\pm$ 0.6 \\
+Huawei & no BPAT & linpack & 0.004 & 21.2 $\pm$ 0.1 & 12.9 $\pm$ 0.6 & 19.4 $\pm$ 0.6 \\
+Huawei & no BPAT & linpack & 0.06 & 5.7 $\pm$ 0.2 & $-$88.7 $\pm$ 1.4 & 4.1 $\pm$ 0.3 \\
+Huawei & no BPAT & specweb & 0 & 56.5 $\pm$ 0.1 & 20.1 $\pm$ 0.6 & 22.2 $\pm$ 0.6 \\
+Huawei & no BPAT & specweb & 0.004 & 20.7 $\pm$ 0.1 & 12.1 $\pm$ 0.6 & 19.2 $\pm$ 0.6 \\
+Huawei & no BPAT & specweb & 0.06 & 5.0 $\pm$ 0.2 & $-$99.4 $\pm$ 1.5 & 3.4 $\pm$ 0.3 \\
+Huawei & with BPAT & idle & 0 & 91.6 $\pm$ 0.1 & 78.8 $\pm$ 0.0 & 78.8 $\pm$ 0.0 \\
+Huawei & with BPAT & idle & 0.004 & 41.0 $\pm$ 0.0 & 77.1 $\pm$ 0.0 & 77.6 $\pm$ 0.0 \\
+Huawei & with BPAT & idle & 0.06 & 22.1 $\pm$ 0.0 & 53.1 $\pm$ 0.1 & 67.5 $\pm$ 0.0 \\
+Huawei & with BPAT & tpcc & 0 & 91.4 $\pm$ 0.1 & 78.8 $\pm$ 0.0 & 78.8 $\pm$ 0.0 \\
+Huawei & with BPAT & tpcc & 0.004 & 40.3 $\pm$ 0.1 & 77.0 $\pm$ 0.0 & 77.5 $\pm$ 0.0 \\
+Huawei & with BPAT & tpcc & 0.06 & 22.0 $\pm$ 0.0 & 52.1 $\pm$ 0.1 & 67.1 $\pm$ 0.1 \\
+Huawei & with BPAT & dbench & 0 & 90.4 $\pm$ 0.1 & 78.7 $\pm$ 0.0 & 78.7 $\pm$ 0.0 \\
+Huawei & with BPAT & dbench & 0.004 & 38.0 $\pm$ 0.1 & 76.6 $\pm$ 0.0 & 77.3 $\pm$ 0.0 \\
+Huawei & with BPAT & dbench & 0.06 & 21.3 $\pm$ 0.0 & 47.1 $\pm$ 0.1 & 65.6 $\pm$ 0.1 \\
+Huawei & with BPAT & linpack & 0 & 80.7 $\pm$ 0.1 & 78.4 $\pm$ 0.0 & 78.5 $\pm$ 0.0 \\
+Huawei & with BPAT & linpack & 0.004 & 28.9 $\pm$ 0.1 & 73.0 $\pm$ 0.0 & 75.4 $\pm$ 0.0 \\
+Huawei & with BPAT & linpack & 0.06 & 17.9 $\pm$ 0.0 & $-$3.2 $\pm$ 0.2 & 51.7 $\pm$ 0.1 \\
+Huawei & with BPAT & specweb & 0 & 79.3 $\pm$ 0.1 & 78.4 $\pm$ 0.0 & 78.4 $\pm$ 0.0 \\
+Huawei & with BPAT & specweb & 0.004 & 28.3 $\pm$ 0.1 & 72.4 $\pm$ 0.0 & 75.1 $\pm$ 0.0 \\
+Huawei & with BPAT & specweb & 0.06 & 17.6 $\pm$ 0.0 & $-$11.3 $\pm$ 0.3 & 49.7 $\pm$ 0.1 \\
+\end{longtable}
+}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{0.3\textwidth}rrrrr}
+\caption{Policies over all 360 training settings, attributed power, 1~Gbit/s; same layout as the main-text table of held-out results. The headline variants were selected on these settings.}\label{tab:rq3-summary-train}\\
+\toprule
+Policy & \makecell[r]{Mean\\(\%)} & \makecell[r]{Median\\setting (\%)} & \makecell[r]{Worst\\setting (\%)} & \makecell[r]{Settings\\losing (\%)} & \makecell[r]{Of\\oracle (\%)} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\footnotesize Table \thetable, continued}\\
+\toprule
+Policy & \makecell[r]{Mean\\(\%)} & \makecell[r]{Median\\setting (\%)} & \makecell[r]{Worst\\setting (\%)} & \makecell[r]{Settings\\losing (\%)} & \makecell[r]{Of\\oracle (\%)} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Migrate all & 23.98 $\pm$ 0.23 & 34.52 & $-$274.73 & 20.6 & 44.1 \\
+P2 ($H$ = 24 h) & 43.64 $\pm$ 0.09 & 36.89 & 0.00 & 0.0 & 80.3 \\
+P3 (EV and $q$ = 0.5) & 50.75 $\pm$ 0.10 & 59.27 & $-$0.86 & 2.2 & 93.4 \\
+Oracle & 54.32 $\pm$ 0.10 & 66.50 & 0.78 & 0.0 & 100.0 \\
+P3 first form: $q$ = 0.5, one check, persistence & 29.67 $\pm$ 0.06 & 10.16 & $-$2.96 & 14.4 & 54.6 \\
+P3 $q$ = 0.5, re-checks, persistence & 47.74 $\pm$ 0.11 & 58.45 & $-$54.09 & 8.6 & 87.9 \\
+P3 $q$ = 0.5, re-checks, trailing gap & 48.59 $\pm$ 0.11 & 58.83 & $-$45.69 & 6.9 & 89.4 \\
+P3 EV only, re-checks, trailing gap & 48.52 $\pm$ 0.12 & 49.05 & $-$0.80 & 2.5 & 89.3 \\
+P3 EV and $q$ = 0.9, re-checks, trailing gap & 44.87 $\pm$ 0.08 & 50.40 & 0.00 & 0.0 & 82.6 \\
+P3 EV and $q$ = 0.5, perfect foresight & 51.17 $\pm$ 0.10 & 59.41 & 0.27 & 0.0 & 94.2 \\
+Oracle, first proposal only & 53.78 $\pm$ 0.10 & 66.27 & 0.50 & 0.0 & 99.0 \\
+\end{longtable}
+}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lllrrrr}
+\caption{Policies over the 360 held-out settings on both power bases, and P3 for each combination of region set and window (60 settings each), attributed power and 1~Gbit/s unless the basis says otherwise. Net saving in \% of no-migration emissions, mean over 5 seeds; setting statistics use the seed mean of each setting; of oracle: mean as a share of the oracle's mean over the same settings. attr.: attributed; dyn.: dynamic; All: migrate all; P2: $H$ = 24 h; P3: EV and $q$ = 0.5; Jan and Jul: windows from 4 January and 5 July 2021.}\label{tab:rq3-bases}\\
+\toprule
+Basis & Settings & Policy & \makecell[r]{Mean\\(\%)} & \makecell[r]{Worst\\setting (\%)} & \makecell[r]{Settings\\losing (\%)} & \makecell[r]{Of\\oracle (\%)} \\
+\midrule
+\endfirsthead
+\multicolumn{7}{l}{\footnotesize Table \thetable, continued}\\
+\toprule
+Basis & Settings & Policy & \makecell[r]{Mean\\(\%)} & \makecell[r]{Worst\\setting (\%)} & \makecell[r]{Settings\\losing (\%)} & \makecell[r]{Of\\oracle (\%)} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+attr. & all 360 & All & $-$17.09 & $-$1444.86 & 23.6 & $-$33.8 \\
+attr. & all 360 & P2 & 40.27 & $-$4.54 & 8.9 & 79.7 \\
+attr. & all 360 & P3 & 46.76 & $-$0.62 & 1.9 & 92.6 \\
+attr. & all 360 & Oracle & 50.51 & 0.34 & 0.0 & 100.0 \\
+dyn. & all 360 & All & $-$840.40 & $-$18276.20 & 44.2 & $-$2144.0 \\
+dyn. & all 360 & P2 & 25.63 & $-$33.91 & 11.7 & 65.4 \\
+dyn. & all 360 & P3 & 35.15 & $-$0.96 & 8.3 & 89.7 \\
+dyn. & all 360 & Oracle & 39.20 & 0.00 & 0.0 & 100.0 \\
+attr. & 4 sites, Jan & P3 & 66.31 &  &  & 94.4 \\
+attr. & 4 sites, Jul & P3 & 62.23 &  &  & 94.3 \\
+attr. & 7 regions, Jan & P3 & 65.38 &  &  & 94.3 \\
+attr. & 7 regions, Jul & P3 & 60.43 &  &  & 94.1 \\
+attr. & 6 regions, Jan & P3 & 13.50 &  &  & 75.2 \\
+attr. & 6 regions, Jul & P3 & 12.69 &  &  & 82.8 \\
+dyn. & 4 sites, Jan & P3 & 50.52 &  &  & 91.2 \\
+dyn. & 4 sites, Jul & P3 & 47.07 &  &  & 91.5 \\
+dyn. & 7 regions, Jan & P3 & 49.72 &  &  & 91.2 \\
+dyn. & 7 regions, Jul & P3 & 45.57 &  &  & 91.3 \\
+dyn. & 6 regions, Jan & P3 & 9.30 &  &  & 72.0 \\
+dyn. & 6 regions, Jul & P3 & 8.71 &  &  & 79.1 \\
+\end{longtable}
+}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{0.3\textwidth}rrrrr}
+\caption{Policies at the network energy level dated to 2021 (0.0075~kWh/GB, added after the held-out results) over the 120 held-out settings (24 runs, 5 workload classes), attributed power, 1~Gbit/s; same layout as the main-text table. Mean with 95\% interval over 5 seeds.}\label{tab:rq3-summary-enet2021}\\
+\toprule
+Policy & \makecell[r]{Mean\\(\%)} & \makecell[r]{Median\\setting (\%)} & \makecell[r]{Worst\\setting (\%)} & \makecell[r]{Settings\\losing (\%)} & \makecell[r]{Of\\oracle (\%)} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\footnotesize Table \thetable, continued}\\
+\toprule
+Policy & \makecell[r]{Mean\\(\%)} & \makecell[r]{Median\\setting (\%)} & \makecell[r]{Worst\\setting (\%)} & \makecell[r]{Settings\\losing (\%)} & \makecell[r]{Of\\oracle (\%)} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Migrate all & 32.04 $\pm$ 0.17 & 51.54 & $-$167.33 & 15.0 & 61.0 \\
+P2 ($H$ = 24 h) & 41.40 $\pm$ 0.16 & 51.55 & $-$21.41 & 15.0 & 78.8 \\
+P3 (EV and $q$ = 0.5) & 47.73 $\pm$ 0.16 & 59.35 & 1.19 & 0.0 & 90.9 \\
+Oracle & 52.51 $\pm$ 0.14 & 66.27 & 5.42 & 0.0 & 100.0 \\
+P3 first form: $q$ = 0.5, one check, persistence & 4.73 $\pm$ 0.10 & 0.04 & $-$1.29 & 26.7 & 9.0 \\
+P3 $q$ = 0.5, re-checks, persistence & 46.74 $\pm$ 0.15 & 59.11 & $-$4.55 & 3.3 & 89.0 \\
+P3 $q$ = 0.5, re-checks, trailing gap & 47.46 $\pm$ 0.16 & 59.13 & $-$1.57 & 3.3 & 90.4 \\
+P3 EV only, re-checks, trailing gap & 44.56 $\pm$ 0.17 & 54.63 & $-$4.70 & 8.3 & 84.9 \\
+P3 EV and $q$ = 0.9, re-checks, trailing gap & 40.09 $\pm$ 0.13 & 43.79 & 0.30 & 0.0 & 76.3 \\
+P3 EV and $q$ = 0.5, perfect foresight & 48.00 $\pm$ 0.14 & 59.52 & 1.62 & 0.0 & 91.4 \\
+Oracle, first proposal only & 52.15 $\pm$ 0.14 & 66.26 & 4.66 & 0.0 & 99.3 \\
+\end{longtable}
+}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{llrrr}
+\caption{Policies under finite capacity, dynamic power, 1~Gbit/s, held-out split; 360 settings per headroom, 50,000 sampled VMs, mean with 95\% interval over 5 seeds.}\label{tab:capacity-dynamic}\\
+\toprule
+Headroom & Policy & \makecell[r]{Mean net\\saving (\%)} & \makecell[r]{Worst\\setting (\%)} & \makecell[r]{Settings\\losing (\%)} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\footnotesize Table \thetable, continued}\\
+\toprule
+Headroom & Policy & \makecell[r]{Mean net\\saving (\%)} & \makecell[r]{Worst\\setting (\%)} & \makecell[r]{Settings\\losing (\%)} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+0.25 & Migrate all & $-$440.39 $\pm$ 14.05 & $-$7950.76 & 52.5 \\
+0.25 & P2 ($H$ = 24 h) & 5.63 $\pm$ 0.30 & $-$33.58 & 11.7 \\
+0.25 & P3 (EV and $q$ = 0.5) & 9.07 $\pm$ 0.22 & $-$1.30 & 8.9 \\
+0.25 & Hindsight-greedy & 9.78 $\pm$ 0.20 & 0.00 & 0.0 \\
+0.5 & Migrate all & $-$722.78 $\pm$ 20.84 & $-$13267.66 & 52.2 \\
+0.5 & P2 ($H$ = 24 h) & 9.55 $\pm$ 0.28 & $-$33.58 & 11.7 \\
+0.5 & P3 (EV and $q$ = 0.5) & 14.64 $\pm$ 0.26 & $-$1.30 & 9.2 \\
+0.5 & Hindsight-greedy & 16.12 $\pm$ 0.19 & 0.00 & 0.0 \\
+1 & Migrate all & $-$867.12 $\pm$ 20.98 & $-$15881.68 & 50.3 \\
+1 & P2 ($H$ = 24 h) & 15.00 $\pm$ 0.28 & $-$33.58 & 11.7 \\
+1 & P3 (EV and $q$ = 0.5) & 21.81 $\pm$ 0.27 & $-$1.30 & 9.2 \\
+1 & Hindsight-greedy & 24.27 $\pm$ 0.25 & 0.00 & 0.0 \\
+unlimited & Migrate all & $-$829.37 $\pm$ 22.25 & $-$17980.20 & 44.2 \\
+unlimited & P2 ($H$ = 24 h) & 25.66 $\pm$ 0.23 & $-$33.58 & 11.7 \\
+unlimited & P3 (EV and $q$ = 0.5) & 35.12 $\pm$ 0.11 & $-$1.30 & 9.2 \\
+unlimited & Hindsight-greedy & 39.18 $\pm$ 0.11 & 0.00 & 0.0 \\
+\end{longtable}
+}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lllll rrrr}
+\caption{Net saving (\% of the planner's baseline) per replay, held-out split: planner, CloudSim replay without consolidation, and host simulator with consolidation at 0.5. attr.: attributed; dyn.: dynamic; All: migrate all; P2: $H$ = 24 h; P3: EV and $q$ = 0.5; HG: hindsight-greedy.}\label{tab:hostlevel-policies-eval}\\
+\toprule
+Basis & Class & kWh/GB & \makecell[l]{Head-\\room} & Policy & Migrated & \makecell[r]{Planner\\(\%)} & \makecell[r]{CloudSim\\(\%)} & \makecell[r]{Consoli-\\dation (\%)} \\
+\midrule
+\endfirsthead
+\multicolumn{9}{l}{\footnotesize Table \thetable, continued}\\
+\toprule
+Basis & Class & kWh/GB & \makecell[l]{Head-\\room} & Policy & Migrated & \makecell[r]{Planner\\(\%)} & \makecell[r]{CloudSim\\(\%)} & \makecell[r]{Consoli-\\dation (\%)} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+attr. & idle & 0.004 & 0.5 & All & 11454 & 15.3 & 3.3 & 15.7 \\
+attr. & idle & 0.004 & 0.5 & P2 & 7353 & 21.9 & 22.8 & 25.7 \\
+attr. & idle & 0.004 & 0.5 & P3 & 4077 & 27.8 & 30.8 & 30.2 \\
+attr. & idle & 0.004 & 0.5 & HG & 2647 & 31.3 & 35.2 & 34.3 \\
+attr. & idle & 0.004 & $\infty$ & All & 17140 & 60.3 & 86.2 & 73.3 \\
+attr. & idle & 0.004 & $\infty$ & P2 & 17140 & 60.3 & 86.2 & 73.3 \\
+attr. & idle & 0.004 & $\infty$ & P3 & 11406 & 64.8 & 88.3 & 75.9 \\
+attr. & idle & 0.004 & $\infty$ & HG & 7587 & 70.3 & 95.1 & 82.2 \\
+attr. & idle & 0.06 & 0.5 & All & 13471 & $-$254.6 & $-$269.3 & $-$259.4 \\
+attr. & idle & 0.06 & 0.5 & P2 & 4902 & $-$2.9 & $-$13.7 & $-$12.5 \\
+attr. & idle & 0.06 & 0.5 & P3 & 1325 & 11.1 & 9.5 & 9.3 \\
+attr. & idle & 0.06 & 0.5 & HG & 786 & 19.5 & 20.8 & 19.8 \\
+attr. & idle & 0.06 & $\infty$ & All & 17140 & $-$222.1 & $-$196.3 & $-$209.1 \\
+attr. & idle & 0.06 & $\infty$ & P2 & 5048 & $-$4.1 & $-$14.7 & $-$13.6 \\
+attr. & idle & 0.06 & $\infty$ & P3 & 1959 & 16.7 & 19.3 & 17.6 \\
+attr. & idle & 0.06 & $\infty$ & HG & 1673 & 33.7 & 40.9 & 37.7 \\
+attr. & specweb & 0.004 & 0.5 & All & 12256 & $-$33.8 & $-$49.1 & $-$35.5 \\
+attr. & specweb & 0.004 & 0.5 & P2 & 4324 & 14.9 & 15.6 & 15.8 \\
+attr. & specweb & 0.004 & 0.5 & P3 & 2303 & 21.6 & 26.0 & 23.1 \\
+attr. & specweb & 0.004 & 0.5 & HG & 1666 & 27.0 & 32.6 & 29.5 \\
+attr. & specweb & 0.004 & $\infty$ & All & 17140 & 7.2 & 33.1 & 20.2 \\
+attr. & specweb & 0.004 & $\infty$ & P2 & 16487 & 11.2 & 34.0 & 22.4 \\
+attr. & specweb & 0.004 & $\infty$ & P3 & 6634 & 43.1 & 56.7 & 49.0 \\
+attr. & specweb & 0.004 & $\infty$ & HG & 4423 & 56.1 & 75.7 & 65.7 \\
+attr. & specweb & 0.06 & 0.5 & All & 13906 & $-$997.2 & $-$1005.1 & $-$1001.9 \\
+attr. & specweb & 0.06 & 0.5 & P2 & 153 & $-$0.8 & $-$0.8 & $-$1.2 \\
+attr. & specweb & 0.06 & 0.5 & P3 & 477 & 1.6 & $-$4.8 & $-$3.4 \\
+attr. & specweb & 0.06 & 0.5 & HG & 436 & 10.8 & 8.1 & 8.4 \\
+attr. & specweb & 0.06 & $\infty$ & All & 17140 & $-$980.0 & $-$954.0 & $-$966.9 \\
+attr. & specweb & 0.06 & $\infty$ & P2 & 153 & $-$0.8 & $-$0.8 & $-$1.2 \\
+attr. & specweb & 0.06 & $\infty$ & P3 & 477 & 1.6 & $-$4.8 & $-$3.4 \\
+attr. & specweb & 0.06 & $\infty$ & HG & 540 & 12.8 & 8.9 & 9.8 \\
+dyn. & idle & 0.004 & 0.5 & All & 13657 & $-$187.6 & $-$197.7 & $-$197.7 \\
+dyn. & idle & 0.004 & 0.5 & P2 & 7542 & $-$18.9 & $-$31.2 & $-$31.0 \\
+dyn. & idle & 0.004 & 0.5 & P3 & 2521 & 22.9 & 14.2 & 14.2 \\
+dyn. & idle & 0.004 & 0.5 & HG & 1240 & 29.6 & 22.6 & 22.5 \\
+dyn. & idle & 0.004 & $\infty$ & All & 17140 & $-$170.8 & $-$183.7 & $-$183.0 \\
+dyn. & idle & 0.004 & $\infty$ & P2 & 7578 & $-$19.3 & $-$31.6 & $-$31.5 \\
+dyn. & idle & 0.004 & $\infty$ & P3 & 3112 & 24.7 & 15.2 & 15.0 \\
+dyn. & idle & 0.004 & $\infty$ & HG & 1972 & 41.6 & 31.5 & 31.5 \\
+dyn. & idle & 0.06 & 0.5 & All & 14125 & $-$3511.7 & $-$3518.3 & $-$3518.3 \\
+dyn. & idle & 0.06 & 0.5 & P2 & 391 & $-$8.9 & $-$9.2 & $-$9.4 \\
+dyn. & idle & 0.06 & 0.5 & P3 & 121 & $-$0.4 & $-$1.9 & $-$1.9 \\
+dyn. & idle & 0.06 & 0.5 & HG & 125 & 7.0 & 3.8 & 3.6 \\
+dyn. & idle & 0.06 & $\infty$ & All & 17140 & $-$3570.6 & $-$3583.4 & $-$3582.8 \\
+dyn. & idle & 0.06 & $\infty$ & P2 & 391 & $-$8.9 & $-$9.2 & $-$9.4 \\
+dyn. & idle & 0.06 & $\infty$ & P3 & 121 & $-$0.4 & $-$1.9 & $-$1.9 \\
+dyn. & idle & 0.06 & $\infty$ & HG & 125 & 7.0 & 3.8 & 3.6 \\
+dyn. & specweb & 0.004 & 0.5 & All & 13929 & $-$797.6 & $-$805.1 & $-$804.7 \\
+dyn. & specweb & 0.004 & 0.5 & P2 & 2752 & $-$29.7 & $-$35.5 & $-$35.4 \\
+dyn. & specweb & 0.004 & 0.5 & P3 & 751 & 8.3 & 3.5 & 3.6 \\
+dyn. & specweb & 0.004 & 0.5 & HG & 643 & 21.8 & 15.8 & 15.5 \\
+dyn. & specweb & 0.004 & $\infty$ & All & 17140 & $-$800.1 & $-$812.7 & $-$810.7 \\
+dyn. & specweb & 0.004 & $\infty$ & P2 & 2752 & $-$29.7 & $-$35.5 & $-$35.4 \\
+dyn. & specweb & 0.004 & $\infty$ & P3 & 751 & 8.3 & 3.5 & 3.6 \\
+dyn. & specweb & 0.004 & $\infty$ & HG & 649 & 21.9 & 15.7 & 15.9 \\
+dyn. & specweb & 0.06 & 0.5 & All & 14131 & $-$12434.5 & $-$12440.8 & $-$12440.8 \\
+dyn. & specweb & 0.06 & 0.5 & P2 & 0 & 0.0 & 0.0 & 0.0 \\
+dyn. & specweb & 0.06 & 0.5 & P3 & 5 & $-$0.1 & $-$0.1 & $-$0.0 \\
+dyn. & specweb & 0.06 & 0.5 & HG & 15 & 0.9 & 0.4 & 0.4 \\
+dyn. & specweb & 0.06 & $\infty$ & All & 17140 & $-$12682.7 & $-$12695.3 & $-$12693.3 \\
+dyn. & specweb & 0.06 & $\infty$ & P2 & 0 & 0.0 & 0.0 & 0.0 \\
+dyn. & specweb & 0.06 & $\infty$ & P3 & 5 & $-$0.1 & $-$0.1 & $-$0.0 \\
+dyn. & specweb & 0.06 & $\infty$ & HG & 15 & 0.9 & 0.4 & 0.4 \\
+\end{longtable}
+}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lllll rrrr}
+\caption{Net saving (\% of the planner's baseline) per replay, training split: planner, CloudSim replay without consolidation, and host simulator with consolidation at 0.5. attr.: attributed; dyn.: dynamic; All: migrate all; P2: $H$ = 24 h; P3: EV and $q$ = 0.5; HG: hindsight-greedy.}\label{tab:hostlevel-policies-train}\\
+\toprule
+Basis & Class & kWh/GB & \makecell[l]{Head-\\room} & Policy & Migrated & \makecell[r]{Planner\\(\%)} & \makecell[r]{CloudSim\\(\%)} & \makecell[r]{Consoli-\\dation (\%)} \\
+\midrule
+\endfirsthead
+\multicolumn{9}{l}{\footnotesize Table \thetable, continued}\\
+\toprule
+Basis & Class & kWh/GB & \makecell[l]{Head-\\room} & Policy & Migrated & \makecell[r]{Planner\\(\%)} & \makecell[r]{CloudSim\\(\%)} & \makecell[r]{Consoli-\\dation (\%)} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+attr. & idle & 0.004 & 0.5 & All & 11723 & 15.4 & $-$3.8 & 5.2 \\
+attr. & idle & 0.004 & 0.5 & P2 & 6251 & 15.6 & $-$18.3 & 4.9 \\
+attr. & idle & 0.004 & 0.5 & P3 & 4500 & 16.0 & $-$10.4 & 4.1 \\
+attr. & idle & 0.004 & 0.5 & HG & 2944 & 17.1 & $-$7.3 & 9.6 \\
+attr. & idle & 0.004 & $\infty$ & All & 19792 & 81.9 & 82.3 & 81.5 \\
+attr. & idle & 0.004 & $\infty$ & P2 & 19792 & 81.9 & 82.3 & 81.5 \\
+attr. & idle & 0.004 & $\infty$ & P3 & 14602 & 82.6 & 82.8 & 82.0 \\
+attr. & idle & 0.004 & $\infty$ & HG & 11805 & 83.3 & 83.4 & 82.6 \\
+attr. & idle & 0.06 & 0.5 & All & 11111 & $-$13.9 & $-$33.1 & $-$23.0 \\
+attr. & idle & 0.06 & 0.5 & P2 & 1701 & 16.6 & $-$1.4 & 10.7 \\
+attr. & idle & 0.06 & 0.5 & P3 & 3264 & 13.3 & $-$15.6 & 6.2 \\
+attr. & idle & 0.06 & 0.5 & HG & 2091 & 15.3 & $-$17.1 & 7.6 \\
+attr. & idle & 0.06 & $\infty$ & All & 19792 & 38.1 & 38.6 & 37.7 \\
+attr. & idle & 0.06 & $\infty$ & P2 & 9017 & 47.4 & $-$10.7 & 33.4 \\
+attr. & idle & 0.06 & $\infty$ & P3 & 7330 & 65.9 & 56.5 & 62.0 \\
+attr. & idle & 0.06 & $\infty$ & HG & 7138 & 71.8 & 67.3 & 69.9 \\
+attr. & specweb & 0.004 & 0.5 & All & 12466 & 9.7 & $-$3.6 & 2.2 \\
+attr. & specweb & 0.004 & 0.5 & P2 & 4663 & 16.7 & $-$13.2 & 9.5 \\
+attr. & specweb & 0.004 & 0.5 & P3 & 3960 & 17.7 & $-$13.7 & 8.3 \\
+attr. & specweb & 0.004 & 0.5 & HG & 2453 & 17.7 & $-$20.8 & 9.1 \\
+attr. & specweb & 0.004 & $\infty$ & All & 19792 & 73.6 & 74.0 & 73.1 \\
+attr. & specweb & 0.004 & $\infty$ & P2 & 19367 & 74.1 & 74.5 & 73.6 \\
+attr. & specweb & 0.004 & $\infty$ & P3 & 11230 & 78.0 & 74.3 & 75.7 \\
+attr. & specweb & 0.004 & $\infty$ & HG & 9404 & 80.2 & 79.5 & 79.3 \\
+attr. & specweb & 0.06 & 0.5 & All & 11437 & $-$103.1 & $-$124.8 & $-$111.9 \\
+attr. & specweb & 0.06 & 0.5 & P2 & 322 & 0.2 & $-$0.2 & 0.0 \\
+attr. & specweb & 0.06 & 0.5 & P3 & 2018 & 10.4 & $-$8.0 & 4.6 \\
+attr. & specweb & 0.06 & 0.5 & HG & 1979 & 14.7 & $-$10.7 & 7.8 \\
+attr. & specweb & 0.06 & $\infty$ & All & 19792 & $-$79.3 & $-$79.0 & $-$79.8 \\
+attr. & specweb & 0.06 & $\infty$ & P2 & 322 & 0.2 & $-$0.2 & 0.0 \\
+attr. & specweb & 0.06 & $\infty$ & P3 & 5557 & 40.4 & $-$11.8 & 27.9 \\
+attr. & specweb & 0.06 & $\infty$ & HG & 5946 & 53.0 & 38.2 & 49.4 \\
+dyn. & idle & 0.004 & 0.5 & All & 12356 & 9.2 & 1.4 & 1.3 \\
+dyn. & idle & 0.004 & 0.5 & P2 & 3631 & 40.3 & 32.7 & 32.7 \\
+dyn. & idle & 0.004 & 0.5 & P3 & 4011 & 37.1 & 29.4 & 29.3 \\
+dyn. & idle & 0.004 & 0.5 & HG & 2518 & 41.4 & 35.0 & 34.9 \\
+dyn. & idle & 0.004 & $\infty$ & All & 19792 & 32.6 & 24.0 & 24.0 \\
+dyn. & idle & 0.004 & $\infty$ & P2 & 8810 & 47.1 & 38.7 & 38.7 \\
+dyn. & idle & 0.004 & $\infty$ & P3 & 7374 & 65.6 & 56.9 & 56.7 \\
+dyn. & idle & 0.004 & $\infty$ & HG & 6914 & 71.4 & 63.2 & 63.0 \\
+dyn. & idle & 0.06 & 0.5 & All & 11344 & $-$499.6 & $-$502.8 & $-$502.8 \\
+dyn. & idle & 0.06 & 0.5 & P2 & 381 & 1.2 & 0.2 & 0.3 \\
+dyn. & idle & 0.06 & 0.5 & P3 & 927 & 17.0 & 11.8 & 11.8 \\
+dyn. & idle & 0.06 & 0.5 & HG & 1372 & 23.5 & 18.2 & 18.3 \\
+dyn. & idle & 0.06 & $\infty$ & All & 19792 & $-$676.5 & $-$685.0 & $-$685.0 \\
+dyn. & idle & 0.06 & $\infty$ & P2 & 381 & 1.2 & 0.2 & 0.3 \\
+dyn. & idle & 0.06 & $\infty$ & P3 & 927 & 17.0 & 11.8 & 11.8 \\
+dyn. & idle & 0.06 & $\infty$ & HG & 2313 & 29.8 & 23.1 & 23.1 \\
+dyn. & specweb & 0.004 & 0.5 & All & 11886 & $-$95.1 & $-$101.4 & $-$101.7 \\
+dyn. & specweb & 0.004 & 0.5 & P2 & 2864 & 13.7 & 7.1 & 7.2 \\
+dyn. & specweb & 0.004 & 0.5 & P3 & 1691 & 35.8 & 29.0 & 29.1 \\
+dyn. & specweb & 0.004 & 0.5 & HG & 1969 & 31.5 & 26.1 & 26.0 \\
+dyn. & specweb & 0.004 & $\infty$ & All & 19792 & $-$98.6 & $-$107.1 & $-$107.3 \\
+dyn. & specweb & 0.004 & $\infty$ & P2 & 2864 & 13.7 & 7.1 & 7.2 \\
+dyn. & specweb & 0.004 & $\infty$ & P3 & 3969 & 46.1 & 38.9 & 38.4 \\
+dyn. & specweb & 0.004 & $\infty$ & HG & 4714 & 56.5 & 49.1 & 48.5 \\
+dyn. & specweb & 0.06 & 0.5 & All & 11330 & $-$1776.0 & $-$1777.5 & $-$1777.7 \\
+dyn. & specweb & 0.06 & 0.5 & P2 & 0 & 0.0 & 0.0 & 0.0 \\
+dyn. & specweb & 0.06 & 0.5 & P3 & 91 & 3.3 & 1.4 & 1.4 \\
+dyn. & specweb & 0.06 & 0.5 & HG & 263 & 7.3 & 3.0 & 3.0 \\
+dyn. & specweb & 0.06 & $\infty$ & All & 19792 & $-$2577.0 & $-$2585.5 & $-$2585.6 \\
+dyn. & specweb & 0.06 & $\infty$ & P2 & 0 & 0.0 & 0.0 & 0.0 \\
+dyn. & specweb & 0.06 & $\infty$ & P3 & 91 & 3.3 & 1.4 & 1.4 \\
+dyn. & specweb & 0.06 & $\infty$ & HG & 263 & 7.3 & 3.0 & 3.0 \\
+\end{longtable}
+}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{llll rrrr}
+\caption{Host-level net saving (\% of the planner's baseline) of P2 and P3 at headroom 0.5, attributed power, held-out split, against the consolidation threshold. P2: $H$ = 24 h; P3: EV and $q$ = 0.5.}\label{tab:consolidation-sensitivity}\\
+\toprule
+Class & kWh/GB & Policy & \makecell[r]{Planner\\(\%)} & \makecell[r]{No consoli-\\dation (\%)} & \makecell[r]{Threshold\\0.3 (\%)} & \makecell[r]{Threshold\\0.5 (\%)} & \makecell[r]{Threshold\\0.7 (\%)} \\
+\midrule
+\endfirsthead
+\multicolumn{8}{l}{\footnotesize Table \thetable, continued}\\
+\toprule
+Class & kWh/GB & Policy & \makecell[r]{Planner\\(\%)} & \makecell[r]{No consoli-\\dation (\%)} & \makecell[r]{Threshold\\0.3 (\%)} & \makecell[r]{Threshold\\0.5 (\%)} & \makecell[r]{Threshold\\0.7 (\%)} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+idle & 0.004 & P2 & 21.9 & 22.8 & 26.3 & 25.7 & 25.6 \\
+idle & 0.004 & P3 & 27.8 & 30.8 & 30.8 & 30.2 & 30.1 \\
+idle & 0.06 & P2 & $-$2.9 & $-$13.7 & $-$13.4 & $-$12.5 & $-$12.5 \\
+idle & 0.06 & P3 & 11.1 & 9.5 & 9.1 & 9.3 & 9.1 \\
+specweb & 0.004 & P2 & 14.9 & 15.6 & 15.6 & 15.8 & 15.9 \\
+specweb & 0.004 & P3 & 21.6 & 26.0 & 23.0 & 23.1 & 22.6 \\
+specweb & 0.06 & P2 & $-$0.8 & $-$0.8 & $-$0.9 & $-$1.2 & $-$0.7 \\
+specweb & 0.06 & P3 & 1.6 & $-$4.8 & $-$3.7 & $-$3.4 & $-$2.5 \\
+\end{longtable}
+}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{llrrrrr}
+\caption{Share of the oracle carbon saving lost (\%) when Interactive VMs may migrate only if their downtime stays under the limit. Azure, attributed power, 0.004~kWh/GB, held-out split; mean over 5 seeds.}\label{tab:rq5}\\
+\toprule
+Final round & Class & Gbit/s & 0.1 s & 0.5 s & 1 s & 5 s \\
+\midrule
+\endfirsthead
+\multicolumn{7}{l}{\footnotesize Table \thetable, continued}\\
+\toprule
+Final round & Class & Gbit/s & 0.1 s & 0.5 s & 1 s & 5 s \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+fixed & idle & 0.1 & 0.0 & 0.0 & 0.0 & 0.0 \\
+fixed & idle & 1 & 0.0 & 0.0 & 0.0 & 0.0 \\
+fixed & idle & 10 & 0.0 & 0.0 & 0.0 & 0.0 \\
+fixed & tpcc & 0.1 & 0.0 & 0.0 & 0.0 & 0.0 \\
+fixed & tpcc & 1 & 0.0 & 0.0 & 0.0 & 0.0 \\
+fixed & tpcc & 10 & 0.0 & 0.0 & 0.0 & 0.0 \\
+fixed & dbench & 0.1 & 20.4 & 20.4 & 0.0 & 0.0 \\
+fixed & dbench & 1 & 0.0 & 0.0 & 0.0 & 0.0 \\
+fixed & dbench & 10 & 0.0 & 0.0 & 0.0 & 0.0 \\
+fixed & linpack & 0.1 & 26.0 & 26.0 & 26.0 & 0.0 \\
+fixed & linpack & 1 & 25.2 & 0.0 & 0.0 & 0.0 \\
+fixed & linpack & 10 & 0.0 & 0.0 & 0.0 & 0.0 \\
+fixed & specweb & 0.1 & 26.7 & 26.7 & 26.7 & 26.7 \\
+fixed & specweb & 1 & 25.8 & 25.8 & 0.0 & 0.0 \\
+fixed & specweb & 10 & 0.0 & 0.0 & 0.0 & 0.0 \\
+proportional & idle & 0.1 & 14.1 & 10.9 & 1.2 & 0.0 \\
+proportional & idle & 1 & 1.2 & 0.0 & 0.0 & 0.0 \\
+proportional & idle & 10 & 0.0 & 0.0 & 0.0 & 0.0 \\
+proportional & tpcc & 0.1 & 17.4 & 11.0 & 1.2 & 0.0 \\
+proportional & tpcc & 1 & 10.8 & 0.0 & 0.0 & 0.0 \\
+proportional & tpcc & 10 & 0.0 & 0.0 & 0.0 & 0.0 \\
+proportional & dbench & 0.1 & 20.4 & 20.4 & 20.4 & 11.3 \\
+proportional & dbench & 1 & 20.0 & 11.1 & 11.1 & 0.0 \\
+proportional & dbench & 10 & 11.1 & 0.0 & 0.0 & 0.0 \\
+proportional & linpack & 0.1 & 26.0 & 26.0 & 26.0 & 26.0 \\
+proportional & linpack & 1 & 25.2 & 25.2 & 21.7 & 13.0 \\
+proportional & linpack & 10 & 25.1 & 13.0 & 13.0 & 0.0 \\
+proportional & specweb & 0.1 & 26.7 & 26.7 & 26.7 & 26.7 \\
+proportional & specweb & 1 & 25.8 & 25.8 & 25.8 & 17.5 \\
+proportional & specweb & 10 & 25.7 & 17.4 & 13.2 & 0.0 \\
+\end{longtable}
+}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{llllrrrr}
+\caption{Placement and migration under finite capacity, dynamic power, 1~Gbit/s, held-out split. Saving in \% of the emissions of random placement with no migration; mean over 5 seeds (widest 95\% seed interval $\pm$33.69 points). rand.: random; carbon: carbon-aware; BPAT: with BPAT. All: migrate all; P2: $H$ = 24 h; P3: EV and $q$ = 0.5; HG: hindsight-greedy.}\label{tab:placement-dynamic}\\
+\toprule
+Regions & \makecell[l]{Head-\\room} & \makecell[l]{Place-\\ment} & \makecell[l]{Migra-\\tion} & \makecell[r]{Mean\\saving (\%)} & \makecell[r]{Worst\\setting (\%)} & \makecell[r]{Settings\\losing (\%)} & \makecell[r]{VMs\\migrated (\%)} \\
+\midrule
+\endfirsthead
+\multicolumn{8}{l}{\footnotesize Table \thetable, continued}\\
+\toprule
+Regions & \makecell[l]{Head-\\room} & \makecell[l]{Place-\\ment} & \makecell[l]{Migra-\\tion} & \makecell[r]{Mean\\saving (\%)} & \makecell[r]{Worst\\setting (\%)} & \makecell[r]{Settings\\losing (\%)} & \makecell[r]{VMs\\migrated (\%)} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+BPAT & 0.25 & rand. & None & 0.00 & 0.00 & 0.0 & 0.0 \\
+BPAT & 0.25 & rand. & All & $-$1023.96 & $-$18754.17 & 50.0 & 36.7 \\
+BPAT & 0.25 & rand. & P2 & 13.32 & $-$29.09 & 13.3 & 14.5 \\
+BPAT & 0.25 & rand. & P3 & 19.65 & $-$1.13 & 7.9 & 9.8 \\
+BPAT & 0.25 & rand. & HG & 21.71 & 0.00 & 0.0 & 7.1 \\
+BPAT & 0.25 & carbon & None & 30.21 & 21.56 & 0.0 & 0.0 \\
+BPAT & 0.25 & carbon & All & $-$625.40 & $-$14346.56 & 36.7 & 17.1 \\
+BPAT & 0.25 & carbon & P2 & 29.62 & $-$5.38 & 2.5 & 4.9 \\
+BPAT & 0.25 & carbon & P3 & 32.08 & 21.19 & 0.0 & 3.3 \\
+BPAT & 0.25 & carbon & HG & 32.28 & 22.12 & 0.0 & 2.6 \\
+BPAT & 0.5 & rand. & None & 0.00 & 0.00 & 0.0 & 0.0 \\
+BPAT & 0.5 & rand. & All & $-$958.19 & $-$17612.73 & 50.0 & 37.1 \\
+BPAT & 0.5 & rand. & P2 & 16.63 & $-$29.09 & 13.3 & 15.7 \\
+BPAT & 0.5 & rand. & P3 & 24.04 & $-$1.13 & 7.9 & 10.6 \\
+BPAT & 0.5 & rand. & HG & 26.58 & 0.00 & 0.0 & 7.7 \\
+BPAT & 0.5 & carbon & None & 37.40 & 28.11 & 0.0 & 0.0 \\
+BPAT & 0.5 & carbon & All & $-$505.27 & $-$12006.28 & 31.7 & 15.7 \\
+BPAT & 0.5 & carbon & P2 & 37.14 & 2.46 & 0.0 & 4.6 \\
+BPAT & 0.5 & carbon & P3 & 39.27 & 27.69 & 0.0 & 3.1 \\
+BPAT & 0.5 & carbon & HG & 39.49 & 28.47 & 0.0 & 2.5 \\
+BPAT & 1 & rand. & None & 0.00 & 0.00 & 0.0 & 0.0 \\
+BPAT & 1 & rand. & All & $-$863.36 & $-$15985.05 & 46.7 & 37.3 \\
+BPAT & 1 & rand. & P2 & 21.52 & $-$29.09 & 13.3 & 16.5 \\
+BPAT & 1 & rand. & P3 & 30.59 & $-$1.13 & 7.9 & 11.3 \\
+BPAT & 1 & rand. & HG & 33.71 & 0.00 & 0.0 & 8.4 \\
+BPAT & 1 & carbon & None & 48.23 & 37.70 & 0.0 & 0.0 \\
+BPAT & 1 & carbon & All & $-$328.99 & $-$8385.20 & 28.3 & 13.5 \\
+BPAT & 1 & carbon & P2 & 48.15 & 15.28 & 0.0 & 4.1 \\
+BPAT & 1 & carbon & P3 & 49.67 & 37.51 & 0.0 & 2.8 \\
+BPAT & 1 & carbon & HG & 49.92 & 37.91 & 0.0 & 2.5 \\
+BPAT & $\infty$ & rand. & None & 0.00 & 0.00 & 0.0 & 0.0 \\
+BPAT & $\infty$ & rand. & All & $-$635.69 & $-$11908.01 & 37.9 & 36.9 \\
+BPAT & $\infty$ & rand. & P2 & 32.58 & $-$29.09 & 13.3 & 19.7 \\
+BPAT & $\infty$ & rand. & P3 & 44.95 & $-$1.13 & 7.9 & 14.7 \\
+BPAT & $\infty$ & rand. & HG & 49.17 & 0.00 & 0.0 & 11.0 \\
+BPAT & $\infty$ & carbon & None & 75.08 & 72.19 & 0.0 & 0.0 \\
+BPAT & $\infty$ & carbon & All & 75.08 & 72.19 & 0.0 & 0.0 \\
+BPAT & $\infty$ & carbon & P2 & 75.08 & 72.19 & 0.0 & 0.0 \\
+BPAT & $\infty$ & carbon & P3 & 75.08 & 72.19 & 0.0 & 0.0 \\
+BPAT & $\infty$ & carbon & HG & 75.08 & 72.19 & 0.0 & 0.0 \\
+no BPAT & 0.25 & rand. & None & 0.00 & 0.00 & 0.0 & 0.0 \\
+no BPAT & 0.25 & rand. & All & $-$1059.75 & $-$18203.07 & 59.2 & 38.9 \\
+no BPAT & 0.25 & rand. & P2 & 4.07 & $-$7.84 & 8.3 & 11.8 \\
+no BPAT & 0.25 & rand. & P3 & 5.31 & $-$0.89 & 11.7 & 7.7 \\
+no BPAT & 0.25 & rand. & HG & 6.44 & 0.00 & 0.0 & 5.7 \\
+no BPAT & 0.25 & carbon & None & 11.54 & 10.05 & 0.0 & 0.0 \\
+no BPAT & 0.25 & carbon & All & $-$699.20 & $-$13550.55 & 53.3 & 21.2 \\
+no BPAT & 0.25 & carbon & P2 & 11.67 & 7.38 & 0.0 & 4.2 \\
+no BPAT & 0.25 & carbon & P3 & 11.98 & 9.40 & 0.0 & 3.1 \\
+no BPAT & 0.25 & carbon & HG & 12.35 & 9.28 & 0.0 & 2.9 \\
+no BPAT & 0.5 & rand. & None & 0.00 & 0.00 & 0.0 & 0.0 \\
+no BPAT & 0.5 & rand. & All & $-$1032.22 & $-$17499.07 & 58.3 & 39.6 \\
+no BPAT & 0.5 & rand. & P2 & 4.85 & $-$7.84 & 8.3 & 12.3 \\
+no BPAT & 0.5 & rand. & P3 & 6.29 & $-$0.89 & 11.7 & 8.0 \\
+no BPAT & 0.5 & rand. & HG & 7.47 & 0.00 & 0.0 & 6.0 \\
+no BPAT & 0.5 & carbon & None & 13.58 & 11.21 & 0.0 & 0.0 \\
+no BPAT & 0.5 & carbon & All & $-$645.59 & $-$12334.67 & 53.3 & 20.5 \\
+no BPAT & 0.5 & carbon & P2 & 13.88 & 11.12 & 0.0 & 3.5 \\
+no BPAT & 0.5 & carbon & P3 & 14.12 & 10.83 & 0.0 & 2.7 \\
+no BPAT & 0.5 & carbon & HG & 14.49 & 11.11 & 0.0 & 2.6 \\
+no BPAT & 1 & rand. & None & 0.00 & 0.00 & 0.0 & 0.0 \\
+no BPAT & 1 & rand. & All & $-$991.27 & $-$16829.30 & 56.7 & 39.8 \\
+no BPAT & 1 & rand. & P2 & 5.66 & $-$7.84 & 8.3 & 13.1 \\
+no BPAT & 1 & rand. & P3 & 7.28 & $-$0.89 & 11.7 & 8.5 \\
+no BPAT & 1 & rand. & HG & 8.74 & 0.00 & 0.0 & 6.4 \\
+no BPAT & 1 & carbon & None & 16.19 & 13.97 & 0.0 & 0.0 \\
+no BPAT & 1 & carbon & All & $-$548.94 & $-$10225.01 & 52.5 & 18.2 \\
+no BPAT & 1 & carbon & P2 & 16.56 & 13.97 & 0.0 & 3.2 \\
+no BPAT & 1 & carbon & P3 & 16.71 & 13.36 & 0.0 & 2.5 \\
+no BPAT & 1 & carbon & HG & 17.02 & 13.07 & 0.0 & 2.6 \\
+no BPAT & $\infty$ & rand. & None & 0.00 & 0.00 & 0.0 & 0.0 \\
+no BPAT & $\infty$ & rand. & All & $-$943.55 & $-$15933.71 & 56.7 & 40.5 \\
+no BPAT & $\infty$ & rand. & P2 & 7.23 & $-$7.84 & 8.3 & 14.6 \\
+no BPAT & $\infty$ & rand. & P3 & 8.69 & $-$0.89 & 11.7 & 9.5 \\
+no BPAT & $\infty$ & rand. & HG & 11.54 & 0.00 & 0.0 & 7.3 \\
+no BPAT & $\infty$ & carbon & None & 20.95 & 19.14 & 0.0 & 0.0 \\
+no BPAT & $\infty$ & carbon & All & $-$375.88 & $-$6334.77 & 50.0 & 16.1 \\
+no BPAT & $\infty$ & carbon & P2 & 21.24 & 19.09 & 0.0 & 1.6 \\
+no BPAT & $\infty$ & carbon & P3 & 21.04 & 19.01 & 0.0 & 1.4 \\
+no BPAT & $\infty$ & carbon & HG & 22.16 & 19.14 & 0.0 & 1.6 \\
+\end{longtable}
+}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{llllrrr}
+\caption{What each migration rule adds on top of carbon-aware placement, in points of the emissions of random placement with no migration, 1~Gbit/s, held-out split; mean with 95\% interval over 5 seeds. attr.: attributed; dyn.: dynamic; All: migrate all; P2: $H$ = 24 h; P3: EV and $q$ = 0.5; HG: hindsight-greedy.}\label{tab:placement-added}\\
+\toprule
+Regions & Basis & \makecell[l]{Head-\\room} & Rule & \makecell[r]{Added\\(points)} & \makecell[r]{Worst\\setting} & \makecell[r]{Settings below\\zero (\%)} \\
+\midrule
+\endfirsthead
+\multicolumn{7}{l}{\footnotesize Table \thetable, continued}\\
+\toprule
+Regions & Basis & \makecell[l]{Head-\\room} & Rule & \makecell[r]{Added\\(points)} & \makecell[r]{Worst\\setting} & \makecell[r]{Settings below\\zero (\%)} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+with BPAT & attr. & 0.25 & All & $-$54.46 $\pm$ 1.58 & $-$1188.41 & 72.9 \\
+with BPAT & attr. & 0.25 & P2 & $-$0.63 $\pm$ 0.11 & $-$15.00 & 36.7 \\
+with BPAT & attr. & 0.25 & P3 & $-$0.11 $\pm$ 0.13 & $-$7.17 & 40.0 \\
+with BPAT & attr. & 0.25 & HG & 0.38 $\pm$ 0.17 & $-$7.87 & 35.8 \\
+with BPAT & attr. & 0.5 & All & $-$45.14 $\pm$ 1.96 & $-$1002.92 & 61.3 \\
+with BPAT & attr. & 0.5 & P2 & $-$0.40 $\pm$ 0.13 & $-$15.80 & 33.8 \\
+with BPAT & attr. & 0.5 & P3 & 0.04 $\pm$ 0.12 & $-$6.45 & 39.6 \\
+with BPAT & attr. & 0.5 & HG & 0.51 $\pm$ 0.18 & $-$6.36 & 32.9 \\
+with BPAT & attr. & 1 & All & $-$31.03 $\pm$ 1.66 & $-$699.53 & 72.9 \\
+with BPAT & attr. & 1 & P2 & $-$0.32 $\pm$ 0.07 & $-$18.45 & 41.2 \\
+with BPAT & attr. & 1 & P3 & 0.11 $\pm$ 0.07 & $-$5.88 & 42.5 \\
+with BPAT & attr. & 1 & HG & 0.66 $\pm$ 0.06 & $-$6.29 & 34.2 \\
+with BPAT & attr. & $\infty$ & All & 0.00 $\pm$ 0.00 & 0.00 & 0.0 \\
+with BPAT & attr. & $\infty$ & P2 & 0.00 $\pm$ 0.00 & 0.00 & 0.0 \\
+with BPAT & attr. & $\infty$ & P3 & 0.00 $\pm$ 0.00 & 0.00 & 0.0 \\
+with BPAT & attr. & $\infty$ & HG & 0.00 $\pm$ 0.00 & 0.00 & 0.0 \\
+with BPAT & dyn. & 0.25 & All & $-$655.62 $\pm$ 21.27 & $-$14369.12 & 82.9 \\
+with BPAT & dyn. & 0.25 & P2 & $-$0.59 $\pm$ 0.33 & $-$27.94 & 30.0 \\
+with BPAT & dyn. & 0.25 & P3 & 1.87 $\pm$ 0.37 & $-$2.28 & 36.7 \\
+with BPAT & dyn. & 0.25 & HG & 2.06 $\pm$ 0.37 & $-$2.56 & 34.6 \\
+with BPAT & dyn. & 0.5 & All & $-$542.67 $\pm$ 16.45 & $-$12034.82 & 75.0 \\
+with BPAT & dyn. & 0.5 & P2 & $-$0.26 $\pm$ 0.30 & $-$26.08 & 31.2 \\
+with BPAT & dyn. & 0.5 & P3 & 1.87 $\pm$ 0.32 & $-$1.39 & 38.3 \\
+with BPAT & dyn. & 0.5 & HG & 2.09 $\pm$ 0.28 & $-$2.04 & 32.5 \\
+with BPAT & dyn. & 1 & All & $-$377.22 $\pm$ 11.20 & $-$8422.90 & 83.3 \\
+with BPAT & dyn. & 1 & P2 & $-$0.08 $\pm$ 0.24 & $-$22.42 & 34.6 \\
+with BPAT & dyn. & 1 & P3 & 1.44 $\pm$ 0.35 & $-$2.15 & 35.4 \\
+with BPAT & dyn. & 1 & HG & 1.69 $\pm$ 0.42 & $-$2.39 & 30.0 \\
+with BPAT & dyn. & $\infty$ & All & 0.00 $\pm$ 0.00 & 0.00 & 0.0 \\
+with BPAT & dyn. & $\infty$ & P2 & 0.00 $\pm$ 0.00 & 0.00 & 0.0 \\
+with BPAT & dyn. & $\infty$ & P3 & 0.00 $\pm$ 0.00 & 0.00 & 0.0 \\
+with BPAT & dyn. & $\infty$ & HG & 0.00 $\pm$ 0.00 & 0.00 & 0.0 \\
+no BPAT & attr. & 0.25 & All & $-$59.39 $\pm$ 1.39 & $-$1119.49 & 65.0 \\
+no BPAT & attr. & 0.25 & P2 & 0.06 $\pm$ 0.03 & $-$7.13 & 21.7 \\
+no BPAT & attr. & 0.25 & P3 & 0.31 $\pm$ 0.05 & $-$1.87 & 41.7 \\
+no BPAT & attr. & 0.25 & HG & 0.67 $\pm$ 0.05 & $-$1.16 & 40.8 \\
+no BPAT & attr. & 0.5 & All & $-$55.26 $\pm$ 0.48 & $-$1025.32 & 62.5 \\
+no BPAT & attr. & 0.5 & P2 & 0.33 $\pm$ 0.05 & $-$5.46 & 29.2 \\
+no BPAT & attr. & 0.5 & P3 & 0.51 $\pm$ 0.08 & $-$1.53 & 39.2 \\
+no BPAT & attr. & 0.5 & HG & 0.90 $\pm$ 0.05 & $-$0.95 & 31.7 \\
+no BPAT & attr. & 1 & All & $-$47.61 $\pm$ 3.15 & $-$844.31 & 81.7 \\
+no BPAT & attr. & 1 & P2 & 0.48 $\pm$ 0.08 & $-$3.96 & 25.8 \\
+no BPAT & attr. & 1 & P3 & 0.56 $\pm$ 0.09 & $-$0.92 & 41.7 \\
+no BPAT & attr. & 1 & HG & 0.89 $\pm$ 0.07 & $-$1.20 & 30.8 \\
+no BPAT & attr. & $\infty$ & All & $-$39.24 $\pm$ 0.43 & $-$530.32 & 93.3 \\
+no BPAT & attr. & $\infty$ & P2 & 0.47 $\pm$ 0.02 & $-$0.77 & 31.7 \\
+no BPAT & attr. & $\infty$ & P3 & 0.26 $\pm$ 0.03 & $-$1.62 & 55.0 \\
+no BPAT & attr. & $\infty$ & HG & 1.82 $\pm$ 0.04 & 0.00 & 0.0 \\
+no BPAT & dyn. & 0.25 & All & $-$710.74 $\pm$ 18.13 & $-$13562.82 & 80.8 \\
+no BPAT & dyn. & 0.25 & P2 & 0.13 $\pm$ 0.05 & $-$4.20 & 18.3 \\
+no BPAT & dyn. & 0.25 & P3 & 0.44 $\pm$ 0.04 & $-$1.49 & 37.5 \\
+no BPAT & dyn. & 0.25 & HG & 0.81 $\pm$ 0.05 & $-$0.77 & 26.7 \\
+no BPAT & dyn. & 0.5 & All & $-$659.18 $\pm$ 21.41 & $-$12349.98 & 80.0 \\
+no BPAT & dyn. & 0.5 & P2 & 0.29 $\pm$ 0.03 & $-$2.90 & 25.8 \\
+no BPAT & dyn. & 0.5 & P3 & 0.54 $\pm$ 0.04 & $-$1.22 & 27.5 \\
+no BPAT & dyn. & 0.5 & HG & 0.91 $\pm$ 0.04 & $-$0.47 & 16.7 \\
+no BPAT & dyn. & 1 & All & $-$565.13 $\pm$ 33.42 & $-$10242.77 & 92.5 \\
+no BPAT & dyn. & 1 & P2 & 0.37 $\pm$ 0.07 & $-$1.21 & 24.2 \\
+no BPAT & dyn. & 1 & P3 & 0.52 $\pm$ 0.08 & $-$0.93 & 31.7 \\
+no BPAT & dyn. & 1 & HG & 0.83 $\pm$ 0.06 & $-$0.90 & 22.5 \\
+no BPAT & dyn. & $\infty$ & All & $-$396.83 $\pm$ 6.64 & $-$6353.91 & 100.0 \\
+no BPAT & dyn. & $\infty$ & P2 & 0.29 $\pm$ 0.02 & $-$0.78 & 25.8 \\
+no BPAT & dyn. & $\infty$ & P3 & 0.09 $\pm$ 0.03 & $-$1.80 & 43.3 \\
+no BPAT & dyn. & $\infty$ & HG & 1.21 $\pm$ 0.03 & 0.00 & 0.0 \\
+\end{longtable}
+}

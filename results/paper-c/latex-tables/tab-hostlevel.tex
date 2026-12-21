@@ -1,0 +1,18 @@
+\begin{table}[tbp]
+\centering
+\small
+\caption{Host-level against planner net saving (held-out split; Azure, four sites, January, 50,000 VMs, seed 1; 32 comparisons per basis). Order kept: comparisons with the planner's sign (P3 against P2; P2, P3 and the hindsight-greedy reference against migrate-all). Amended: only comparisons whose planner difference exceeds $T$ = 0.64 points (decided after the training results). Gap: host level minus planner, in points.}
+\label{tab:hostlevel}
+\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}Xrrrr}
+\toprule
+Basis & Host-level accounting & \makecell[r]{Order\\kept} & \makecell[r]{Kept,\\amended} & \makecell[r]{Gap,\\median} & \makecell[r]{Gap,\\range} \\
+\midrule
+attributed & CloudSim replay, no consolidation & 30 of 32 & 29 of 31 & 2.0 & $-$15.3 to 25.9 \\
+attributed & Host simulator, consolidation at 0.5 & 30 of 32 & 29 of 31 & 1.2 & $-$9.6 to 13.0 \\
+attributed & Ideal packing (exploratory) & 30 of 32 & 29 of 31 & $-$0.0 & $-$12.5 to 6.6 \\
+dynamic & CloudSim replay, no consolidation & 32 of 32 & 30 of 30 & $-$5.9 & $-$12.9 to 0.0 \\
+dynamic & Host simulator, consolidation at 0.5 & 32 of 32 & 30 of 30 & $-$5.8 & $-$12.2 to 0.0 \\
+dynamic & Ideal packing (exploratory) & 32 of 32 & 30 of 30 & $-$6.3 & $-$13.8 to 0.0 \\
+\bottomrule
+\end{tabularx}
+\end{table}

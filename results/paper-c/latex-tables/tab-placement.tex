@@ -1,0 +1,22 @@
+\begin{table}[tbp]
+\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Carbon-aware placement and migration under finite capacity (attributed power, 1~Gbit/s, held-out split; added after the other stages' held-out results). Saving in \% of random placement with no migration, over the life of every sampled VM. Each region holds (1 + headroom) times its peak demand with every VM at its random home; every VM present counts. Mean over 120 (no BPAT) or 240 (with BPAT) settings and 5 seeds; widest 95\% seed interval $\pm$3.36 points. Off cleanest: arrivals placed outside the cleanest region (placement alone). All: migrate all; P2: $H$ = 24 h; P3: EV and $q$ = 0.5; HG: hindsight-greedy.}
+\label{tab:placement}
+\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}Xrrrrrrr}
+\toprule
+ & & \multicolumn{1}{c}{Random} & \multicolumn{5}{c}{Carbon-aware placement} & \\
+\cmidrule(lr){3-3}\cmidrule(lr){4-8}
+Regions & \makecell[l]{Head-\\room} & + P3 & Alone & + P2 & + P3 & + All & + HG & \makecell[r]{Off\\cleanest (\%)} \\
+\midrule
+with BPAT & 0.25 & 23.90 & 30.89 & 30.26 & 30.78 & $-$23.57 & 31.26 & 63.7 \\
+ & 0.5 & 29.85 & 38.09 & 37.70 & 38.13 & $-$7.05 & 38.60 & 58.8 \\
+ & 1 & 38.81 & 48.65 & 48.34 & 48.77 & 17.62 & 49.31 & 50.0 \\
+ & $\infty$ & 59.31 & 75.06 & 75.06 & 75.06 & 75.06 & 75.06 & 0.0 \\
+no BPAT & 0.25 & 7.36 & 11.60 & 11.66 & 11.91 & $-$47.79 & 12.27 & 54.6 \\
+ & 0.5 & 8.86 & 13.60 & 13.93 & 14.11 & $-$41.66 & 14.50 & 47.9 \\
+ & 1 & 10.46 & 16.16 & 16.65 & 16.72 & $-$31.45 & 17.05 & 39.0 \\
+ & $\infty$ & 12.69 & 20.77 & 21.24 & 21.03 & $-$18.47 & 22.58 & 0.0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
